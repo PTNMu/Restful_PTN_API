@@ -27,10 +27,12 @@ Project sedang dikembangkan bertahap.
 Tersedia saat ini:
 - `GET /ptn/health`
 - `GET /ptn` (daftar PTN)
-- `GET /ptn/{id}/prodi` (daftar prodi + rujukan terbaru per jalur, opsional `?jalur=snbp|snbt`)
+- `GET /ptn/prodi` (cari prodi lintas PTN, opsional `?nama=`, `?jenjang=`, `?jalur=snbp|snbt`)
+- `GET /ptn/{id}/prodi` (daftar prodi + rujukan terbaru per jalur, opsional `?jalur=snbp|snbt` dan `?jenjang=`)
 
 Belum tersedia:
-- Endpoint prediksi (`/ptn/predict`) — slice berikutnya.
+- Data `rujukan` berisi angka (saat ini masih kosong).
+- Endpoint prediksi (`/ptn/predict`) — menunggu data rujukan.
 
 ## Teknologi
 
@@ -83,10 +85,11 @@ src/
   app.rs         # router + middleware + swagger
   config.rs      # konfigurasi env
   error.rs       # format error JSON
-  routes/        # handler HTTP
-  services/      # logika kalkulasi (pure)
+  routes/        # routing + handler HTTP (tipis, tanpa query/logika)
+  services/      # logika bisnis, validasi, orkestrasi data
   models/        # DTO/entity
-  db/            # koneksi DB, load seed
+  db/            # koneksi, migrasi, query SQL, load seed
+  tests/         # test endpoint HTTP
 data/
   seed.json      # data rujukan (kontribusi manual)
 docs/            # dokumentasi perubahan (per slice/issue)

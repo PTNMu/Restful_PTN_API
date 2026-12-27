@@ -25,6 +25,7 @@ pub struct Rujukan {
 pub struct ProdiDenganRujukan {
     pub id: i64,
     pub ptn_id: i64,
+    pub ptn_nama: String,
     pub nama: String,
     pub jenjang: String,
     pub rujukan: Vec<Rujukan>,

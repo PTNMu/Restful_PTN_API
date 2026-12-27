@@ -18,6 +18,7 @@ pub struct AppState {
     paths(
         routes::health::health,
         routes::ptn::list_ptn,
+        routes::ptn::cari_prodi,
         routes::ptn::list_prodi_by_ptn,
     ),
     components(schemas(

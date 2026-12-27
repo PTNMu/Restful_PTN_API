@@ -1,5 +1,1061 @@
 {
-  "ptn": [],
-  "prodi": [],
+  "ptn": [
+    {
+      "id": 1,
+      "nama": "Universitas Indonesia"
+    },
+    {
+      "id": 2,
+      "nama": "Institut Teknologi Bandung"
+    },
+    {
+      "id": 3,
+      "nama": "IPB University"
+    },
+    {
+      "id": 4,
+      "nama": "Universitas Brawijaya"
+    }
+  ],
+  "prodi": [
+    {
+      "id": 1,
+      "ptn_id": 2,
+      "nama": "Meteorologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 2,
+      "ptn_id": 2,
+      "nama": "Oseanografi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 3,
+      "ptn_id": 2,
+      "nama": "Teknik Geodesi dan Geomatika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 4,
+      "ptn_id": 2,
+      "nama": "Teknik Geologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 5,
+      "ptn_id": 2,
+      "nama": "Aktuaria",
+      "jenjang": "S1"
+    },
+    {
+      "id": 6,
+      "ptn_id": 2,
+      "nama": "Astronomi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 7,
+      "ptn_id": 2,
+      "nama": "Fisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 8,
+      "ptn_id": 2,
+      "nama": "Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 9,
+      "ptn_id": 2,
+      "nama": "Matematika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 10,
+      "ptn_id": 2,
+      "nama": "Desain Interior",
+      "jenjang": "S1"
+    },
+    {
+      "id": 11,
+      "ptn_id": 2,
+      "nama": "Desain Komunikasi Visual",
+      "jenjang": "S1"
+    },
+    {
+      "id": 12,
+      "ptn_id": 2,
+      "nama": "Desain Produk",
+      "jenjang": "S1"
+    },
+    {
+      "id": 13,
+      "ptn_id": 2,
+      "nama": "Kriya",
+      "jenjang": "S1"
+    },
+    {
+      "id": 14,
+      "ptn_id": 2,
+      "nama": "Seni Rupa",
+      "jenjang": "S1"
+    },
+    {
+      "id": 15,
+      "ptn_id": 2,
+      "nama": "Teknik Dirgantara",
+      "jenjang": "S1"
+    },
+    {
+      "id": 16,
+      "ptn_id": 2,
+      "nama": "Teknik Material",
+      "jenjang": "S1"
+    },
+    {
+      "id": 17,
+      "ptn_id": 2,
+      "nama": "Teknik Mesin",
+      "jenjang": "S1"
+    },
+    {
+      "id": 18,
+      "ptn_id": 2,
+      "nama": "Teknik Geofisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 19,
+      "ptn_id": 2,
+      "nama": "Teknik Metalurgi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 20,
+      "ptn_id": 2,
+      "nama": "Teknik Perminyakan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 21,
+      "ptn_id": 2,
+      "nama": "Teknik Pertambangan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 22,
+      "ptn_id": 2,
+      "nama": "Rekayasa Infrastruktur Lingkungan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 23,
+      "ptn_id": 2,
+      "nama": "Teknik dan Pengelolaan Sumber Daya Air",
+      "jenjang": "S1"
+    },
+    {
+      "id": 24,
+      "ptn_id": 2,
+      "nama": "Teknik Kelautan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 25,
+      "ptn_id": 2,
+      "nama": "Teknik Lingkungan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 26,
+      "ptn_id": 2,
+      "nama": "Teknik Sipil",
+      "jenjang": "S1"
+    },
+    {
+      "id": 27,
+      "ptn_id": 2,
+      "nama": "Manajemen Rekayasa Industri",
+      "jenjang": "S1"
+    },
+    {
+      "id": 28,
+      "ptn_id": 2,
+      "nama": "Teknik Bioenergi dan Kemurgi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 29,
+      "ptn_id": 2,
+      "nama": "Teknik Fisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 30,
+      "ptn_id": 2,
+      "nama": "Teknik Industri",
+      "jenjang": "S1"
+    },
+    {
+      "id": 31,
+      "ptn_id": 2,
+      "nama": "Teknik Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 32,
+      "ptn_id": 2,
+      "nama": "Teknik Pangan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 33,
+      "ptn_id": 2,
+      "nama": "Arsitektur",
+      "jenjang": "S1"
+    },
+    {
+      "id": 34,
+      "ptn_id": 2,
+      "nama": "Perencanaan Wilayah dan Kota",
+      "jenjang": "S1"
+    },
+    {
+      "id": 35,
+      "ptn_id": 2,
+      "nama": "Kewirausahaan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 36,
+      "ptn_id": 2,
+      "nama": "Manajemen",
+      "jenjang": "S1"
+    },
+    {
+      "id": 37,
+      "ptn_id": 2,
+      "nama": "Farmasi Klinik dan Komunitas",
+      "jenjang": "S1"
+    },
+    {
+      "id": 38,
+      "ptn_id": 2,
+      "nama": "Sains dan Teknologi Farmasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 39,
+      "ptn_id": 2,
+      "nama": "Biologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 40,
+      "ptn_id": 2,
+      "nama": "Mikrobiologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 41,
+      "ptn_id": 2,
+      "nama": "Rekayasa Hayati",
+      "jenjang": "S1"
+    },
+    {
+      "id": 42,
+      "ptn_id": 2,
+      "nama": "Rekayasa Pertanian",
+      "jenjang": "S1"
+    },
+    {
+      "id": 43,
+      "ptn_id": 2,
+      "nama": "Rekayasa Kehutanan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 44,
+      "ptn_id": 2,
+      "nama": "Teknologi Pascapanen",
+      "jenjang": "S1"
+    },
+    {
+      "id": 45,
+      "ptn_id": 2,
+      "nama": "Sistem dan Teknologi Informasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 46,
+      "ptn_id": 2,
+      "nama": "Teknik Biomedis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 47,
+      "ptn_id": 2,
+      "nama": "Teknik Elektro",
+      "jenjang": "S1"
+    },
+    {
+      "id": 48,
+      "ptn_id": 2,
+      "nama": "Informatika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 49,
+      "ptn_id": 2,
+      "nama": "Teknik Telekomunikasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 50,
+      "ptn_id": 2,
+      "nama": "Teknik Tenaga Listrik",
+      "jenjang": "S1"
+    },
+    {
+      "id": 51,
+      "ptn_id": 3,
+      "nama": "Agronomi dan Hortikultura",
+      "jenjang": "S1"
+    },
+    {
+      "id": 52,
+      "ptn_id": 3,
+      "nama": "Arsitektur Lanskap",
+      "jenjang": "S1"
+    },
+    {
+      "id": 53,
+      "ptn_id": 3,
+      "nama": "Manajemen Sumberdaya Lahan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 54,
+      "ptn_id": 3,
+      "nama": "Proteksi Tanaman",
+      "jenjang": "S1"
+    },
+    {
+      "id": 55,
+      "ptn_id": 3,
+      "nama": "Smart Agriculture",
+      "jenjang": "S1"
+    },
+    {
+      "id": 56,
+      "ptn_id": 3,
+      "nama": "Kedokteran Hewan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 57,
+      "ptn_id": 3,
+      "nama": "Sains Biomedis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 58,
+      "ptn_id": 3,
+      "nama": "Ilmu dan Teknologi Kelautan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 59,
+      "ptn_id": 3,
+      "nama": "Manajemen Sumberdaya Perairan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 60,
+      "ptn_id": 3,
+      "nama": "Teknologi dan Manajemen Perikanan Budidaya",
+      "jenjang": "S1"
+    },
+    {
+      "id": 61,
+      "ptn_id": 3,
+      "nama": "Teknologi dan Manajemen Perikanan Tangkap",
+      "jenjang": "S1"
+    },
+    {
+      "id": 62,
+      "ptn_id": 3,
+      "nama": "Teknologi Hasil Perairan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 63,
+      "ptn_id": 3,
+      "nama": "Nutrisi dan Teknologi Pakan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 64,
+      "ptn_id": 3,
+      "nama": "Teknologi Hasil Ternak",
+      "jenjang": "S1"
+    },
+    {
+      "id": 65,
+      "ptn_id": 3,
+      "nama": "Konservasi Sumberdaya Hutan dan Ekowisata",
+      "jenjang": "S1"
+    },
+    {
+      "id": 66,
+      "ptn_id": 3,
+      "nama": "Manajemen Hutan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 67,
+      "ptn_id": 3,
+      "nama": "Silvikultur",
+      "jenjang": "S1"
+    },
+    {
+      "id": 68,
+      "ptn_id": 3,
+      "nama": "Teknologi Hasil Hutan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 69,
+      "ptn_id": 3,
+      "nama": "Teknik Industri Pertanian",
+      "jenjang": "S1"
+    },
+    {
+      "id": 70,
+      "ptn_id": 3,
+      "nama": "Teknik Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 71,
+      "ptn_id": 3,
+      "nama": "Teknik Mesin",
+      "jenjang": "S1"
+    },
+    {
+      "id": 72,
+      "ptn_id": 3,
+      "nama": "Teknik Pertanian dan Biosistem",
+      "jenjang": "S1"
+    },
+    {
+      "id": 73,
+      "ptn_id": 3,
+      "nama": "Teknik Sipil dan Lingkungan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 74,
+      "ptn_id": 3,
+      "nama": "Teknologi Pangan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 75,
+      "ptn_id": 3,
+      "nama": "Bioinformatika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 76,
+      "ptn_id": 3,
+      "nama": "Biokimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 77,
+      "ptn_id": 3,
+      "nama": "Biologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 78,
+      "ptn_id": 3,
+      "nama": "Fisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 79,
+      "ptn_id": 3,
+      "nama": "Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 80,
+      "ptn_id": 3,
+      "nama": "Meteorologi Terapan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 81,
+      "ptn_id": 3,
+      "nama": "Agribisnis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 82,
+      "ptn_id": 3,
+      "nama": "Ekonomi Pembangunan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 83,
+      "ptn_id": 3,
+      "nama": "Ekonomi Sumberdaya dan Lingkungan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 84,
+      "ptn_id": 3,
+      "nama": "Ilmu Ekonomi Syariah",
+      "jenjang": "S1"
+    },
+    {
+      "id": 85,
+      "ptn_id": 3,
+      "nama": "Manajemen",
+      "jenjang": "S1"
+    },
+    {
+      "id": 86,
+      "ptn_id": 3,
+      "nama": "Ilmu Keluarga dan Konsumen",
+      "jenjang": "S1"
+    },
+    {
+      "id": 87,
+      "ptn_id": 3,
+      "nama": "Komunikasi dan Pengembangan Masyarakat",
+      "jenjang": "S1"
+    },
+    {
+      "id": 88,
+      "ptn_id": 3,
+      "nama": "Sosiologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 89,
+      "ptn_id": 3,
+      "nama": "Bisnis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 90,
+      "ptn_id": 3,
+      "nama": "Ilmu Gizi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 91,
+      "ptn_id": 3,
+      "nama": "Kedokteran",
+      "jenjang": "S1"
+    },
+    {
+      "id": 92,
+      "ptn_id": 3,
+      "nama": "Aktuaria",
+      "jenjang": "S1"
+    },
+    {
+      "id": 93,
+      "ptn_id": 3,
+      "nama": "Ilmu Komputer",
+      "jenjang": "S1"
+    },
+    {
+      "id": 94,
+      "ptn_id": 3,
+      "nama": "Kecerdasan Buatan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 95,
+      "ptn_id": 3,
+      "nama": "Matematika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 96,
+      "ptn_id": 3,
+      "nama": "Statistika dan Sains Data",
+      "jenjang": "S1"
+    },
+    {
+      "id": 97,
+      "ptn_id": 4,
+      "nama": "Ilmu Hukum",
+      "jenjang": "S1"
+    },
+    {
+      "id": 98,
+      "ptn_id": 4,
+      "nama": "Akuntansi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 99,
+      "ptn_id": 4,
+      "nama": "Ekonomi Pembangunan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 100,
+      "ptn_id": 4,
+      "nama": "Manajemen",
+      "jenjang": "S1"
+    },
+    {
+      "id": 101,
+      "ptn_id": 4,
+      "nama": "Ekonomi Islam",
+      "jenjang": "S1"
+    },
+    {
+      "id": 102,
+      "ptn_id": 4,
+      "nama": "Kewirausahaan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 103,
+      "ptn_id": 4,
+      "nama": "Ekonomi, Keuangan dan Perbankan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 104,
+      "ptn_id": 4,
+      "nama": "Ilmu Administrasi Negara/Publik",
+      "jenjang": "S1"
+    },
+    {
+      "id": 105,
+      "ptn_id": 4,
+      "nama": "Ilmu Administrasi Niaga/Bisnis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 106,
+      "ptn_id": 4,
+      "nama": "Perpajakan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 107,
+      "ptn_id": 4,
+      "nama": "Ilmu Perpustakaan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 108,
+      "ptn_id": 4,
+      "nama": "Pariwisata",
+      "jenjang": "S1"
+    },
+    {
+      "id": 109,
+      "ptn_id": 4,
+      "nama": "Administrasi Pendidikan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 110,
+      "ptn_id": 4,
+      "nama": "Agribisnis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 111,
+      "ptn_id": 4,
+      "nama": "Agroekoteknologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 112,
+      "ptn_id": 4,
+      "nama": "Agribisnis (PSDKU Kediri)",
+      "jenjang": "S1"
+    },
+    {
+      "id": 113,
+      "ptn_id": 4,
+      "nama": "Agroekoteknologi (PSDKU Kediri)",
+      "jenjang": "S1"
+    },
+    {
+      "id": 114,
+      "ptn_id": 4,
+      "nama": "Kehutanan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 115,
+      "ptn_id": 4,
+      "nama": "Peternakan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 116,
+      "ptn_id": 4,
+      "nama": "Peternakan (PSDKU Kediri)",
+      "jenjang": "S1"
+    },
+    {
+      "id": 117,
+      "ptn_id": 4,
+      "nama": "Teknik Sipil",
+      "jenjang": "S1"
+    },
+    {
+      "id": 118,
+      "ptn_id": 4,
+      "nama": "Teknik Mesin",
+      "jenjang": "S1"
+    },
+    {
+      "id": 119,
+      "ptn_id": 4,
+      "nama": "Teknik Pengairan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 120,
+      "ptn_id": 4,
+      "nama": "Teknik Elektro",
+      "jenjang": "S1"
+    },
+    {
+      "id": 121,
+      "ptn_id": 4,
+      "nama": "Teknik Industri",
+      "jenjang": "S1"
+    },
+    {
+      "id": 122,
+      "ptn_id": 4,
+      "nama": "Teknik Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 123,
+      "ptn_id": 4,
+      "nama": "Perencanaan Wilayah dan Kota",
+      "jenjang": "S1"
+    },
+    {
+      "id": 124,
+      "ptn_id": 4,
+      "nama": "Arsitektur",
+      "jenjang": "S1"
+    },
+    {
+      "id": 125,
+      "ptn_id": 4,
+      "nama": "Kedokteran",
+      "jenjang": "S1"
+    },
+    {
+      "id": 126,
+      "ptn_id": 4,
+      "nama": "Farmasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 127,
+      "ptn_id": 4,
+      "nama": "Kebidanan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 128,
+      "ptn_id": 4,
+      "nama": "Agrobisnis Perikanan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 129,
+      "ptn_id": 4,
+      "nama": "Budidaya Perairan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 130,
+      "ptn_id": 4,
+      "nama": "Ilmu Kelautan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 131,
+      "ptn_id": 4,
+      "nama": "Manajemen Sumberdaya Perairan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 132,
+      "ptn_id": 4,
+      "nama": "Pemanfaatan Sumberdaya Perikanan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 133,
+      "ptn_id": 4,
+      "nama": "Teknologi Hasil Perikanan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 134,
+      "ptn_id": 4,
+      "nama": "Akuakultur (PSDKU Kediri)",
+      "jenjang": "S1"
+    },
+    {
+      "id": 135,
+      "ptn_id": 4,
+      "nama": "Sosial Ekonomi Perikanan (PSDKU Kediri)",
+      "jenjang": "S1"
+    },
+    {
+      "id": 136,
+      "ptn_id": 4,
+      "nama": "Biologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 137,
+      "ptn_id": 4,
+      "nama": "Fisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 138,
+      "ptn_id": 4,
+      "nama": "Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 139,
+      "ptn_id": 4,
+      "nama": "Matematika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 140,
+      "ptn_id": 4,
+      "nama": "Statistika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 141,
+      "ptn_id": 4,
+      "nama": "Teknik Geofisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 142,
+      "ptn_id": 4,
+      "nama": "Instrumentasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 143,
+      "ptn_id": 4,
+      "nama": "Ilmu Aktuaria",
+      "jenjang": "S1"
+    },
+    {
+      "id": 144,
+      "ptn_id": 4,
+      "nama": "Ilmu dan Teknologi Pangan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 145,
+      "ptn_id": 4,
+      "nama": "Teknologi Industri Pertanian",
+      "jenjang": "S1"
+    },
+    {
+      "id": 146,
+      "ptn_id": 4,
+      "nama": "Teknik Lingkungan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 147,
+      "ptn_id": 4,
+      "nama": "Bioteknologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 148,
+      "ptn_id": 4,
+      "nama": "Teknologi Bioproses",
+      "jenjang": "S1"
+    },
+    {
+      "id": 149,
+      "ptn_id": 4,
+      "nama": "Teknik Pertanian",
+      "jenjang": "S1"
+    },
+    {
+      "id": 150,
+      "ptn_id": 4,
+      "nama": "Hubungan Internasional",
+      "jenjang": "S1"
+    },
+    {
+      "id": 151,
+      "ptn_id": 4,
+      "nama": "Ilmu Komunikasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 152,
+      "ptn_id": 4,
+      "nama": "Ilmu Politik",
+      "jenjang": "S1"
+    },
+    {
+      "id": 153,
+      "ptn_id": 4,
+      "nama": "Psikologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 154,
+      "ptn_id": 4,
+      "nama": "Sosiologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 155,
+      "ptn_id": 4,
+      "nama": "Ilmu Pemerintahan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 156,
+      "ptn_id": 4,
+      "nama": "Sastra Inggris",
+      "jenjang": "S1"
+    },
+    {
+      "id": 157,
+      "ptn_id": 4,
+      "nama": "Sastra Jepang",
+      "jenjang": "S1"
+    },
+    {
+      "id": 158,
+      "ptn_id": 4,
+      "nama": "Sastra Cina",
+      "jenjang": "S1"
+    },
+    {
+      "id": 159,
+      "ptn_id": 4,
+      "nama": "Bahasa dan Sastra Perancis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 160,
+      "ptn_id": 4,
+      "nama": "Pendidikan Bahasa dan Sastra Indonesia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 161,
+      "ptn_id": 4,
+      "nama": "Pendidikan Bahasa Inggris",
+      "jenjang": "S1"
+    },
+    {
+      "id": 162,
+      "ptn_id": 4,
+      "nama": "Pendidikan Bahasa Jepang",
+      "jenjang": "S1"
+    },
+    {
+      "id": 163,
+      "ptn_id": 4,
+      "nama": "Antropologi (Sosial)",
+      "jenjang": "S1"
+    },
+    {
+      "id": 164,
+      "ptn_id": 4,
+      "nama": "Seni Rupa Murni",
+      "jenjang": "S1"
+    },
+    {
+      "id": 165,
+      "ptn_id": 4,
+      "nama": "Pendidikan Dokter Hewan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 166,
+      "ptn_id": 4,
+      "nama": "Teknik Informatika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 167,
+      "ptn_id": 4,
+      "nama": "Teknik Komputer",
+      "jenjang": "S1"
+    },
+    {
+      "id": 168,
+      "ptn_id": 4,
+      "nama": "Sistem Informasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 169,
+      "ptn_id": 4,
+      "nama": "Teknologi Informasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 170,
+      "ptn_id": 4,
+      "nama": "Pendidikan Teknologi Informasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 171,
+      "ptn_id": 4,
+      "nama": "Kedokteran Gigi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 172,
+      "ptn_id": 4,
+      "nama": "Keperawatan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 173,
+      "ptn_id": 4,
+      "nama": "Ilmu Gizi",
+      "jenjang": "S1"
+    }
+  ],
   "rujukan": []
 }

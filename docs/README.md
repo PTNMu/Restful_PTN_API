@@ -20,3 +20,6 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0003 - Fix Rate Limit ConnectInfo](./0003-fix-rate-limit-connect-info.md)
 - [0004 - Slice 2: Data DB + Seed + Endpoint PTN](./0004-slice-2-data-db-seed.md)
 - [0005 - Slice 3: Data Multi-Jalur (SNBP & SNBT)](./0005-slice-3-multi-jalur-snbp-snbt.md)
+- [0006 - Data Awal PTN & Prodi](./0006-data-awal-ptn-prodi.md)
+- [0007 - Pencarian dan Filter Prodi](./0007-pencarian-dan-filter-prodi.md)
+- [0008 - Refactor SOC: Routes, Services, DB](./0008-refactor-soc-routes-services-db.md)

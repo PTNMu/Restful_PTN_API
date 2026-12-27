@@ -5,6 +5,8 @@ mod error;
 mod models;
 mod routes;
 mod services;
+#[cfg(test)]
+mod tests;
 
 use std::net::SocketAddr;
 
