@@ -20,6 +20,7 @@ pub struct AppState {
         routes::ptn::list_ptn,
         routes::ptn::cari_prodi,
         routes::ptn::list_prodi_by_ptn,
+        routes::ptn::detail_prodi,
     ),
     components(schemas(
         routes::health::HealthResponse,

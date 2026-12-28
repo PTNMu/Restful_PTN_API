@@ -23,3 +23,5 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0006 - Data Awal PTN & Prodi](./0006-data-awal-ptn-prodi.md)
 - [0007 - Pencarian dan Filter Prodi](./0007-pencarian-dan-filter-prodi.md)
 - [0008 - Refactor SOC: Routes, Services, DB](./0008-refactor-soc-routes-services-db.md)
+- [0009 - Detail Prodi & Data ITS](./0009-detail-prodi-dan-data-its.md)
+- [0010 - Data Rujukan ITB SNBT 2026](./0010-data-rujukan-itb-snbt-2026.md)

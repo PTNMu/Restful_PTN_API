@@ -29,10 +29,11 @@ Tersedia saat ini:
 - `GET /ptn` (daftar PTN)
 - `GET /ptn/prodi` (cari prodi lintas PTN, opsional `?nama=`, `?jenjang=`, `?jalur=snbp|snbt`)
 - `GET /ptn/{id}/prodi` (daftar prodi + rujukan terbaru per jalur, opsional `?jalur=snbp|snbt` dan `?jenjang=`)
+- `GET /ptn/{id}/prodi/{prodi_id}` (detail prodi + seluruh rujukan historis per jalur/tahun)
 
 Belum tersedia:
-- Data `rujukan` berisi angka (saat ini masih kosong).
-- Endpoint prediksi (`/ptn/predict`) — menunggu data rujukan.
+- Data rujukan selain ITB SNBT 2026; angka ITB saat ini berupa estimasi pihak ketiga (Skuling), bukan data resmi SNPMB.
+- Endpoint prediksi (`/ptn/predict`) — menunggu aturan estimasi.
 
 ## Teknologi
 

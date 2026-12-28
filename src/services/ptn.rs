@@ -50,6 +50,36 @@ pub async fn list_prodi_by_ptn(
     lengkapi_rujukan(db, prodi_rows, jalur).await
 }
 
+pub async fn detail_prodi(
+    db: &DbPool,
+    ptn_id: i64,
+    prodi_id: i64,
+) -> Result<ProdiDenganRujukan, AppError> {
+    let Some(p) = db::ptn::detail_prodi(db, ptn_id, prodi_id).await? else {
+        return Err(AppError::NotFound(format!(
+            "prodi dengan id {prodi_id} pada ptn {ptn_id} tidak ditemukan"
+        )));
+    };
+
+    let rujukan_rows = db::ptn::rujukan_prodi(db, prodi_id).await?;
+    let metrik_rows = db::ptn::metrik_prodi(db, prodi_id).await?;
+
+    let mut metrik_per_rujukan = petakan_metrik(metrik_rows);
+    let rujukan = rujukan_rows
+        .into_iter()
+        .map(|r| buat_rujukan(r, &mut metrik_per_rujukan))
+        .collect();
+
+    Ok(ProdiDenganRujukan {
+        id: p.id,
+        ptn_id: p.ptn_id,
+        ptn_nama: p.ptn_nama,
+        nama: p.nama,
+        jenjang: p.jenjang,
+        rujukan,
+    })
+}
+
 fn validasi_jalur(jalur: Option<&str>) -> Result<(), AppError> {
     if let Some(jalur) = jalur
         && !JALUR_VALID.contains(&jalur)
@@ -73,26 +103,14 @@ async fn lengkapi_rujukan(
     let rujukan_rows: Vec<RujukanRow> = db::ptn::rujukan_terbaru(db, jalur).await?;
     let metrik_rows: Vec<MetrikRow> = db::ptn::metrik_rujukan_terbaru(db, jalur).await?;
 
-    let mut metrik_per_rujukan: HashMap<i64, BTreeMap<String, f64>> = HashMap::new();
-    for m in metrik_rows {
-        metrik_per_rujukan
-            .entry(m.rujukan_id)
-            .or_default()
-            .insert(m.metrik, m.nilai);
-    }
-
+    let mut metrik_per_rujukan = petakan_metrik(metrik_rows);
     let mut rujukan_per_prodi: HashMap<i64, Vec<Rujukan>> = HashMap::new();
     for r in rujukan_rows {
+        let prodi_id = r.prodi_id;
         rujukan_per_prodi
-            .entry(r.prodi_id)
+            .entry(prodi_id)
             .or_default()
-            .push(Rujukan {
-                jalur: r.jalur,
-                tahun: r.tahun,
-                sumber: r.sumber,
-                catatan: r.catatan,
-                metrik: metrik_per_rujukan.remove(&r.id).unwrap_or_default(),
-            });
+            .push(buat_rujukan(r, &mut metrik_per_rujukan));
     }
 
     Ok(prodi_rows
@@ -106,4 +124,28 @@ async fn lengkapi_rujukan(
             jenjang: p.jenjang,
         })
         .collect())
+}
+
+fn petakan_metrik(metrik_rows: Vec<MetrikRow>) -> HashMap<i64, BTreeMap<String, f64>> {
+    let mut metrik_per_rujukan: HashMap<i64, BTreeMap<String, f64>> = HashMap::new();
+    for m in metrik_rows {
+        metrik_per_rujukan
+            .entry(m.rujukan_id)
+            .or_default()
+            .insert(m.metrik, m.nilai);
+    }
+    metrik_per_rujukan
+}
+
+fn buat_rujukan(
+    r: RujukanRow,
+    metrik_per_rujukan: &mut HashMap<i64, BTreeMap<String, f64>>,
+) -> Rujukan {
+    Rujukan {
+        jalur: r.jalur,
+        tahun: r.tahun,
+        sumber: r.sumber,
+        catatan: r.catatan,
+        metrik: metrik_per_rujukan.remove(&r.id).unwrap_or_default(),
+    }
 }

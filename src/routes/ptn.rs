@@ -18,6 +18,7 @@ pub fn router() -> Router<AppState> {
         .route("/", get(list_ptn))
         .route("/prodi", get(cari_prodi))
         .route("/{id}/prodi", get(list_prodi_by_ptn))
+        .route("/{id}/prodi/{prodi_id}", get(detail_prodi))
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
@@ -106,5 +107,28 @@ pub async fn list_prodi_by_ptn(
         query.jalur.as_deref(),
     )
     .await?;
+    Ok(Json(prodi))
+}
+
+/// Detail prodi beserta seluruh rujukan historis
+#[utoipa::path(
+    get,
+    path = "/ptn/{id}/prodi/{prodi_id}",
+    tag = "PTN",
+    params(
+        ("id" = i64, Path, description = "ID PTN"),
+        ("prodi_id" = i64, Path, description = "ID prodi")
+    ),
+    responses(
+        (status = 200, description = "Detail prodi", body = ProdiDenganRujukan),
+        (status = 404, description = "PTN atau prodi tidak ditemukan", body = crate::error::ErrorBody),
+        (status = 500, description = "Internal error", body = crate::error::ErrorBody)
+    )
+)]
+pub async fn detail_prodi(
+    State(state): State<AppState>,
+    Path((id, prodi_id)): Path<(i64, i64)>,
+) -> Result<Json<ProdiDenganRujukan>, AppError> {
+    let prodi = ptn_service::detail_prodi(&state.db, id, prodi_id).await?;
     Ok(Json(prodi))
 }
