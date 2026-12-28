@@ -1,4 +1,5 @@
 mod validate;
+mod validate_data;
 
 use std::{fs, path::Path};
 
@@ -124,6 +125,43 @@ pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
         }
     }
 
+    for data in &seed.prodi_data {
+        let catatan = catatan_terisi(data.catatan.as_deref());
+        let data_id: i64 = sqlx::query_scalar(
+            r#"
+            INSERT INTO prodi_data (prodi_id, jalur, tahun, status, sumber, diakses_pada, catatan)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(prodi_id, jalur, tahun, sumber) DO UPDATE SET
+                status = excluded.status,
+                diakses_pada = excluded.diakses_pada,
+                catatan = excluded.catatan
+            RETURNING id
+            "#,
+        )
+        .bind(data.prodi_id)
+        .bind(&data.jalur)
+        .bind(data.tahun)
+        .bind(&data.status)
+        .bind(data.sumber.trim())
+        .bind(data.diakses_pada.trim())
+        .bind(catatan)
+        .fetch_one(&mut *tx)
+        .await?;
+
+        sqlx::query("DELETE FROM prodi_data_metrik WHERE data_id = ?")
+            .bind(data_id)
+            .execute(&mut *tx)
+            .await?;
+        for (metrik, nilai) in &data.metrik {
+            sqlx::query("INSERT INTO prodi_data_metrik (data_id, metrik, nilai) VALUES (?, ?, ?)")
+                .bind(data_id)
+                .bind(metrik)
+                .bind(nilai)
+                .execute(&mut *tx)
+                .await?;
+        }
+    }
+
     for r in &seed.rujukan {
         let catatan = catatan_terisi(r.catatan.as_deref());
         let rujukan_id: i64 = sqlx::query_scalar(
@@ -164,11 +202,12 @@ pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
 
     tx.commit().await?;
     tracing::info!(
-        "seed dimuat: {} ptn, {} prodi, {} rumpun, {} data rumpun, {} rujukan",
+        "seed dimuat: {} ptn, {} prodi, {} rumpun, {} data rumpun, {} data prodi, {} rujukan",
         seed.ptn.len(),
         seed.prodi.len(),
         seed.rumpun.len(),
         seed.rumpun_data.len(),
+        seed.prodi_data.len(),
         seed.rujukan.len()
     );
 

@@ -45,6 +45,18 @@ pub fn rentang_metrik_rumpun(jalur: &str, metrik: &str) -> Option<(f64, f64)> {
     }
 }
 
+/// Metrik resmi per prodi. `persentase_keketetan` adalah persentase pendaftar yang diterima (0-100).
+pub fn rentang_metrik_prodi(jalur: &str, metrik: &str) -> Option<(f64, f64)> {
+    if !JALUR_VALID.contains(&jalur) {
+        return None;
+    }
+    match metrik {
+        "daya_tampung" | "pendaftar" | "diterima" => Some((0.0, 1_000_000.0)),
+        "persentase_keketetan" => Some((0.0, 100.0)),
+        _ => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -76,5 +88,19 @@ mod tests {
         );
         assert!(rentang_metrik_rumpun("snbp", "skor_total").is_none());
         assert!(rentang_metrik_rumpun("mandiri", "daya_tampung").is_none());
+    }
+
+    #[test]
+    fn metrik_prodi_validasi() {
+        assert_eq!(
+            rentang_metrik_prodi("snbp", "daya_tampung"),
+            Some((0.0, 1_000_000.0))
+        );
+        assert_eq!(
+            rentang_metrik_prodi("snbt", "persentase_keketetan"),
+            Some((0.0, 100.0))
+        );
+        assert!(rentang_metrik_prodi("snbp", "tingkat_keketetan").is_none());
+        assert!(rentang_metrik_prodi("mandiri", "pendaftar").is_none());
     }
 }

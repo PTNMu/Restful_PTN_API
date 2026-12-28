@@ -1,0 +1,367 @@
+# 0013 - Panduan Integrasi Frontend
+
+Panduan ini ditujukan untuk frontend yang akan memakai PTN REST API. Isinya mencakup base URL, kontrak endpoint, bentuk response, aturan menampilkan provenance, dan batasan data saat ini.
+
+## Ringkasan
+
+- Base URL lokal: `http://localhost:8080`
+- Semua endpoint data berada di bawah prefix `/ptn`
+- Swagger UI: `http://localhost:8080/docs`
+- OpenAPI JSON: `http://localhost:8080/api-docs/openapi.json`
+- Format response: JSON (`application/json`), UTF-8
+- Autentikasi: belum ada
+- CORS: terbuka untuk semua origin
+- Pagination: belum ada; endpoint daftar mengembalikan semua hasil
+- Rate limit: per IP, default 2 request/detik dengan burst 30 (bisa diubah lewat env). Jika terkena limit, server membalas `429 Too Many Requests`.
+
+Base URL production belum ditentukan. Untuk pengembangan lokal, arahkan konfigurasi frontend ke `http://localhost:8080`, misalnya lewat environment variable `VITE_API_BASE_URL` atau `NEXT_PUBLIC_API_BASE_URL`.
+
+## Daftar endpoint
+
+| Method | Path | Query | Kegunaan |
+|---|---|---|---|
+| GET | `/ptn/health` | - | Cek status service |
+| GET | `/ptn` | - | Daftar PTN |
+| GET | `/ptn/prodi` | `nama`, `jenjang`, `jalur` | Cari prodi lintas PTN |
+| GET | `/ptn/{id}/prodi` | `jenjang`, `jalur` | Daftar prodi pada satu PTN |
+| GET | `/ptn/{id}/prodi/{prodi_id}` | - | Detail prodi: rumpun, data resmi, rujukan historis |
+| GET | `/ptn/{id}/rumpun` | - | Daftar rumpun/fakultas + prodi + data resmi (ITB) |
+
+Keterangan query:
+
+- `nama`: pencarian nama prodi, case-insensitive, substring.
+- `jenjang`: contoh `S1`, `D4` (tidak case-sensitive).
+- `jalur`: hanya `snbp` atau `snbt`. Nilai lain dibalas `400`.
+
+Belum tersedia:
+
+- `POST /ptn/predict` atau endpoint perbandingan nilai rapor.
+- Endpoint khusus yang menampilkan seluruh `data_resmi` per prodi dalam bentuk list; saat ini data resmi per prodi UI diambil lewat detail prodi.
+
+## Format error
+
+Error dari aplikasi memakai bentuk berikut:
+
+```json
+{
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "resource not found: prodi dengan id 999 pada ptn 1 tidak ditemukan"
+  }
+}
+```
+
+Status yang umum:
+
+- `400 BAD_REQUEST`: parameter tidak valid, misalnya `jalur=mandiri`.
+- `404 NOT_FOUND`: PTN/prodi tidak ditemukan, atau `prodi_id` bukan milik `id` PTN tersebut.
+- `500 INTERNAL_SERVER_ERROR`: pesan internal disembunyikan menjadi `"Terjadi kesalahan internal"`.
+- `429`: rate limit. Jangan asumsikan body error 429 selalu mengikuti bentuk `ErrorBody`; cek `response.ok` dan parsing JSON secara defensif.
+
+## Kontrak response
+
+### `GET /ptn/health`
+
+```json
+{
+  "status": "ok",
+  "service": "ptn_rest_api",
+  "version": "0.1.0"
+}
+```
+
+### `GET /ptn`
+
+Mengembalikan array `Ptn`:
+
+```json
+[
+  { "id": 1, "nama": "Universitas Indonesia" },
+  { "id": 2, "nama": "Institut Teknologi Bandung" }
+]
+```
+
+Saat ini ada 5 PTN. Urutan response mengikuti nama PTN (`ORDER BY nama ASC`), jadi id tidak berurutan.
+
+### Data item: `Rujukan`
+
+Objek `Rujukan` dipakai untuk `data_resmi` dan `rujukan`:
+
+```json
+{
+  "jalur": "snbp",
+  "tahun": 2026,
+  "status": "resmi",
+  "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+  "diakses_pada": "2026-12-28",
+  "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+  "metrik": {
+    "daya_tampung": 60
+  }
+}
+```
+
+Field:
+
+- `jalur`: `"snbp"` atau `"snbt"`.
+- `tahun`: tahun data, misalnya `2026`.
+- `status`: `"resmi"` atau `"estimasi"`.
+- `sumber`: URL sumber data; tampilkan sebagai tautan yang bisa dibuka.
+- `diakses_pada`: tanggal akses format `YYYY-MM-DD`.
+- `catatan`: konteks/disclaimer; bisa `null`.
+- `metrik`: map nama metrik ke nilai angka. Angka JSON bisa tampil sebagai `60.0` atau `60`; di JavaScript keduanya `number`.
+
+Penting: satu `data_resmi` bisa berisi beberapa baris untuk `jalur` dan `tahun` yang sama jika sumbernya berbeda. Jangan mengasumsikan hanya ada satu objek per jalur.
+
+### `GET /ptn/prodi` dan `GET /ptn/{id}/prodi`
+
+Mengembalikan array `ProdiDenganRujukan`:
+
+```json
+[
+  {
+    "id": 221,
+    "ptn_id": 1,
+    "ptn_nama": "Universitas Indonesia",
+    "nama": "Akuntansi",
+    "jenjang": "S1",
+    "rujukan": []
+  }
+]
+```
+
+Catatan:
+
+- `rujukan` di endpoint list berisi rujukan **tahun terbaru per jalur**; saat ini kosong untuk semua prodi.
+- Endpoint list **tidak** mengembalikan `data_resmi`.
+- Filter `jalur` hanya memengaruhi pengambilan rujukan, bukan menyembunyikan prodi.
+- Untuk UI, daftar prodi berisi 65 prodi S1.
+- Pencarian dan filter masih mengembalikan semua hasil yang cocok tanpa pagination.
+
+### `GET /ptn/{id}/prodi/{prodi_id}`
+
+Mengembalikan `DetailProdi`:
+
+```json
+{
+  "id": 221,
+  "ptn_id": 1,
+  "ptn_nama": "Universitas Indonesia",
+  "nama": "Akuntansi",
+  "jenjang": "S1",
+  "rumpun": null,
+  "data_resmi": [
+    {
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": { "daya_tampung": 60 }
+    },
+    {
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "diterima": 60,
+        "pendaftar": 1396,
+        "persentase_keketetan": 4.3
+      }
+    }
+  ],
+  "rujukan": []
+}
+```
+
+Field penting:
+
+- `rumpun`: `null` jika prodi tidak dipetakan ke rumpun (misalnya prodi UI); berisi `{ kode, nama }` untuk prodi ITB.
+- `data_resmi`: gabungan data resmi rumpun (jika ada) dan data resmi prodi. Untuk UI saat ini berisi 4 baris per prodi: daya tampung SNBP/SNBT dan keketatan SNBP/SNBT.
+- `rujukan`: seluruh rujukan historis per prodi; saat ini kosong.
+
+Contoh prodi ITB (`GET /ptn/2/prodi/1`): `rumpun` berisi `FITB`, dan `data_resmi` berisi data resmi per rumpun (daya tampung SNBP/SNBT dan tingkat keketetan relatif SNBT).
+
+### `GET /ptn/{id}/rumpun`
+
+Mengembalikan array `RumpunDenganData`:
+
+```json
+[
+  {
+    "id": 15,
+    "kode": "AR (SAPPK)",
+    "nama": "Program Studi Arsitektur - SAPPK",
+    "prodi": [
+      { "id": 33, "nama": "Arsitektur", "jenjang": "S1" }
+    ],
+    "data_resmi": [
+      {
+        "jalur": "snbp",
+        "tahun": 2026,
+        "status": "resmi",
+        "sumber": "https://admission.itb.ac.id/id/program/sarjana/daya-tampung-dan-keketatan-relatif",
+        "diakses_pada": "2026-12-28",
+        "catatan": "Daya tampung mahasiswa baru program sarjana ITB tahun akademik 2026/2027.",
+        "metrik": { "daya_tampung": 20 }
+      }
+    ]
+  }
+]
+```
+
+- PTN dengan data rumpun (saat ini ITB): 18 rumpun, total 54 baris `data_resmi`.
+- PTN tanpa data rumpun (misalnya UI): response tetap `200` dengan array kosong `[]`.
+- PTN yang tidak ada: `404`.
+
+## Arti metrik
+
+Jangan campur metrik data resmi dengan metrik rujukan estimasi.
+
+### Metrik rujukan (`rujukan`)
+
+- Jalur `snbp`: `rata_rata_rapor` (0-100).
+- Jalur `snbt`: `skor_total`, `pu`, `ppu`, `pbm`, `pk`, `literasi_bahasa_inggris`, `penalaran_matematika` (0-1200), serta:
+  - sampai tahun 2026: `literasi_bahasa_indonesia`;
+  - mulai tahun 2027: `literasi_ilmu_pengetahuan`.
+- Nilai rujukan adalah acuan historis, bukan batas resmi/passing grade.
+- Saat ini `rujukan` seluruh prodi kosong.
+
+### Metrik resmi rumpun (ITB)
+
+- `daya_tampung`: bilangan bulat, jumlah daya tampung.
+- `tingkat_keketetan`: bilangan bulat 1-4. Skalanya relatif: `1` cukup ketat sampai `4` sangat ketat. Ini **bukan** persentase.
+
+### Metrik resmi prodi (UI)
+
+- `daya_tampung`: bilangan bulat, daya tampung.
+- `pendaftar`: bilangan bulat, jumlah pendaftar.
+- `diterima`: bilangan bulat, jumlah diterima menurut halaman resmi UI.
+- `persentase_keketetan`: angka 0-100, dihitung dari `diterima / pendaftar x 100`. Semakin kecil nilainya, semakin ketat persaingannya. Ini **bukan** peluang lolos dan **bukan** skala 1-4 ITB.
+
+Nilai `diterima` di halaman keketatan UI bisa berbeda dari `daya_tampung`; keduanya disimpan dari sumber masing-masing dan tidak dikoreksi diam-diam. Ini alasan disclaimer `catatan` wajib ditampilkan.
+
+## Aturan tampilan untuk frontend
+
+1. **Selalu tampilkan provenance** di dekat angka: badge `resmi`/`estimasi`, tautan `sumber`, `diakses_pada`, `tahun`, dan `jalur`.
+2. **Tampilkan `catatan`** jika ada, terutama disclaimer UI: acuan SNBP/SNBT adalah `snpmb.id`; data bukan ambang skor kelulusan. Jangan sembunyikan di balik tooltip yang sulit ditemukan.
+3. **Tangani data kosong sebagai "belum tersedia"**, bukan angka nol:
+   - `rumpun: null` → jangan tampilkan bagian rumpun;
+   - `data_resmi: []` → tampilkan empty state;
+   - `rujukan: []` → tampilkan "belum ada rujukan per prodi";
+   - `/ptn/{id}/rumpun` → `[]` untuk PTN tanpa rumpun.
+4. **Grouping**: karena `data_resmi` bisa berisi beberapa baris dengan jalur/tahun sama, kelompokkan berdasarkan `jalur` + `tahun` + `sumber` atau tampilkan sebagai daftar kartu per sumber. Jangan menimpa satu baris dengan baris lain.
+5. **Jangan mengarang passing grade atau peluang kelulusan** dari `daya_tampung`, `pendaftar`, `diterima`, atau `persentase_keketetan`. Tampilkan sebagai fakta historis resmi.
+6. **Bedakan label** `tingkat_keketetan` ITB (skala 1-4) dan `persentase_keketetan` UI (persen 0-100).
+7. **Jangan andalkan urutan array** untuk logika bisnis; urutkan/kelompokkan di frontend sesuai kebutuhan.
+8. **Rate limit**: lakukan caching respons yang jarang berubah (daftar PTN/prodi) dan tangani `429` dengan pesan yang ramah serta retry backoff.
+9. **Belum ada endpoint perbandingan nilai rapor**; jangan membuat form yang mengklaim hasil akhir seolah-olah sudah didukung API.
+
+## Alur UI yang disarankan
+
+1. **Beranda / pilih PTN**: `GET /ptn`, tampilkan 5 PTN.
+2. **Daftar prodi**: `GET /ptn/{id}/prodi?jenjang=S1&jalur=snbp`.
+   - Sediakan filter jenjang dan jalur.
+   - Tampilkan `rujukan` jika ada; saat ini biasanya empty state.
+3. **Detail prodi**: saat user memilih prodi, panggil `GET /ptn/{id}/prodi/{prodi_id}`.
+   - Tampilkan identitas prodi dan rumpun (jika ada).
+   - Pisahkan seksi **Data Resmi** (`data_resmi`) dan **Rujukan Historis** (`rujukan`).
+   - Di seksi data resmi, tampilkan provenance dan `catatan` untuk setiap baris.
+4. **Halaman rumpun (opsional, khusus ITB)**: `GET /ptn/{id}/rumpun` untuk menampilkan fakultas, prodi di dalamnya, dan data resmi rumpun.
+5. **Fitur perbandingan nilai (nanti)**: tunggu endpoint dan aturan estimasi resmi; jangan hitung peluang dari data yang belum memadai.
+
+## Contoh tipe TypeScript
+
+```ts
+export type Jalur = "snbp" | "snbt";
+export type StatusData = "resmi" | "estimasi";
+
+export interface Ptn {
+  id: number;
+  nama: string;
+}
+
+export interface Rujukan {
+  jalur: Jalur;
+  tahun: number;
+  status: StatusData;
+  sumber: string;
+  diakses_pada: string;
+  catatan: string | null;
+  metrik: Record<string, number>;
+}
+
+export interface ProdiDenganRujukan {
+  id: number;
+  ptn_id: number;
+  ptn_nama: string;
+  nama: string;
+  jenjang: string;
+  rujukan: Rujukan[];
+}
+
+export interface DetailProdi {
+  id: number;
+  ptn_id: number;
+  ptn_nama: string;
+  nama: string;
+  jenjang: string;
+  rumpun: { kode: string; nama: string } | null;
+  data_resmi: Rujukan[];
+  rujukan: Rujukan[];
+}
+
+export interface RumpunDenganData {
+  id: number;
+  kode: string;
+  nama: string;
+  prodi: { id: number; nama: string; jenjang: string }[];
+  data_resmi: Rujukan[];
+}
+
+export interface ErrorBody {
+  error: { code: string; message: string };
+}
+```
+
+Contoh helper fetch:
+
+```ts
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080";
+
+async function apiGet<T>(path: string): Promise<T> {
+  const res = await fetch(`${BASE_URL}${path}`);
+  if (!res.ok) {
+    let message = `Request gagal (${res.status})`;
+    try {
+      const body = await res.json();
+      if (body?.error?.message) message = body.error.message;
+    } catch {
+      // 429 atau error non-JSON
+    }
+    throw new Error(message);
+  }
+  return res.json() as Promise<T>;
+}
+
+// contoh
+// const ptn = await apiGet<Ptn[]>("/ptn");
+// const detail = await apiGet<DetailProdi>("/ptn/1/prodi/221");
+```
+
+## Cek cepat lokal
+
+```bash
+curl http://localhost:8080/ptn/health
+curl http://localhost:8080/ptn
+curl "http://localhost:8080/ptn/1/prodi?jenjang=S1&jalur=snbp"
+curl http://localhost:8080/ptn/1/prodi/221
+curl http://localhost:8080/ptn/2/prodi/1
+curl http://localhost:8080/ptn/2/rumpun
+```
+
+Dokumentasi interaktif ada di `/docs`; gunakan Swagger untuk mencoba query dan melihat schema terbaru.

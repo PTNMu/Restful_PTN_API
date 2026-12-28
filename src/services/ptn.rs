@@ -3,6 +3,7 @@ use std::collections::{BTreeMap, HashMap};
 use crate::{
     db::{
         self, DbPool,
+        prodi_data::{ProdiDataRow, ProdiMetrikRow},
         ptn::ProdiRow,
         rujukan::{MetrikRow, RujukanRow},
         rumpun::{RumpunDataRow, RumpunMetrikRow},
@@ -67,7 +68,7 @@ pub async fn detail_prodi(
         .map(|r| buat_rujukan(r, &mut metrik_per_rujukan))
         .collect();
 
-    let (rumpun, data_resmi) = match db::rumpun::rumpun_by_prodi(db, prodi_id).await? {
+    let (rumpun, mut data_resmi) = match db::rumpun::rumpun_by_prodi(db, prodi_id).await? {
         Some(r) => {
             let data_rows = db::rumpun::rumpun_data_by_rumpun(db, r.id).await?;
             let metrik_rows = db::rumpun::metrik_rumpun_by_rumpun(db, r.id).await?;
@@ -86,6 +87,15 @@ pub async fn detail_prodi(
         }
         None => (None, vec![]),
     };
+
+    let prodi_data_rows = db::prodi_data::data_by_prodi(db, prodi_id).await?;
+    let prodi_metrik_rows = db::prodi_data::metrik_by_prodi(db, prodi_id).await?;
+    let mut metrik_prodi = petakan_metrik_prodi(prodi_metrik_rows);
+    data_resmi.extend(
+        prodi_data_rows
+            .into_iter()
+            .map(|d| buat_data_prodi(d, &mut metrik_prodi)),
+    );
 
     Ok(DetailProdi {
         id: p.id,
@@ -224,6 +234,17 @@ fn petakan_metrik_rumpun(metrik_rows: Vec<RumpunMetrikRow>) -> HashMap<i64, BTre
     metrik_per_data
 }
 
+fn petakan_metrik_prodi(metrik_rows: Vec<ProdiMetrikRow>) -> HashMap<i64, BTreeMap<String, f64>> {
+    let mut metrik_per_data: HashMap<i64, BTreeMap<String, f64>> = HashMap::new();
+    for m in metrik_rows {
+        metrik_per_data
+            .entry(m.data_id)
+            .or_default()
+            .insert(m.metrik, m.nilai);
+    }
+    metrik_per_data
+}
+
 fn buat_rujukan(
     r: RujukanRow,
     metrik_per_rujukan: &mut HashMap<i64, BTreeMap<String, f64>>,
@@ -241,6 +262,21 @@ fn buat_rujukan(
 
 fn buat_data_rumpun(
     d: RumpunDataRow,
+    metrik_per_data: &mut HashMap<i64, BTreeMap<String, f64>>,
+) -> Rujukan {
+    Rujukan {
+        jalur: d.jalur,
+        tahun: d.tahun,
+        status: d.status,
+        sumber: d.sumber,
+        diakses_pada: d.diakses_pada,
+        catatan: d.catatan,
+        metrik: metrik_per_data.remove(&d.id).unwrap_or_default(),
+    }
+}
+
+fn buat_data_prodi(
+    d: ProdiDataRow,
     metrik_per_data: &mut HashMap<i64, BTreeMap<String, f64>>,
 ) -> Rujukan {
     Rujukan {

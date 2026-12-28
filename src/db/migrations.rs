@@ -112,6 +112,39 @@ pub async fn run_migrations(pool: &DbPool) -> Result<(), AppError> {
 
     sqlx::query(
         r#"
+        CREATE TABLE IF NOT EXISTS prodi_data (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            prodi_id INTEGER NOT NULL,
+            jalur TEXT NOT NULL CHECK (jalur IN ('snbp', 'snbt')),
+            tahun INTEGER NOT NULL,
+            status TEXT NOT NULL CHECK (status IN ('resmi', 'estimasi')),
+            sumber TEXT NOT NULL,
+            diakses_pada TEXT NOT NULL,
+            catatan TEXT,
+            FOREIGN KEY (prodi_id) REFERENCES prodi(id) ON DELETE CASCADE,
+            UNIQUE (prodi_id, jalur, tahun, sumber)
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS prodi_data_metrik (
+            data_id INTEGER NOT NULL,
+            metrik TEXT NOT NULL,
+            nilai REAL NOT NULL,
+            PRIMARY KEY (data_id, metrik),
+            FOREIGN KEY (data_id) REFERENCES prodi_data(id) ON DELETE CASCADE
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
         CREATE TABLE IF NOT EXISTS rujukan (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             prodi_id INTEGER NOT NULL,

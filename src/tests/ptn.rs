@@ -66,6 +66,22 @@ async fn app_dengan_data() -> Router {
     .execute(&pool)
     .await
     .unwrap();
+    sqlx::query(
+        "INSERT INTO prodi_data (id, prodi_id, jalur, tahun, status, sumber, diakses_pada, catatan)
+         VALUES (1, 12, 'snbp', 2026, 'resmi', 'https://contoh/daya-tampung', '2026-12-28', 'disclaimer'),
+                (2, 12, 'snbp', 2026, 'resmi', 'https://contoh/keketatan', '2026-12-28', 'disclaimer')",
+    )
+    .execute(&pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO prodi_data_metrik (data_id, metrik, nilai)
+         VALUES (1, 'daya_tampung', 30.0),
+                (2, 'persentase_keketetan', 5.5)",
+    )
+    .execute(&pool)
+    .await
+    .unwrap();
 
     ptn::router().with_state(AppState { db: pool })
 }
@@ -159,6 +175,22 @@ async fn detail_prodi_menampilkan_semua_rujukan_historis() {
     assert_eq!(data_resmi[2]["metrik"]["tingkat_keketetan"], 2.0);
     assert_eq!(data_resmi[0]["status"], "resmi");
     assert_eq!(data_resmi[0]["diakses_pada"], "2026-12-28");
+}
+
+#[tokio::test]
+async fn detail_prodi_menampilkan_data_resmi_per_prodi() {
+    let app = app_dengan_data().await;
+    let (status, json) = get_json(&app, "/2/prodi/12").await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    assert_eq!(json["rumpun"], serde_json::Value::Null);
+    assert_eq!(json["rujukan"].as_array().unwrap().len(), 0);
+
+    let data_resmi = json["data_resmi"].as_array().unwrap();
+    assert_eq!(data_resmi.len(), 2);
+    assert_eq!(data_resmi[0]["metrik"]["daya_tampung"], 30.0);
+    assert_eq!(data_resmi[1]["metrik"]["persentase_keketetan"], 5.5);
+    assert_eq!(data_resmi[0]["status"], "resmi");
+    assert_eq!(data_resmi[0]["catatan"], "disclaimer");
 }
 
 #[tokio::test]
