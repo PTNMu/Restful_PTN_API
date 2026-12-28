@@ -15,11 +15,12 @@ REST API open source untuk membantu **estimasi peluang masuk Perguruan Tinggi Ne
 - **Bukan ML**: perhitungan bersifat deterministik dan dapat diaudit.
 - **Jalur**: SNBP dan SNBT (Mandiri tidak termasuk).
 - **Provenance wajib**: setiap angka menyertakan `status` (`resmi`/`estimasi`), `sumber`, dan `diakses_pada`.
-- **Data resmi per rumpun**: daya tampung dan tingkat keketetan relatif per fakultas/sekolah/rumpun, dipisahkan dari rujukan per prodi.
+- **Data resmi per rumpun/prodi**: daya tampung dan tingkat keketetan relatif per fakultas/sekolah/rumpun (ITB), serta data resmi per prodi (UI) yang dipisahkan dari rujukan per prodi. Data UI memakai disclaimer `catatan`: acuan SNBP/SNBT tetap `snpmb.id`.
 - **Metrik rujukan per jalur**:
   - SNBP: `rata_rata_rapor` (0-100)
   - SNBT: `skor_total` dan subtes (`pu`, `ppu`, `pbm`, `pk`, `literasi_bahasa_inggris`, `penalaran_matematika`, serta `literasi_bahasa_indonesia` s.d. 2026 atau `literasi_ilmu_pengetahuan` mulai 2027)
 - **Metrik resmi rumpun**: `daya_tampung` dan `tingkat_keketetan` (1-4).
+- **Metrik resmi prodi**: `daya_tampung`, `pendaftar`, `diterima`, dan `persentase_keketetan` (persentase pendaftar yang diterima, 0-100; berbeda dari skala relatif 1-4 ITB).
 - **Nilai rujukan**: skor acuan historis per prodi-jalur (bukan batas resmi/passing grade). Jika ada beberapa tahun, sistem memakai **tahun terbaru** per jalur.
 - Respons menyertakan `tahun`, `status`, `sumber`, `diakses_pada`, dan `catatan`.
 
@@ -37,6 +38,7 @@ Tersedia saat ini:
 
 Belum tersedia:
 - Data resmi per rumpun untuk PTN selain ITB (ITB sudah tersedia untuk 18 rumpun, tahun 2026).
+- Data resmi per prodi baru tersedia untuk UI (65 prodi S1, tahun 2026) dan hanya muncul di detail prodi; belum ada endpoint ringkas per prodi.
 - Rujukan per prodi masih kosong; angka estimasi komunitas (mis. Skuling) tidak dimasukkan ke rujukan.
 - Endpoint prediksi (`/ptn/predict`) — menunggu aturan estimasi.
 
@@ -100,6 +102,8 @@ data/
   seed.json      # data rujukan (kontribusi manual)
 docs/            # dokumentasi perubahan (per slice/issue)
 ```
+
+Panduan integrasi frontend: [docs/0013-panduan-integrasi-frontend.md](docs/0013-panduan-integrasi-frontend.md).
 
 ## Kontribusi
 

@@ -1341,6 +1341,396 @@
       "ptn_id": 5,
       "nama": "Kedokteran",
       "jenjang": "S1"
+    },
+    {
+      "id": 221,
+      "ptn_id": 1,
+      "nama": "Akuntansi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 222,
+      "ptn_id": 1,
+      "nama": "Antropologi Sosial",
+      "jenjang": "S1"
+    },
+    {
+      "id": 223,
+      "ptn_id": 1,
+      "nama": "Arkeologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 224,
+      "ptn_id": 1,
+      "nama": "Arsitektur",
+      "jenjang": "S1"
+    },
+    {
+      "id": 225,
+      "ptn_id": 1,
+      "nama": "Arsitektur Interior",
+      "jenjang": "S1"
+    },
+    {
+      "id": 226,
+      "ptn_id": 1,
+      "nama": "Bahasa dan Kebudayaan Korea",
+      "jenjang": "S1"
+    },
+    {
+      "id": 227,
+      "ptn_id": 1,
+      "nama": "Biologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 228,
+      "ptn_id": 1,
+      "nama": "Bisnis Islam",
+      "jenjang": "S1"
+    },
+    {
+      "id": 229,
+      "ptn_id": 1,
+      "nama": "Farmasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 230,
+      "ptn_id": 1,
+      "nama": "Fisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 231,
+      "ptn_id": 1,
+      "nama": "Geofisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 232,
+      "ptn_id": 1,
+      "nama": "Geografi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 233,
+      "ptn_id": 1,
+      "nama": "Geologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 234,
+      "ptn_id": 1,
+      "nama": "Gizi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 235,
+      "ptn_id": 1,
+      "nama": "Ilmu Administrasi Fiskal",
+      "jenjang": "S1"
+    },
+    {
+      "id": 236,
+      "ptn_id": 1,
+      "nama": "Ilmu Administrasi Negara",
+      "jenjang": "S1"
+    },
+    {
+      "id": 237,
+      "ptn_id": 1,
+      "nama": "Ilmu Administrasi Niaga",
+      "jenjang": "S1"
+    },
+    {
+      "id": 238,
+      "ptn_id": 1,
+      "nama": "Ilmu Aktuaria",
+      "jenjang": "S1"
+    },
+    {
+      "id": 239,
+      "ptn_id": 1,
+      "nama": "Ilmu Ekonomi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 240,
+      "ptn_id": 1,
+      "nama": "Ilmu Ekonomi Islam",
+      "jenjang": "S1"
+    },
+    {
+      "id": 241,
+      "ptn_id": 1,
+      "nama": "Ilmu Filsafat",
+      "jenjang": "S1"
+    },
+    {
+      "id": 242,
+      "ptn_id": 1,
+      "nama": "Ilmu Hubungan Internasional",
+      "jenjang": "S1"
+    },
+    {
+      "id": 243,
+      "ptn_id": 1,
+      "nama": "Ilmu Hukum",
+      "jenjang": "S1"
+    },
+    {
+      "id": 244,
+      "ptn_id": 1,
+      "nama": "Ilmu Keperawatan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 245,
+      "ptn_id": 1,
+      "nama": "Ilmu Kesehatan Masyarakat",
+      "jenjang": "S1"
+    },
+    {
+      "id": 246,
+      "ptn_id": 1,
+      "nama": "Ilmu Kesejahteraan Sosial",
+      "jenjang": "S1"
+    },
+    {
+      "id": 247,
+      "ptn_id": 1,
+      "nama": "Ilmu Komputer",
+      "jenjang": "S1"
+    },
+    {
+      "id": 248,
+      "ptn_id": 1,
+      "nama": "Ilmu Komunikasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 249,
+      "ptn_id": 1,
+      "nama": "Ilmu Perpustakaan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 250,
+      "ptn_id": 1,
+      "nama": "Ilmu Politik",
+      "jenjang": "S1"
+    },
+    {
+      "id": 251,
+      "ptn_id": 1,
+      "nama": "Ilmu Psikologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 252,
+      "ptn_id": 1,
+      "nama": "Ilmu Sejarah",
+      "jenjang": "S1"
+    },
+    {
+      "id": 253,
+      "ptn_id": 1,
+      "nama": "Kecerdasan Artifisial",
+      "jenjang": "S1"
+    },
+    {
+      "id": 254,
+      "ptn_id": 1,
+      "nama": "Kesehatan Lingkungan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 255,
+      "ptn_id": 1,
+      "nama": "Keselamatan dan Kesehatan Kerja",
+      "jenjang": "S1"
+    },
+    {
+      "id": 256,
+      "ptn_id": 1,
+      "nama": "Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 257,
+      "ptn_id": 1,
+      "nama": "Kriminologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 258,
+      "ptn_id": 1,
+      "nama": "Manajemen",
+      "jenjang": "S1"
+    },
+    {
+      "id": 259,
+      "ptn_id": 1,
+      "nama": "Matematika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 260,
+      "ptn_id": 1,
+      "nama": "Pendidikan Dokter",
+      "jenjang": "S1"
+    },
+    {
+      "id": 261,
+      "ptn_id": 1,
+      "nama": "Pendidikan Dokter Gigi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 262,
+      "ptn_id": 1,
+      "nama": "Sastra Arab",
+      "jenjang": "S1"
+    },
+    {
+      "id": 263,
+      "ptn_id": 1,
+      "nama": "Sastra Belanda",
+      "jenjang": "S1"
+    },
+    {
+      "id": 264,
+      "ptn_id": 1,
+      "nama": "Sastra Cina",
+      "jenjang": "S1"
+    },
+    {
+      "id": 265,
+      "ptn_id": 1,
+      "nama": "Sastra Daerah untuk Sastra Jawa",
+      "jenjang": "S1"
+    },
+    {
+      "id": 266,
+      "ptn_id": 1,
+      "nama": "Sastra Indonesia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 267,
+      "ptn_id": 1,
+      "nama": "Sastra Inggris",
+      "jenjang": "S1"
+    },
+    {
+      "id": 268,
+      "ptn_id": 1,
+      "nama": "Sastra Jepang",
+      "jenjang": "S1"
+    },
+    {
+      "id": 269,
+      "ptn_id": 1,
+      "nama": "Sastra Jerman",
+      "jenjang": "S1"
+    },
+    {
+      "id": 270,
+      "ptn_id": 1,
+      "nama": "Sastra Perancis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 271,
+      "ptn_id": 1,
+      "nama": "Sastra Rusia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 272,
+      "ptn_id": 1,
+      "nama": "Sistem Informasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 273,
+      "ptn_id": 1,
+      "nama": "Sosiologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 274,
+      "ptn_id": 1,
+      "nama": "Statistika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 275,
+      "ptn_id": 1,
+      "nama": "Teknik Biomedis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 276,
+      "ptn_id": 1,
+      "nama": "Teknik Bioproses",
+      "jenjang": "S1"
+    },
+    {
+      "id": 277,
+      "ptn_id": 1,
+      "nama": "Teknik Elektro",
+      "jenjang": "S1"
+    },
+    {
+      "id": 278,
+      "ptn_id": 1,
+      "nama": "Teknik Industri",
+      "jenjang": "S1"
+    },
+    {
+      "id": 279,
+      "ptn_id": 1,
+      "nama": "Teknik Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 280,
+      "ptn_id": 1,
+      "nama": "Teknik Komputer",
+      "jenjang": "S1"
+    },
+    {
+      "id": 281,
+      "ptn_id": 1,
+      "nama": "Teknik Lingkungan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 282,
+      "ptn_id": 1,
+      "nama": "Teknik Mesin",
+      "jenjang": "S1"
+    },
+    {
+      "id": 283,
+      "ptn_id": 1,
+      "nama": "Teknik Metalurgi dan Material",
+      "jenjang": "S1"
+    },
+    {
+      "id": 284,
+      "ptn_id": 1,
+      "nama": "Teknik Perkapalan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 285,
+      "ptn_id": 1,
+      "nama": "Teknik Sipil",
+      "jenjang": "S1"
     }
   ],
   "rujukan": [],
@@ -2303,6 +2693,3388 @@
       "catatan": "Tingkat keketetan relatif SNBT 2026 (1 cukup ketat s.d. 4 sangat ketat) berdasarkan rasio diterima/peminat.",
       "metrik": {
         "tingkat_keketetan": 4
+      }
+    }
+  ],
+  "prodi_data": [
+    {
+      "prodi_id": 221,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 60
+      }
+    },
+    {
+      "prodi_id": 221,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1396,
+        "diterima": 60,
+        "persentase_keketetan": 4.3
+      }
+    },
+    {
+      "prodi_id": 221,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 90
+      }
+    },
+    {
+      "prodi_id": 221,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 2683,
+        "diterima": 91,
+        "persentase_keketetan": 3.39
+      }
+    },
+    {
+      "prodi_id": 222,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 222,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 224,
+        "diterima": 16,
+        "persentase_keketetan": 7.14
+      }
+    },
+    {
+      "prodi_id": 222,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 222,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 469,
+        "diterima": 24,
+        "persentase_keketetan": 5.12
+      }
+    },
+    {
+      "prodi_id": 223,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 223,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 149,
+        "diterima": 16,
+        "persentase_keketetan": 10.74
+      }
+    },
+    {
+      "prodi_id": 223,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 223,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 332,
+        "diterima": 25,
+        "persentase_keketetan": 7.53
+      }
+    },
+    {
+      "prodi_id": 224,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 224,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 339,
+        "diterima": 16,
+        "persentase_keketetan": 4.72
+      }
+    },
+    {
+      "prodi_id": 224,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 224,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 646,
+        "diterima": 25,
+        "persentase_keketetan": 3.87
+      }
+    },
+    {
+      "prodi_id": 225,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 10
+      }
+    },
+    {
+      "prodi_id": 225,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 257,
+        "diterima": 10,
+        "persentase_keketetan": 3.89
+      }
+    },
+    {
+      "prodi_id": 225,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 15
+      }
+    },
+    {
+      "prodi_id": 225,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 461,
+        "diterima": 15,
+        "persentase_keketetan": 3.25
+      }
+    },
+    {
+      "prodi_id": 226,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 11
+      }
+    },
+    {
+      "prodi_id": 226,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 197,
+        "diterima": 11,
+        "persentase_keketetan": 5.58
+      }
+    },
+    {
+      "prodi_id": 226,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 17
+      }
+    },
+    {
+      "prodi_id": 226,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 449,
+        "diterima": 18,
+        "persentase_keketetan": 4.01
+      }
+    },
+    {
+      "prodi_id": 227,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 27
+      }
+    },
+    {
+      "prodi_id": 227,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 343,
+        "diterima": 27,
+        "persentase_keketetan": 7.87
+      }
+    },
+    {
+      "prodi_id": 227,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 41
+      }
+    },
+    {
+      "prodi_id": 227,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 571,
+        "diterima": 42,
+        "persentase_keketetan": 7.36
+      }
+    },
+    {
+      "prodi_id": 228,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 10
+      }
+    },
+    {
+      "prodi_id": 228,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 240,
+        "diterima": 10,
+        "persentase_keketetan": 4.17
+      }
+    },
+    {
+      "prodi_id": 228,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 15
+      }
+    },
+    {
+      "prodi_id": 228,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 540,
+        "diterima": 15,
+        "persentase_keketetan": 2.78
+      }
+    },
+    {
+      "prodi_id": 229,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 39
+      }
+    },
+    {
+      "prodi_id": 229,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 729,
+        "diterima": 39,
+        "persentase_keketetan": 5.35
+      }
+    },
+    {
+      "prodi_id": 229,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 59
+      }
+    },
+    {
+      "prodi_id": 229,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 998,
+        "diterima": 62,
+        "persentase_keketetan": 6.21
+      }
+    },
+    {
+      "prodi_id": 230,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 28
+      }
+    },
+    {
+      "prodi_id": 230,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 207,
+        "diterima": 28,
+        "persentase_keketetan": 13.53
+      }
+    },
+    {
+      "prodi_id": 230,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 42
+      }
+    },
+    {
+      "prodi_id": 230,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 390,
+        "diterima": 42,
+        "persentase_keketetan": 10.77
+      }
+    },
+    {
+      "prodi_id": 231,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 231,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 194,
+        "diterima": 16,
+        "persentase_keketetan": 8.25
+      }
+    },
+    {
+      "prodi_id": 231,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 231,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 352,
+        "diterima": 25,
+        "persentase_keketetan": 7.1
+      }
+    },
+    {
+      "prodi_id": 232,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 28
+      }
+    },
+    {
+      "prodi_id": 232,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 280,
+        "diterima": 28,
+        "persentase_keketetan": 10.0
+      }
+    },
+    {
+      "prodi_id": 232,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 42
+      }
+    },
+    {
+      "prodi_id": 232,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 514,
+        "diterima": 42,
+        "persentase_keketetan": 8.17
+      }
+    },
+    {
+      "prodi_id": 233,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 233,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 252,
+        "diterima": 16,
+        "persentase_keketetan": 6.35
+      }
+    },
+    {
+      "prodi_id": 233,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 233,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 523,
+        "diterima": 24,
+        "persentase_keketetan": 4.59
+      }
+    },
+    {
+      "prodi_id": 234,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 13
+      }
+    },
+    {
+      "prodi_id": 234,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 373,
+        "diterima": 13,
+        "persentase_keketetan": 3.49
+      }
+    },
+    {
+      "prodi_id": 234,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 20
+      }
+    },
+    {
+      "prodi_id": 234,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 541,
+        "diterima": 21,
+        "persentase_keketetan": 3.88
+      }
+    },
+    {
+      "prodi_id": 235,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 33
+      }
+    },
+    {
+      "prodi_id": 235,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 438,
+        "diterima": 33,
+        "persentase_keketetan": 7.53
+      }
+    },
+    {
+      "prodi_id": 235,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 50
+      }
+    },
+    {
+      "prodi_id": 235,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1416,
+        "diterima": 50,
+        "persentase_keketetan": 3.53
+      }
+    },
+    {
+      "prodi_id": 236,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 33
+      }
+    },
+    {
+      "prodi_id": 236,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 334,
+        "diterima": 33,
+        "persentase_keketetan": 9.88
+      }
+    },
+    {
+      "prodi_id": 236,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 50
+      }
+    },
+    {
+      "prodi_id": 236,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1018,
+        "diterima": 51,
+        "persentase_keketetan": 5.01
+      }
+    },
+    {
+      "prodi_id": 237,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 33
+      }
+    },
+    {
+      "prodi_id": 237,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 460,
+        "diterima": 33,
+        "persentase_keketetan": 7.17
+      }
+    },
+    {
+      "prodi_id": 237,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 50
+      }
+    },
+    {
+      "prodi_id": 237,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1400,
+        "diterima": 50,
+        "persentase_keketetan": 3.57
+      }
+    },
+    {
+      "prodi_id": 238,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 238,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 373,
+        "diterima": 16,
+        "persentase_keketetan": 4.29
+      }
+    },
+    {
+      "prodi_id": 238,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 238,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 537,
+        "diterima": 25,
+        "persentase_keketetan": 4.66
+      }
+    },
+    {
+      "prodi_id": 239,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 30
+      }
+    },
+    {
+      "prodi_id": 239,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 586,
+        "diterima": 30,
+        "persentase_keketetan": 5.12
+      }
+    },
+    {
+      "prodi_id": 239,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 45
+      }
+    },
+    {
+      "prodi_id": 239,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1102,
+        "diterima": 45,
+        "persentase_keketetan": 4.08
+      }
+    },
+    {
+      "prodi_id": 240,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 10
+      }
+    },
+    {
+      "prodi_id": 240,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 205,
+        "diterima": 10,
+        "persentase_keketetan": 4.88
+      }
+    },
+    {
+      "prodi_id": 240,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 15
+      }
+    },
+    {
+      "prodi_id": 240,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 483,
+        "diterima": 15,
+        "persentase_keketetan": 3.11
+      }
+    },
+    {
+      "prodi_id": 241,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 241,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 141,
+        "diterima": 16,
+        "persentase_keketetan": 11.35
+      }
+    },
+    {
+      "prodi_id": 241,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 241,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 262,
+        "diterima": 24,
+        "persentase_keketetan": 9.16
+      }
+    },
+    {
+      "prodi_id": 242,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 12
+      }
+    },
+    {
+      "prodi_id": 242,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 598,
+        "diterima": 12,
+        "persentase_keketetan": 2.01
+      }
+    },
+    {
+      "prodi_id": 242,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 18
+      }
+    },
+    {
+      "prodi_id": 242,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1136,
+        "diterima": 19,
+        "persentase_keketetan": 1.67
+      }
+    },
+    {
+      "prodi_id": 243,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 114
+      }
+    },
+    {
+      "prodi_id": 243,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1690,
+        "diterima": 114,
+        "persentase_keketetan": 6.75
+      }
+    },
+    {
+      "prodi_id": 243,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 171
+      }
+    },
+    {
+      "prodi_id": 243,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 4187,
+        "diterima": 174,
+        "persentase_keketetan": 4.16
+      }
+    },
+    {
+      "prodi_id": 244,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 50
+      }
+    },
+    {
+      "prodi_id": 244,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 640,
+        "diterima": 50,
+        "persentase_keketetan": 7.81
+      }
+    },
+    {
+      "prodi_id": 244,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 75
+      }
+    },
+    {
+      "prodi_id": 244,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 943,
+        "diterima": 77,
+        "persentase_keketetan": 8.17
+      }
+    },
+    {
+      "prodi_id": 245,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 45
+      }
+    },
+    {
+      "prodi_id": 245,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 507,
+        "diterima": 45,
+        "persentase_keketetan": 8.88
+      }
+    },
+    {
+      "prodi_id": 245,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 68
+      }
+    },
+    {
+      "prodi_id": 245,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1115,
+        "diterima": 69,
+        "persentase_keketetan": 6.19
+      }
+    },
+    {
+      "prodi_id": 246,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 246,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 312,
+        "diterima": 16,
+        "persentase_keketetan": 5.13
+      }
+    },
+    {
+      "prodi_id": 246,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 246,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 793,
+        "diterima": 24,
+        "persentase_keketetan": 3.03
+      }
+    },
+    {
+      "prodi_id": 247,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 50
+      }
+    },
+    {
+      "prodi_id": 247,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 841,
+        "diterima": 50,
+        "persentase_keketetan": 5.95
+      }
+    },
+    {
+      "prodi_id": 247,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 75
+      }
+    },
+    {
+      "prodi_id": 247,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1490,
+        "diterima": 75,
+        "persentase_keketetan": 5.03
+      }
+    },
+    {
+      "prodi_id": 248,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 33
+      }
+    },
+    {
+      "prodi_id": 248,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1020,
+        "diterima": 33,
+        "persentase_keketetan": 3.24
+      }
+    },
+    {
+      "prodi_id": 248,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 44
+      }
+    },
+    {
+      "prodi_id": 248,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 2024,
+        "diterima": 45,
+        "persentase_keketetan": 2.22
+      }
+    },
+    {
+      "prodi_id": 249,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 249,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 334,
+        "diterima": 16,
+        "persentase_keketetan": 4.79
+      }
+    },
+    {
+      "prodi_id": 249,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 249,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 796,
+        "diterima": 24,
+        "persentase_keketetan": 3.02
+      }
+    },
+    {
+      "prodi_id": 250,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 250,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 358,
+        "diterima": 16,
+        "persentase_keketetan": 4.47
+      }
+    },
+    {
+      "prodi_id": 250,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 250,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 737,
+        "diterima": 24,
+        "persentase_keketetan": 3.26
+      }
+    },
+    {
+      "prodi_id": 251,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 66
+      }
+    },
+    {
+      "prodi_id": 251,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1315,
+        "diterima": 66,
+        "persentase_keketetan": 5.02
+      }
+    },
+    {
+      "prodi_id": 251,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 99
+      }
+    },
+    {
+      "prodi_id": 251,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 3186,
+        "diterima": 100,
+        "persentase_keketetan": 3.14
+      }
+    },
+    {
+      "prodi_id": 252,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 252,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 270,
+        "diterima": 16,
+        "persentase_keketetan": 5.93
+      }
+    },
+    {
+      "prodi_id": 252,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 252,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 401,
+        "diterima": 25,
+        "persentase_keketetan": 6.23
+      }
+    },
+    {
+      "prodi_id": 253,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 12
+      }
+    },
+    {
+      "prodi_id": 253,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 492,
+        "diterima": 12,
+        "persentase_keketetan": 2.44
+      }
+    },
+    {
+      "prodi_id": 253,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 18
+      }
+    },
+    {
+      "prodi_id": 253,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1003,
+        "diterima": 18,
+        "persentase_keketetan": 1.79
+      }
+    },
+    {
+      "prodi_id": 254,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 13
+      }
+    },
+    {
+      "prodi_id": 254,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 278,
+        "diterima": 13,
+        "persentase_keketetan": 4.68
+      }
+    },
+    {
+      "prodi_id": 254,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 20
+      }
+    },
+    {
+      "prodi_id": 254,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 528,
+        "diterima": 20,
+        "persentase_keketetan": 3.79
+      }
+    },
+    {
+      "prodi_id": 255,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 18
+      }
+    },
+    {
+      "prodi_id": 255,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 584,
+        "diterima": 18,
+        "persentase_keketetan": 3.08
+      }
+    },
+    {
+      "prodi_id": 255,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 27
+      }
+    },
+    {
+      "prodi_id": 255,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1330,
+        "diterima": 27,
+        "persentase_keketetan": 2.03
+      }
+    },
+    {
+      "prodi_id": 256,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 28
+      }
+    },
+    {
+      "prodi_id": 256,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 237,
+        "diterima": 28,
+        "persentase_keketetan": 11.81
+      }
+    },
+    {
+      "prodi_id": 256,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 42
+      }
+    },
+    {
+      "prodi_id": 256,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 357,
+        "diterima": 42,
+        "persentase_keketetan": 11.76
+      }
+    },
+    {
+      "prodi_id": 257,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 15
+      }
+    },
+    {
+      "prodi_id": 257,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 674,
+        "diterima": 15,
+        "persentase_keketetan": 2.23
+      }
+    },
+    {
+      "prodi_id": 257,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 23
+      }
+    },
+    {
+      "prodi_id": 257,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1468,
+        "diterima": 23,
+        "persentase_keketetan": 1.57
+      }
+    },
+    {
+      "prodi_id": 258,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 60
+      }
+    },
+    {
+      "prodi_id": 258,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1352,
+        "diterima": 60,
+        "persentase_keketetan": 4.44
+      }
+    },
+    {
+      "prodi_id": 258,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 90
+      }
+    },
+    {
+      "prodi_id": 258,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 2782,
+        "diterima": 90,
+        "persentase_keketetan": 3.24
+      }
+    },
+    {
+      "prodi_id": 259,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 259,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 275,
+        "diterima": 16,
+        "persentase_keketetan": 5.82
+      }
+    },
+    {
+      "prodi_id": 259,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 259,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 416,
+        "diterima": 24,
+        "persentase_keketetan": 5.77
+      }
+    },
+    {
+      "prodi_id": 260,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 60
+      }
+    },
+    {
+      "prodi_id": 260,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 2175,
+        "diterima": 60,
+        "persentase_keketetan": 2.76
+      }
+    },
+    {
+      "prodi_id": 260,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 90
+      }
+    },
+    {
+      "prodi_id": 260,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 3201,
+        "diterima": 93,
+        "persentase_keketetan": 2.91
+      }
+    },
+    {
+      "prodi_id": 261,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 31
+      }
+    },
+    {
+      "prodi_id": 261,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 580,
+        "diterima": 31,
+        "persentase_keketetan": 5.34
+      }
+    },
+    {
+      "prodi_id": 261,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 47
+      }
+    },
+    {
+      "prodi_id": 261,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1105,
+        "diterima": 47,
+        "persentase_keketetan": 4.25
+      }
+    },
+    {
+      "prodi_id": 262,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 262,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 357,
+        "diterima": 16,
+        "persentase_keketetan": 4.48
+      }
+    },
+    {
+      "prodi_id": 262,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 262,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 685,
+        "diterima": 24,
+        "persentase_keketetan": 3.5
+      }
+    },
+    {
+      "prodi_id": 263,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 263,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 152,
+        "diterima": 16,
+        "persentase_keketetan": 10.53
+      }
+    },
+    {
+      "prodi_id": 263,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 263,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 270,
+        "diterima": 24,
+        "persentase_keketetan": 8.89
+      }
+    },
+    {
+      "prodi_id": 264,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 264,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 421,
+        "diterima": 16,
+        "persentase_keketetan": 3.8
+      }
+    },
+    {
+      "prodi_id": 264,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 264,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 889,
+        "diterima": 24,
+        "persentase_keketetan": 2.7
+      }
+    },
+    {
+      "prodi_id": 265,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 265,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 81,
+        "diterima": 16,
+        "persentase_keketetan": 19.75
+      }
+    },
+    {
+      "prodi_id": 265,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 265,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 202,
+        "diterima": 26,
+        "persentase_keketetan": 12.87
+      }
+    },
+    {
+      "prodi_id": 266,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 266,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 292,
+        "diterima": 16,
+        "persentase_keketetan": 5.48
+      }
+    },
+    {
+      "prodi_id": 266,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 266,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 482,
+        "diterima": 24,
+        "persentase_keketetan": 4.98
+      }
+    },
+    {
+      "prodi_id": 267,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 267,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 510,
+        "diterima": 16,
+        "persentase_keketetan": 3.14
+      }
+    },
+    {
+      "prodi_id": 267,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 267,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 956,
+        "diterima": 24,
+        "persentase_keketetan": 2.51
+      }
+    },
+    {
+      "prodi_id": 268,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 268,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 267,
+        "diterima": 16,
+        "persentase_keketetan": 5.99
+      }
+    },
+    {
+      "prodi_id": 268,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 268,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 610,
+        "diterima": 25,
+        "persentase_keketetan": 4.1
+      }
+    },
+    {
+      "prodi_id": 269,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 11
+      }
+    },
+    {
+      "prodi_id": 269,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 165,
+        "diterima": 11,
+        "persentase_keketetan": 6.67
+      }
+    },
+    {
+      "prodi_id": 269,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 17
+      }
+    },
+    {
+      "prodi_id": 269,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 349,
+        "diterima": 18,
+        "persentase_keketetan": 5.16
+      }
+    },
+    {
+      "prodi_id": 270,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 11
+      }
+    },
+    {
+      "prodi_id": 270,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 134,
+        "diterima": 11,
+        "persentase_keketetan": 8.21
+      }
+    },
+    {
+      "prodi_id": 270,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 17
+      }
+    },
+    {
+      "prodi_id": 270,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 292,
+        "diterima": 18,
+        "persentase_keketetan": 6.16
+      }
+    },
+    {
+      "prodi_id": 271,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 271,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 85,
+        "diterima": 16,
+        "persentase_keketetan": 18.82
+      }
+    },
+    {
+      "prodi_id": 271,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 271,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 241,
+        "diterima": 24,
+        "persentase_keketetan": 9.96
+      }
+    },
+    {
+      "prodi_id": 272,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 50
+      }
+    },
+    {
+      "prodi_id": 272,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 640,
+        "diterima": 50,
+        "persentase_keketetan": 7.81
+      }
+    },
+    {
+      "prodi_id": 272,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 75
+      }
+    },
+    {
+      "prodi_id": 272,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1383,
+        "diterima": 75,
+        "persentase_keketetan": 5.42
+      }
+    },
+    {
+      "prodi_id": 273,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 273,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 425,
+        "diterima": 16,
+        "persentase_keketetan": 3.76
+      }
+    },
+    {
+      "prodi_id": 273,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 273,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 678,
+        "diterima": 25,
+        "persentase_keketetan": 3.69
+      }
+    },
+    {
+      "prodi_id": 274,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 16
+      }
+    },
+    {
+      "prodi_id": 274,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 298,
+        "diterima": 16,
+        "persentase_keketetan": 5.37
+      }
+    },
+    {
+      "prodi_id": 274,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 274,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 488,
+        "diterima": 24,
+        "persentase_keketetan": 4.92
+      }
+    },
+    {
+      "prodi_id": 275,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 10
+      }
+    },
+    {
+      "prodi_id": 275,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 309,
+        "diterima": 10,
+        "persentase_keketetan": 3.24
+      }
+    },
+    {
+      "prodi_id": 275,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 15
+      }
+    },
+    {
+      "prodi_id": 275,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 435,
+        "diterima": 15,
+        "persentase_keketetan": 3.45
+      }
+    },
+    {
+      "prodi_id": 276,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 14
+      }
+    },
+    {
+      "prodi_id": 276,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 260,
+        "diterima": 14,
+        "persentase_keketetan": 5.38
+      }
+    },
+    {
+      "prodi_id": 276,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 21
+      }
+    },
+    {
+      "prodi_id": 276,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 349,
+        "diterima": 21,
+        "persentase_keketetan": 6.02
+      }
+    },
+    {
+      "prodi_id": 277,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 30
+      }
+    },
+    {
+      "prodi_id": 277,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 516,
+        "diterima": 30,
+        "persentase_keketetan": 5.81
+      }
+    },
+    {
+      "prodi_id": 277,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 45
+      }
+    },
+    {
+      "prodi_id": 277,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1231,
+        "diterima": 46,
+        "persentase_keketetan": 3.74
+      }
+    },
+    {
+      "prodi_id": 278,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 47
+      }
+    },
+    {
+      "prodi_id": 278,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 665,
+        "diterima": 47,
+        "persentase_keketetan": 7.07
+      }
+    },
+    {
+      "prodi_id": 278,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 71
+      }
+    },
+    {
+      "prodi_id": 278,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1981,
+        "diterima": 71,
+        "persentase_keketetan": 3.58
+      }
+    },
+    {
+      "prodi_id": 279,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 29
+      }
+    },
+    {
+      "prodi_id": 279,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 356,
+        "diterima": 29,
+        "persentase_keketetan": 8.15
+      }
+    },
+    {
+      "prodi_id": 279,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 44
+      }
+    },
+    {
+      "prodi_id": 279,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 786,
+        "diterima": 44,
+        "persentase_keketetan": 5.6
+      }
+    },
+    {
+      "prodi_id": 280,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 22
+      }
+    },
+    {
+      "prodi_id": 280,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 414,
+        "diterima": 22,
+        "persentase_keketetan": 5.31
+      }
+    },
+    {
+      "prodi_id": 280,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 33
+      }
+    },
+    {
+      "prodi_id": 280,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 679,
+        "diterima": 33,
+        "persentase_keketetan": 4.86
+      }
+    },
+    {
+      "prodi_id": 281,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 24
+      }
+    },
+    {
+      "prodi_id": 281,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 360,
+        "diterima": 24,
+        "persentase_keketetan": 6.67
+      }
+    },
+    {
+      "prodi_id": 281,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 36
+      }
+    },
+    {
+      "prodi_id": 281,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 880,
+        "diterima": 36,
+        "persentase_keketetan": 4.09
+      }
+    },
+    {
+      "prodi_id": 282,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 40
+      }
+    },
+    {
+      "prodi_id": 282,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 505,
+        "diterima": 40,
+        "persentase_keketetan": 7.92
+      }
+    },
+    {
+      "prodi_id": 282,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 60
+      }
+    },
+    {
+      "prodi_id": 282,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1255,
+        "diterima": 60,
+        "persentase_keketetan": 4.78
+      }
+    },
+    {
+      "prodi_id": 283,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 34
+      }
+    },
+    {
+      "prodi_id": 283,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 436,
+        "diterima": 34,
+        "persentase_keketetan": 7.8
+      }
+    },
+    {
+      "prodi_id": 283,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 51
+      }
+    },
+    {
+      "prodi_id": 283,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1179,
+        "diterima": 51,
+        "persentase_keketetan": 4.33
+      }
+    },
+    {
+      "prodi_id": 284,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 26
+      }
+    },
+    {
+      "prodi_id": 284,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 233,
+        "diterima": 26,
+        "persentase_keketetan": 11.16
+      }
+    },
+    {
+      "prodi_id": 284,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 39
+      }
+    },
+    {
+      "prodi_id": 284,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 644,
+        "diterima": 39,
+        "persentase_keketetan": 6.06
+      }
+    },
+    {
+      "prodi_id": 285,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 40
+      }
+    },
+    {
+      "prodi_id": 285,
+      "jalur": "snbp",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 490,
+        "diterima": 40,
+        "persentase_keketetan": 8.16
+      }
+    },
+    {
+      "prodi_id": 285,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/daya-tampung-s1-reguler-vokasi-2026",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Daya tampung bukan ambang skor kelulusan.",
+      "metrik": {
+        "daya_tampung": 60
+      }
+    },
+    {
+      "prodi_id": 285,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "status": "resmi",
+      "sumber": "https://simak.ui.ac.id/keketatan-s1-vokasi-ui-2025",
+      "diakses_pada": "2026-12-28",
+      "catatan": "Data resmi UI (SIMAK UI; URL halaman memuat 2025, tabel berlabel 2026). Jika ada perbedaan data SNBP/SNBT, acuan utama adalah snpmb.id. Persentase keketetan = diterima/pendaftar x 100; bukan ambang skor kelulusan.",
+      "metrik": {
+        "pendaftar": 1043,
+        "diterima": 61,
+        "persentase_keketetan": 5.85
       }
     }
   ]

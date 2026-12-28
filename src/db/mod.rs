@@ -1,6 +1,7 @@
 mod migrations;
 mod seed;
 
+pub mod prodi_data;
 pub mod ptn;
 pub mod rujukan;
 pub mod rumpun;

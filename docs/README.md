@@ -26,3 +26,5 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0009 - Detail Prodi & Data ITS](./0009-detail-prodi-dan-data-its.md)
 - [0010 - Data Rujukan ITB SNBT 2026](./0010-data-rujukan-itb-snbt-2026.md)
 - [0011 - Data Resmi per Rumpun dan Provenance Wajib](./0011-data-resmi-rumpun-dan-provenance.md)
+- [0012 - Data Resmi per Prodi UI](./0012-data-resmi-prodi-ui.md)
+- [0013 - Panduan Integrasi Frontend](./0013-panduan-integrasi-frontend.md)

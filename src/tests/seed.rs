@@ -22,6 +22,7 @@ async fn migrations_and_empty_seed_work() {
         rumpun: vec![],
         prodi_rumpun: vec![],
         rumpun_data: vec![],
+        prodi_data: vec![],
         rujukan: vec![],
     };
     validate_seed(&seed).unwrap();
@@ -45,6 +46,7 @@ async fn duplicate_ptn_id_rejected() {
         rumpun: vec![],
         prodi_rumpun: vec![],
         rumpun_data: vec![],
+        prodi_data: vec![],
         rujukan: vec![],
     };
     let err = validate_seed(&seed).unwrap_err();
@@ -66,6 +68,7 @@ fn seed_dengan_rujukan(rujukan: Vec<RujukanSeed>) -> SeedData {
         rumpun: vec![],
         prodi_rumpun: vec![],
         rumpun_data: vec![],
+        prodi_data: vec![],
         rujukan,
     }
 }
@@ -106,6 +109,7 @@ fn seed_dengan_rumpun(rumpun_data: Vec<RumpunDataSeed>) -> SeedData {
             rumpun_id: 100,
         }],
         rumpun_data,
+        prodi_data: vec![],
         rujukan: vec![],
     }
 }

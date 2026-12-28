@@ -4,12 +4,14 @@ use crate::{
     error::AppError,
     models::seed::SeedData,
     services::{
-        metrik::{JALUR_VALID, rentang_metrik, rentang_metrik_rumpun},
+        metrik::{JALUR_VALID, rentang_metrik},
         provenance::{STATUS_VALID, tanggal_iso_valid},
     },
 };
 
-fn validasi_provenance(
+use super::validate_data::{validasi_prodi_data, validasi_rumpun_data};
+
+pub(super) fn validasi_provenance(
     status: &str,
     sumber: &str,
     diakses_pada: &str,
@@ -154,65 +156,8 @@ pub(crate) fn validate_seed(seed: &SeedData) -> Result<(), AppError> {
         }
     }
 
-    let mut rumpun_data_keys = HashSet::new();
-    for data in &seed.rumpun_data {
-        if !rumpun_ids.contains(&data.rumpun_id) {
-            return Err(AppError::BadRequest(format!(
-                "seed tidak valid: data rumpun mengacu ke rumpun_id {} yang tidak ada",
-                data.rumpun_id
-            )));
-        }
-        if !JALUR_VALID.contains(&data.jalur.as_str()) {
-            return Err(AppError::BadRequest(format!(
-                "seed tidak valid: jalur '{}' untuk rumpun_id {} tidak dikenal",
-                data.jalur, data.rumpun_id
-            )));
-        }
-        if data.tahun < 2000 {
-            return Err(AppError::BadRequest(format!(
-                "seed tidak valid: tahun data rumpun_id {} tidak valid",
-                data.rumpun_id
-            )));
-        }
-        validasi_provenance(
-            &data.status,
-            &data.sumber,
-            &data.diakses_pada,
-            &format!("data rumpun_id {}", data.rumpun_id),
-        )?;
-        if data.metrik.is_empty() {
-            return Err(AppError::BadRequest(format!(
-                "seed tidak valid: metrik data rumpun_id {} jalur {} tahun {} kosong",
-                data.rumpun_id, data.jalur, data.tahun
-            )));
-        }
-        for (metrik, nilai) in &data.metrik {
-            let Some((min, max)) = rentang_metrik_rumpun(&data.jalur, metrik) else {
-                return Err(AppError::BadRequest(format!(
-                    "seed tidak valid: metrik rumpun '{}' tidak dikenal untuk jalur {} (rumpun_id {})",
-                    metrik, data.jalur, data.rumpun_id
-                )));
-            };
-            if !nilai.is_finite() || *nilai < min || *nilai > max || nilai.fract() != 0.0 {
-                return Err(AppError::BadRequest(format!(
-                    "seed tidak valid: metrik rumpun '{}' rumpun_id {} harus bilangan bulat {}-{}",
-                    metrik, data.rumpun_id, min, max
-                )));
-            }
-        }
-        let key = (
-            data.rumpun_id,
-            data.jalur.clone(),
-            data.tahun,
-            data.sumber.trim().to_string(),
-        );
-        if !rumpun_data_keys.insert(key) {
-            return Err(AppError::Conflict(format!(
-                "seed duplikat: data rumpun_id {} jalur {} tahun {} sumber {} muncul lebih dari sekali",
-                data.rumpun_id, data.jalur, data.tahun, data.sumber
-            )));
-        }
-    }
+    validasi_rumpun_data(&seed.rumpun_data, &rumpun_ids)?;
+    validasi_prodi_data(&seed.prodi_data, &prodi_ids)?;
 
     let mut rujukan_keys = HashSet::new();
     for r in &seed.rujukan {

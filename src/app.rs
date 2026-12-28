@@ -43,7 +43,7 @@ pub struct AppState {
     info(
         title = "PTN REST API",
         version = "0.1.0",
-        description = "API data PTN dengan provenance: data resmi per rumpun dan rujukan historis dipisahkan. Hasil bersifat estimasi, bukan hasil resmi seleksi."
+        description = "API data PTN dengan provenance: data resmi per rumpun/prodi dan rujukan historis dipisahkan. Hasil bersifat estimasi, bukan hasil resmi seleksi."
     )
 )]
 pub struct ApiDoc;
