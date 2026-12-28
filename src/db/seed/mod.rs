@@ -1,0 +1,180 @@
+mod validate;
+
+use std::{fs, path::Path};
+
+use crate::{db::DbPool, error::AppError, models::seed::SeedData};
+
+pub(crate) use validate::validate_seed;
+
+pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
+    let path = Path::new(seed_path);
+    if !path.exists() {
+        tracing::warn!("file seed tidak ditemukan: {} (dilewati)", seed_path);
+        return Ok(());
+    }
+
+    let content = fs::read_to_string(path)?;
+    let seed: SeedData = serde_json::from_str(&content)
+        .map_err(|e| AppError::BadRequest(format!("format seed.json tidak valid: {e}")))?;
+
+    validate_seed(&seed)?;
+
+    let mut tx = pool.begin().await?;
+
+    for ptn in &seed.ptn {
+        sqlx::query(
+            r#"
+            INSERT INTO ptn (id, nama)
+            VALUES (?, ?)
+            ON CONFLICT(id) DO UPDATE SET nama = excluded.nama
+            "#,
+        )
+        .bind(ptn.id)
+        .bind(ptn.nama.trim())
+        .execute(&mut *tx)
+        .await?;
+    }
+
+    for prodi in &seed.prodi {
+        sqlx::query(
+            r#"
+            INSERT INTO prodi (id, ptn_id, nama, jenjang)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                ptn_id = excluded.ptn_id,
+                nama = excluded.nama,
+                jenjang = excluded.jenjang
+            "#,
+        )
+        .bind(prodi.id)
+        .bind(prodi.ptn_id)
+        .bind(prodi.nama.trim())
+        .bind(prodi.jenjang.trim())
+        .execute(&mut *tx)
+        .await?;
+    }
+
+    for rumpun in &seed.rumpun {
+        sqlx::query(
+            r#"
+            INSERT INTO rumpun (id, ptn_id, kode, nama)
+            VALUES (?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                ptn_id = excluded.ptn_id,
+                kode = excluded.kode,
+                nama = excluded.nama
+            "#,
+        )
+        .bind(rumpun.id)
+        .bind(rumpun.ptn_id)
+        .bind(rumpun.kode.trim())
+        .bind(rumpun.nama.trim())
+        .execute(&mut *tx)
+        .await?;
+    }
+
+    for mapping in &seed.prodi_rumpun {
+        sqlx::query(
+            r#"
+            INSERT INTO prodi_rumpun (prodi_id, rumpun_id)
+            VALUES (?, ?)
+            ON CONFLICT(prodi_id) DO UPDATE SET rumpun_id = excluded.rumpun_id
+            "#,
+        )
+        .bind(mapping.prodi_id)
+        .bind(mapping.rumpun_id)
+        .execute(&mut *tx)
+        .await?;
+    }
+
+    for data in &seed.rumpun_data {
+        let catatan = catatan_terisi(data.catatan.as_deref());
+        let data_id: i64 = sqlx::query_scalar(
+            r#"
+            INSERT INTO rumpun_data (rumpun_id, jalur, tahun, status, sumber, diakses_pada, catatan)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(rumpun_id, jalur, tahun, sumber) DO UPDATE SET
+                status = excluded.status,
+                diakses_pada = excluded.diakses_pada,
+                catatan = excluded.catatan
+            RETURNING id
+            "#,
+        )
+        .bind(data.rumpun_id)
+        .bind(&data.jalur)
+        .bind(data.tahun)
+        .bind(&data.status)
+        .bind(data.sumber.trim())
+        .bind(data.diakses_pada.trim())
+        .bind(catatan)
+        .fetch_one(&mut *tx)
+        .await?;
+
+        sqlx::query("DELETE FROM rumpun_data_metrik WHERE data_id = ?")
+            .bind(data_id)
+            .execute(&mut *tx)
+            .await?;
+        for (metrik, nilai) in &data.metrik {
+            sqlx::query("INSERT INTO rumpun_data_metrik (data_id, metrik, nilai) VALUES (?, ?, ?)")
+                .bind(data_id)
+                .bind(metrik)
+                .bind(nilai)
+                .execute(&mut *tx)
+                .await?;
+        }
+    }
+
+    for r in &seed.rujukan {
+        let catatan = catatan_terisi(r.catatan.as_deref());
+        let rujukan_id: i64 = sqlx::query_scalar(
+            r#"
+            INSERT INTO rujukan (prodi_id, jalur, tahun, status, sumber, diakses_pada, catatan)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(prodi_id, jalur, tahun) DO UPDATE SET
+                status = excluded.status,
+                sumber = excluded.sumber,
+                diakses_pada = excluded.diakses_pada,
+                catatan = excluded.catatan
+            RETURNING id
+            "#,
+        )
+        .bind(r.prodi_id)
+        .bind(&r.jalur)
+        .bind(r.tahun)
+        .bind(&r.status)
+        .bind(r.sumber.trim())
+        .bind(r.diakses_pada.trim())
+        .bind(catatan)
+        .fetch_one(&mut *tx)
+        .await?;
+
+        sqlx::query("DELETE FROM rujukan_metrik WHERE rujukan_id = ?")
+            .bind(rujukan_id)
+            .execute(&mut *tx)
+            .await?;
+        for (metrik, nilai) in &r.metrik {
+            sqlx::query("INSERT INTO rujukan_metrik (rujukan_id, metrik, nilai) VALUES (?, ?, ?)")
+                .bind(rujukan_id)
+                .bind(metrik)
+                .bind(nilai)
+                .execute(&mut *tx)
+                .await?;
+        }
+    }
+
+    tx.commit().await?;
+    tracing::info!(
+        "seed dimuat: {} ptn, {} prodi, {} rumpun, {} data rumpun, {} rujukan",
+        seed.ptn.len(),
+        seed.prodi.len(),
+        seed.rumpun.len(),
+        seed.rumpun_data.len(),
+        seed.rujukan.len()
+    );
+
+    Ok(())
+}
+
+fn catatan_terisi(catatan: Option<&str>) -> Option<&str> {
+    catatan.map(str::trim).filter(|s| !s.is_empty())
+}

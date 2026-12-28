@@ -9,7 +9,11 @@ use utoipa::IntoParams;
 use crate::{
     app::AppState,
     error::AppError,
-    models::{prodi::ProdiDenganRujukan, ptn::Ptn},
+    models::{
+        prodi::{DetailProdi, ProdiDenganRujukan},
+        ptn::Ptn,
+        rumpun::RumpunDenganData,
+    },
     services::ptn as ptn_service,
 };
 
@@ -19,6 +23,7 @@ pub fn router() -> Router<AppState> {
         .route("/prodi", get(cari_prodi))
         .route("/{id}/prodi", get(list_prodi_by_ptn))
         .route("/{id}/prodi/{prodi_id}", get(detail_prodi))
+        .route("/{id}/rumpun", get(list_rumpun_by_ptn))
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
@@ -110,7 +115,7 @@ pub async fn list_prodi_by_ptn(
     Ok(Json(prodi))
 }
 
-/// Detail prodi beserta seluruh rujukan historis
+/// Detail prodi beserta rumpun, data resmi, dan rujukan historis
 #[utoipa::path(
     get,
     path = "/ptn/{id}/prodi/{prodi_id}",
@@ -120,7 +125,7 @@ pub async fn list_prodi_by_ptn(
         ("prodi_id" = i64, Path, description = "ID prodi")
     ),
     responses(
-        (status = 200, description = "Detail prodi", body = ProdiDenganRujukan),
+        (status = 200, description = "Detail prodi", body = DetailProdi),
         (status = 404, description = "PTN atau prodi tidak ditemukan", body = crate::error::ErrorBody),
         (status = 500, description = "Internal error", body = crate::error::ErrorBody)
     )
@@ -128,7 +133,27 @@ pub async fn list_prodi_by_ptn(
 pub async fn detail_prodi(
     State(state): State<AppState>,
     Path((id, prodi_id)): Path<(i64, i64)>,
-) -> Result<Json<ProdiDenganRujukan>, AppError> {
+) -> Result<Json<DetailProdi>, AppError> {
     let prodi = ptn_service::detail_prodi(&state.db, id, prodi_id).await?;
     Ok(Json(prodi))
+}
+
+/// Daftar rumpun/fakultas pada PTN beserta prodi dan data resmi
+#[utoipa::path(
+    get,
+    path = "/ptn/{id}/rumpun",
+    tag = "PTN",
+    params(("id" = i64, Path, description = "ID PTN")),
+    responses(
+        (status = 200, description = "Daftar rumpun", body = Vec<RumpunDenganData>),
+        (status = 404, description = "PTN tidak ditemukan", body = crate::error::ErrorBody),
+        (status = 500, description = "Internal error", body = crate::error::ErrorBody)
+    )
+)]
+pub async fn list_rumpun_by_ptn(
+    State(state): State<AppState>,
+    Path(id): Path<i64>,
+) -> Result<Json<Vec<RumpunDenganData>>, AppError> {
+    let rumpun = ptn_service::list_rumpun_by_ptn(&state.db, id).await?;
+    Ok(Json(rumpun))
 }

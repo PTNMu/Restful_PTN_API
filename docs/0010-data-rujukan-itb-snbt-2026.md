@@ -1,5 +1,7 @@
 # 0010 - Data Rujukan ITB SNBT 2026
 
+> **Status:** Digantikan oleh [0011](./0011-data-resmi-rumpun-dan-provenance.md). 50 rujukan Skuling sudah dihapus karena merupakan estimasi pihak ketiga dan tidak bisa diverifikasi ke sumber resmi.
+
 ## Konteks
 
 Mengisi `rujukan` pertama untuk prodi ITB berdasarkan tiga tautan yang diberikan pengguna:
