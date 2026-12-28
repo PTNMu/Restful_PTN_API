@@ -101,3 +101,28 @@ async fn jalur_tidak_valid_ditolak() {
     let (status, _) = get_json(&app, "/prodi?jalur=mandiri").await;
     assert_eq!(status, axum::http::StatusCode::BAD_REQUEST);
 }
+
+#[tokio::test]
+async fn detail_prodi_menampilkan_semua_rujukan_historis() {
+    let app = app_dengan_data().await;
+    let (status, json) = get_json(&app, "/1/prodi/10").await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    assert_eq!(json["nama"], "Informatika");
+    assert_eq!(json["ptn_nama"], "PTN A");
+
+    let rujukan = json["rujukan"].as_array().unwrap();
+    assert_eq!(rujukan.len(), 3);
+    assert_eq!(rujukan[0]["jalur"], "snbp");
+    assert_eq!(rujukan[0]["tahun"], 2026);
+    assert_eq!(rujukan[1]["tahun"], 2025);
+    assert_eq!(rujukan[2]["jalur"], "snbt");
+}
+
+#[tokio::test]
+async fn detail_prodi_tidak_ditemukan() {
+    let app = app_dengan_data().await;
+    let (status, _) = get_json(&app, "/1/prodi/999").await;
+    assert_eq!(status, axum::http::StatusCode::NOT_FOUND);
+    let (status, _) = get_json(&app, "/2/prodi/10").await;
+    assert_eq!(status, axum::http::StatusCode::NOT_FOUND);
+}

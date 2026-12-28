@@ -86,6 +86,56 @@ pub async fn prodi_by_ptn(
     Ok(rows)
 }
 
+pub async fn detail_prodi(
+    db: &DbPool,
+    ptn_id: i64,
+    prodi_id: i64,
+) -> Result<Option<ProdiRow>, AppError> {
+    let row = sqlx::query_as::<_, ProdiRow>(
+        r#"
+        SELECT p.id, p.ptn_id, pt.nama AS ptn_nama, p.nama, p.jenjang
+        FROM prodi p
+        JOIN ptn pt ON pt.id = p.ptn_id
+        WHERE p.id = ? AND p.ptn_id = ?
+        "#,
+    )
+    .bind(prodi_id)
+    .bind(ptn_id)
+    .fetch_optional(db)
+    .await?;
+    Ok(row)
+}
+
+pub async fn rujukan_prodi(db: &DbPool, prodi_id: i64) -> Result<Vec<RujukanRow>, AppError> {
+    let rows = sqlx::query_as::<_, RujukanRow>(
+        r#"
+        SELECT id, prodi_id, jalur, tahun, sumber, catatan
+        FROM rujukan
+        WHERE prodi_id = ?
+        ORDER BY jalur ASC, tahun DESC
+        "#,
+    )
+    .bind(prodi_id)
+    .fetch_all(db)
+    .await?;
+    Ok(rows)
+}
+
+pub async fn metrik_prodi(db: &DbPool, prodi_id: i64) -> Result<Vec<MetrikRow>, AppError> {
+    let rows = sqlx::query_as::<_, MetrikRow>(
+        r#"
+        SELECT rm.rujukan_id, rm.metrik, rm.nilai
+        FROM rujukan_metrik rm
+        JOIN rujukan r ON r.id = rm.rujukan_id
+        WHERE r.prodi_id = ?
+        "#,
+    )
+    .bind(prodi_id)
+    .fetch_all(db)
+    .await?;
+    Ok(rows)
+}
+
 // shortcut: query latest rujukan for all prodi, filter per prodi in memory; narrow with IN() when rujukan grows.
 pub async fn rujukan_terbaru(
     db: &DbPool,

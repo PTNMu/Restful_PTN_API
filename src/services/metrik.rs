@@ -33,6 +33,18 @@ pub fn rentang_metrik(jalur: &str, tahun: i64, metrik: &str) -> Option<(f64, f64
     }
 }
 
+/// Metrik resmi per rumpun. Nilai keduanya harus bilangan bulat.
+pub fn rentang_metrik_rumpun(jalur: &str, metrik: &str) -> Option<(f64, f64)> {
+    if !JALUR_VALID.contains(&jalur) {
+        return None;
+    }
+    match metrik {
+        "daya_tampung" => Some((0.0, 1_000_000.0)),
+        "tingkat_keketetan" => Some((1.0, 4.0)),
+        _ => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -50,5 +62,19 @@ mod tests {
         assert!(rentang_metrik("snbp", 2026, "skor_total").is_none());
         assert!(rentang_metrik("snbt", 2026, "rata_rata_rapor").is_none());
         assert!(rentang_metrik("mandiri", 2026, "skor_total").is_none());
+    }
+
+    #[test]
+    fn metrik_rumpun_validasi() {
+        assert_eq!(
+            rentang_metrik_rumpun("snbp", "daya_tampung"),
+            Some((0.0, 1_000_000.0))
+        );
+        assert_eq!(
+            rentang_metrik_rumpun("snbt", "tingkat_keketetan"),
+            Some((1.0, 4.0))
+        );
+        assert!(rentang_metrik_rumpun("snbp", "skor_total").is_none());
+        assert!(rentang_metrik_rumpun("mandiri", "daya_tampung").is_none());
     }
 }

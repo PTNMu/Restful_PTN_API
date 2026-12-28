@@ -15,6 +15,10 @@
     {
       "id": 4,
       "nama": "Universitas Brawijaya"
+    },
+    {
+      "id": 5,
+      "nama": "Institut Teknologi Sepuluh Nopember"
     }
   ],
   "prodi": [
@@ -1055,7 +1059,790 @@
       "ptn_id": 4,
       "nama": "Ilmu Gizi",
       "jenjang": "S1"
+    },
+    {
+      "id": 174,
+      "ptn_id": 5,
+      "nama": "Fisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 175,
+      "ptn_id": 5,
+      "nama": "Matematika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 176,
+      "ptn_id": 5,
+      "nama": "Statistika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 177,
+      "ptn_id": 5,
+      "nama": "Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 178,
+      "ptn_id": 5,
+      "nama": "Biologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 179,
+      "ptn_id": 5,
+      "nama": "Aktuaria",
+      "jenjang": "S1"
+    },
+    {
+      "id": 180,
+      "ptn_id": 5,
+      "nama": "Sains Analitik dan Instrumentasi Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 181,
+      "ptn_id": 5,
+      "nama": "Sains Data",
+      "jenjang": "S1"
+    },
+    {
+      "id": 182,
+      "ptn_id": 5,
+      "nama": "Bioteknologi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 183,
+      "ptn_id": 5,
+      "nama": "Teknik Mesin",
+      "jenjang": "S1"
+    },
+    {
+      "id": 184,
+      "ptn_id": 5,
+      "nama": "Rekayasa Keselamatan Proses",
+      "jenjang": "S1"
+    },
+    {
+      "id": 185,
+      "ptn_id": 5,
+      "nama": "Teknik Kimia",
+      "jenjang": "S1"
+    },
+    {
+      "id": 186,
+      "ptn_id": 5,
+      "nama": "Teknik Pangan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 187,
+      "ptn_id": 5,
+      "nama": "Teknik Fisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 188,
+      "ptn_id": 5,
+      "nama": "Teknik Industri",
+      "jenjang": "S1"
+    },
+    {
+      "id": 189,
+      "ptn_id": 5,
+      "nama": "Teknik Material",
+      "jenjang": "S1"
+    },
+    {
+      "id": 190,
+      "ptn_id": 5,
+      "nama": "Teknik Sipil",
+      "jenjang": "S1"
+    },
+    {
+      "id": 191,
+      "ptn_id": 5,
+      "nama": "Arsitektur",
+      "jenjang": "S1"
+    },
+    {
+      "id": 192,
+      "ptn_id": 5,
+      "nama": "Teknik Lingkungan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 193,
+      "ptn_id": 5,
+      "nama": "Teknik Geomatika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 194,
+      "ptn_id": 5,
+      "nama": "Perencanaan Wilayah dan Kota",
+      "jenjang": "S1"
+    },
+    {
+      "id": 195,
+      "ptn_id": 5,
+      "nama": "Teknik Geofisika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 196,
+      "ptn_id": 5,
+      "nama": "Teknik Pertambangan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 197,
+      "ptn_id": 5,
+      "nama": "Teknik Perkapalan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 198,
+      "ptn_id": 5,
+      "nama": "Teknik Sistem Perkapalan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 199,
+      "ptn_id": 5,
+      "nama": "Teknik Kelautan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 200,
+      "ptn_id": 5,
+      "nama": "Teknik Lepas Pantai",
+      "jenjang": "S1"
+    },
+    {
+      "id": 201,
+      "ptn_id": 5,
+      "nama": "Teknik Transportasi Laut",
+      "jenjang": "S1"
+    },
+    {
+      "id": 202,
+      "ptn_id": 5,
+      "nama": "Teknik Elektro",
+      "jenjang": "S1"
+    },
+    {
+      "id": 203,
+      "ptn_id": 5,
+      "nama": "Teknik Informatika",
+      "jenjang": "S1"
+    },
+    {
+      "id": 204,
+      "ptn_id": 5,
+      "nama": "Rekayasa Perangkat Lunak",
+      "jenjang": "S1"
+    },
+    {
+      "id": 205,
+      "ptn_id": 5,
+      "nama": "Rekayasa Kecerdasan Artifisial",
+      "jenjang": "S1"
+    },
+    {
+      "id": 206,
+      "ptn_id": 5,
+      "nama": "Sistem Informasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 207,
+      "ptn_id": 5,
+      "nama": "Inovasi Digital",
+      "jenjang": "S1"
+    },
+    {
+      "id": 208,
+      "ptn_id": 5,
+      "nama": "Teknik Komputer",
+      "jenjang": "S1"
+    },
+    {
+      "id": 209,
+      "ptn_id": 5,
+      "nama": "Teknik Biomedik",
+      "jenjang": "S1"
+    },
+    {
+      "id": 210,
+      "ptn_id": 5,
+      "nama": "Teknologi Informasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 211,
+      "ptn_id": 5,
+      "nama": "Teknik Telekomunikasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 212,
+      "ptn_id": 5,
+      "nama": "Desain Produk",
+      "jenjang": "S1"
+    },
+    {
+      "id": 213,
+      "ptn_id": 5,
+      "nama": "Desain Interior",
+      "jenjang": "S1"
+    },
+    {
+      "id": 214,
+      "ptn_id": 5,
+      "nama": "Desain Komunikasi Visual",
+      "jenjang": "S1"
+    },
+    {
+      "id": 215,
+      "ptn_id": 5,
+      "nama": "Manajemen Bisnis",
+      "jenjang": "S1"
+    },
+    {
+      "id": 216,
+      "ptn_id": 5,
+      "nama": "Bisnis Digital",
+      "jenjang": "S1"
+    },
+    {
+      "id": 217,
+      "ptn_id": 5,
+      "nama": "Studi Pembangunan",
+      "jenjang": "S1"
+    },
+    {
+      "id": 218,
+      "ptn_id": 5,
+      "nama": "Sains Komunikasi",
+      "jenjang": "S1"
+    },
+    {
+      "id": 219,
+      "ptn_id": 5,
+      "nama": "Teknologi Kedokteran",
+      "jenjang": "S1"
+    },
+    {
+      "id": 220,
+      "ptn_id": 5,
+      "nama": "Kedokteran",
+      "jenjang": "S1"
     }
   ],
-  "rujukan": []
+  "rujukan": [
+    {
+      "prodi_id": 1,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/meteorologi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 677
+      }
+    },
+    {
+      "prodi_id": 2,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/oseanografi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 675
+      }
+    },
+    {
+      "prodi_id": 3,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-geodesi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 697
+      }
+    },
+    {
+      "prodi_id": 4,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-geologi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 679
+      }
+    },
+    {
+      "prodi_id": 5,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/ilmu-aktuaria/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 727
+      }
+    },
+    {
+      "prodi_id": 6,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/astronomi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 670
+      }
+    },
+    {
+      "prodi_id": 7,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/fisika/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 653
+      }
+    },
+    {
+      "prodi_id": 8,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/kimia/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 688
+      }
+    },
+    {
+      "prodi_id": 9,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/matematika/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 691
+      }
+    },
+    {
+      "prodi_id": 10,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/desain-interior/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 666
+      }
+    },
+    {
+      "prodi_id": 11,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/desain-komunikasi-visual/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 669
+      }
+    },
+    {
+      "prodi_id": 12,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/desain-produk/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 677
+      }
+    },
+    {
+      "prodi_id": 13,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/kriya/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 667
+      }
+    },
+    {
+      "prodi_id": 14,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/seni-rupa-murni/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 674
+      }
+    },
+    {
+      "prodi_id": 15,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-dirgantara/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 679
+      }
+    },
+    {
+      "prodi_id": 16,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-material/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 680
+      }
+    },
+    {
+      "prodi_id": 17,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-mesin/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 730
+      }
+    },
+    {
+      "prodi_id": 18,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-geofisika/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 698
+      }
+    },
+    {
+      "prodi_id": 19,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-metalurgi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 688
+      }
+    },
+    {
+      "prodi_id": 20,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-perminyakan/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 680
+      }
+    },
+    {
+      "prodi_id": 21,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-pertambangan/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 697
+      }
+    },
+    {
+      "prodi_id": 22,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-lingkungan/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 675
+      }
+    },
+    {
+      "prodi_id": 23,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-sumber-daya-air/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 681
+      }
+    },
+    {
+      "prodi_id": 24,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-kelautan/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 669
+      }
+    },
+    {
+      "prodi_id": 25,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-lingkungan/itb-25201/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 693
+      }
+    },
+    {
+      "prodi_id": 26,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-sipil/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 715
+      }
+    },
+    {
+      "prodi_id": 27,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/manajemen-rekayasa/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 696
+      }
+    },
+    {
+      "prodi_id": 28,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-bioenergi-dan-kemurgi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 669
+      }
+    },
+    {
+      "prodi_id": 29,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-fisika/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 656
+      }
+    },
+    {
+      "prodi_id": 30,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-industri/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 722
+      }
+    },
+    {
+      "prodi_id": 31,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-kimia/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 705
+      }
+    },
+    {
+      "prodi_id": 32,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknologi-pangan/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 676
+      }
+    },
+    {
+      "prodi_id": 33,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/arsitektur/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 694
+      }
+    },
+    {
+      "prodi_id": 34,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/perencanaan-wilayah-dan-kota/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 708
+      }
+    },
+    {
+      "prodi_id": 35,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/kewirausahaan/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 687
+      }
+    },
+    {
+      "prodi_id": 36,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/manajemen/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 716
+      }
+    },
+    {
+      "prodi_id": 37,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/farmasi-klinis/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 687
+      }
+    },
+    {
+      "prodi_id": 38,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/farmasi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 687
+      }
+    },
+    {
+      "prodi_id": 39,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/biologi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 660
+      }
+    },
+    {
+      "prodi_id": 40,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/mikrobiologi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 673
+      }
+    },
+    {
+      "prodi_id": 41,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/rekayasa-hayati/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 659
+      }
+    },
+    {
+      "prodi_id": 42,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-pertanian/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 659
+      }
+    },
+    {
+      "prodi_id": 43,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/rekayasa-kehutanan/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 655
+      }
+    },
+    {
+      "prodi_id": 44,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknologi-pasca-panen/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 659
+      }
+    },
+    {
+      "prodi_id": 45,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/sistem-dan-teknologi-informasi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 717
+      }
+    },
+    {
+      "prodi_id": 46,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-biomedis/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 695
+      }
+    },
+    {
+      "prodi_id": 47,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-elektro/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 712
+      }
+    },
+    {
+      "prodi_id": 48,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-informatika/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 757
+      }
+    },
+    {
+      "prodi_id": 49,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-telekomunikasi/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 672
+      }
+    },
+    {
+      "prodi_id": 50,
+      "jalur": "snbt",
+      "tahun": 2026,
+      "sumber": "https://skuling.id/jurusan/teknik-tenaga-listrik/itb/",
+      "catatan": "Estimasi skor minimum SNBT 2026 dari laporan peserta yang lulus (Skuling); bukan passing grade resmi SNPMB.",
+      "metrik": {
+        "skor_total": 673
+      }
+    }
+  ]
 }

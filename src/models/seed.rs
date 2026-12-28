@@ -9,6 +9,12 @@ pub struct SeedData {
     #[serde(default)]
     pub prodi: Vec<ProdiSeed>,
     #[serde(default)]
+    pub rumpun: Vec<RumpunSeed>,
+    #[serde(default)]
+    pub prodi_rumpun: Vec<ProdiRumpunSeed>,
+    #[serde(default)]
+    pub rumpun_data: Vec<RumpunDataSeed>,
+    #[serde(default)]
     pub rujukan: Vec<RujukanSeed>,
 }
 
@@ -27,11 +33,41 @@ pub struct ProdiSeed {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+pub struct RumpunSeed {
+    pub id: i64,
+    pub ptn_id: i64,
+    pub kode: String,
+    pub nama: String,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct ProdiRumpunSeed {
+    pub prodi_id: i64,
+    pub rumpun_id: i64,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct RumpunDataSeed {
+    pub rumpun_id: i64,
+    pub jalur: String,
+    pub tahun: i64,
+    pub status: String,
+    pub sumber: String,
+    pub diakses_pada: String,
+    #[serde(default)]
+    pub catatan: Option<String>,
+    #[serde(default)]
+    pub metrik: BTreeMap<String, f64>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
 pub struct RujukanSeed {
     pub prodi_id: i64,
     pub jalur: String,
     pub tahun: i64,
+    pub status: String,
     pub sumber: String,
+    pub diakses_pada: String,
     #[serde(default)]
     pub catatan: Option<String>,
     #[serde(default)]
