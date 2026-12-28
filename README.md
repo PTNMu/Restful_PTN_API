@@ -10,15 +10,18 @@ REST API open source untuk membantu **estimasi peluang masuk Perguruan Tinggi Ne
 - Memudahkan kontribusi data rujukan PTN/prodi secara terbuka (format JSON).
 - Menjaga kualitas proyek dengan workflow issue-driven, CI, dan praktik keamanan dasar.
 
-## Prinsip perhitungan
+## Prinsip data
 
 - **Bukan ML**: perhitungan bersifat deterministik dan dapat diaudit.
 - **Jalur**: SNBP dan SNBT (Mandiri tidak termasuk).
-- **Metrik per jalur**:
+- **Provenance wajib**: setiap angka menyertakan `status` (`resmi`/`estimasi`), `sumber`, dan `diakses_pada`.
+- **Data resmi per rumpun**: daya tampung dan tingkat keketetan relatif per fakultas/sekolah/rumpun, dipisahkan dari rujukan per prodi.
+- **Metrik rujukan per jalur**:
   - SNBP: `rata_rata_rapor` (0-100)
   - SNBT: `skor_total` dan subtes (`pu`, `ppu`, `pbm`, `pk`, `literasi_bahasa_inggris`, `penalaran_matematika`, serta `literasi_bahasa_indonesia` s.d. 2026 atau `literasi_ilmu_pengetahuan` mulai 2027)
+- **Metrik resmi rumpun**: `daya_tampung` dan `tingkat_keketetan` (1-4).
 - **Nilai rujukan**: skor acuan historis per prodi-jalur (bukan batas resmi/passing grade). Jika ada beberapa tahun, sistem memakai **tahun terbaru** per jalur.
-- Respons menyertakan `tahun`, `sumber`, dan `catatan` rujukan.
+- Respons menyertakan `tahun`, `status`, `sumber`, `diakses_pada`, dan `catatan`.
 
 ## Status
 
@@ -29,10 +32,12 @@ Tersedia saat ini:
 - `GET /ptn` (daftar PTN)
 - `GET /ptn/prodi` (cari prodi lintas PTN, opsional `?nama=`, `?jenjang=`, `?jalur=snbp|snbt`)
 - `GET /ptn/{id}/prodi` (daftar prodi + rujukan terbaru per jalur, opsional `?jalur=snbp|snbt` dan `?jenjang=`)
-- `GET /ptn/{id}/prodi/{prodi_id}` (detail prodi + seluruh rujukan historis per jalur/tahun)
+- `GET /ptn/{id}/prodi/{prodi_id}` (detail prodi + rumpun + data resmi + seluruh rujukan historis)
+- `GET /ptn/{id}/rumpun` (daftar rumpun/fakultas + prodi + data resmi per jalur/tahun)
 
 Belum tersedia:
-- Data rujukan selain ITB SNBT 2026; angka ITB saat ini berupa estimasi pihak ketiga (Skuling), bukan data resmi SNPMB.
+- Data resmi per rumpun untuk PTN selain ITB (ITB sudah tersedia untuk 18 rumpun, tahun 2026).
+- Rujukan per prodi masih kosong; angka estimasi komunitas (mis. Skuling) tidak dimasukkan ke rujukan.
 - Endpoint prediksi (`/ptn/predict`) — menunggu aturan estimasi.
 
 ## Teknologi

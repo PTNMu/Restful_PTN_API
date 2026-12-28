@@ -1,0 +1,147 @@
+use crate::{db::DbPool, error::AppError};
+
+pub async fn run_migrations(pool: &DbPool) -> Result<(), AppError> {
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS ptn (
+            id INTEGER PRIMARY KEY,
+            nama TEXT NOT NULL UNIQUE
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS prodi (
+            id INTEGER PRIMARY KEY,
+            ptn_id INTEGER NOT NULL,
+            nama TEXT NOT NULL,
+            jenjang TEXT NOT NULL,
+            FOREIGN KEY (ptn_id) REFERENCES ptn(id) ON DELETE CASCADE,
+            UNIQUE (ptn_id, nama, jenjang)
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    // Skema rujukan lama tanpa provenance dibuang; rujukan selalu dimuat ulang dari seed.json.
+    let rujukan_ada: i64 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'rujukan'",
+    )
+    .fetch_one(pool)
+    .await?;
+    if rujukan_ada > 0 {
+        let ada_provenance: i64 = sqlx::query_scalar(
+            "SELECT COUNT(*) FROM pragma_table_info('rujukan') WHERE name = 'status'",
+        )
+        .fetch_one(pool)
+        .await?;
+        if ada_provenance == 0 {
+            sqlx::query("DROP TABLE IF EXISTS rujukan_metrik")
+                .execute(pool)
+                .await?;
+            sqlx::query("DROP TABLE IF EXISTS rujukan")
+                .execute(pool)
+                .await?;
+        }
+    }
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS rumpun (
+            id INTEGER PRIMARY KEY,
+            ptn_id INTEGER NOT NULL,
+            kode TEXT NOT NULL,
+            nama TEXT NOT NULL,
+            FOREIGN KEY (ptn_id) REFERENCES ptn(id) ON DELETE CASCADE,
+            UNIQUE (ptn_id, kode)
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS prodi_rumpun (
+            prodi_id INTEGER PRIMARY KEY,
+            rumpun_id INTEGER NOT NULL,
+            FOREIGN KEY (prodi_id) REFERENCES prodi(id) ON DELETE CASCADE,
+            FOREIGN KEY (rumpun_id) REFERENCES rumpun(id) ON DELETE CASCADE
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS rumpun_data (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            rumpun_id INTEGER NOT NULL,
+            jalur TEXT NOT NULL CHECK (jalur IN ('snbp', 'snbt')),
+            tahun INTEGER NOT NULL,
+            status TEXT NOT NULL CHECK (status IN ('resmi', 'estimasi')),
+            sumber TEXT NOT NULL,
+            diakses_pada TEXT NOT NULL,
+            catatan TEXT,
+            FOREIGN KEY (rumpun_id) REFERENCES rumpun(id) ON DELETE CASCADE,
+            UNIQUE (rumpun_id, jalur, tahun, sumber)
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS rumpun_data_metrik (
+            data_id INTEGER NOT NULL,
+            metrik TEXT NOT NULL,
+            nilai REAL NOT NULL,
+            PRIMARY KEY (data_id, metrik),
+            FOREIGN KEY (data_id) REFERENCES rumpun_data(id) ON DELETE CASCADE
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS rujukan (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            prodi_id INTEGER NOT NULL,
+            jalur TEXT NOT NULL CHECK (jalur IN ('snbp', 'snbt')),
+            tahun INTEGER NOT NULL,
+            status TEXT NOT NULL CHECK (status IN ('resmi', 'estimasi')),
+            sumber TEXT NOT NULL,
+            diakses_pada TEXT NOT NULL,
+            catatan TEXT,
+            FOREIGN KEY (prodi_id) REFERENCES prodi(id) ON DELETE CASCADE,
+            UNIQUE (prodi_id, jalur, tahun)
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS rujukan_metrik (
+            rujukan_id INTEGER NOT NULL,
+            metrik TEXT NOT NULL,
+            nilai REAL NOT NULL,
+            PRIMARY KEY (rujukan_id, metrik),
+            FOREIGN KEY (rujukan_id) REFERENCES rujukan(id) ON DELETE CASCADE
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    Ok(())
+}

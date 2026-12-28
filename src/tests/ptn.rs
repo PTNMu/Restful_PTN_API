@@ -20,10 +20,10 @@ async fn app_dengan_data() -> Router {
     .await
     .unwrap();
     sqlx::query(
-        "INSERT INTO rujukan (id, prodi_id, jalur, tahun, sumber, catatan)
-         VALUES (1, 10, 'snbp', 2025, 's1', NULL),
-                (2, 10, 'snbp', 2026, 's2', 'catatan'),
-                (3, 10, 'snbt', 2026, 's3', NULL)",
+        "INSERT INTO rujukan (id, prodi_id, jalur, tahun, status, sumber, diakses_pada, catatan)
+         VALUES (1, 10, 'snbp', 2025, 'resmi', 's1', '2026-01-01', NULL),
+                (2, 10, 'snbp', 2026, 'resmi', 's2', '2026-01-02', 'catatan'),
+                (3, 10, 'snbt', 2026, 'estimasi', 's3', '2026-01-03', NULL)",
     )
     .execute(&pool)
     .await
@@ -33,6 +33,35 @@ async fn app_dengan_data() -> Router {
          VALUES (1, 'rata_rata_rapor', 80.0),
                 (2, 'rata_rata_rapor', 85.0),
                 (3, 'skor_total', 700.0)",
+    )
+    .execute(&pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO rumpun (id, ptn_id, kode, nama)
+         VALUES (100, 1, 'FMIPA-M', 'FMIPA Matematika')",
+    )
+    .execute(&pool)
+    .await
+    .unwrap();
+    sqlx::query("INSERT INTO prodi_rumpun (prodi_id, rumpun_id) VALUES (10, 100)")
+        .execute(&pool)
+        .await
+        .unwrap();
+    sqlx::query(
+        "INSERT INTO rumpun_data (id, rumpun_id, jalur, tahun, status, sumber, diakses_pada, catatan)
+         VALUES (1, 100, 'snbp', 2026, 'resmi', 'https://contoh/daya-tampung', '2026-12-28', NULL),
+                (2, 100, 'snbt', 2026, 'resmi', 'https://contoh/daya-tampung', '2026-12-28', NULL),
+                (3, 100, 'snbt', 2026, 'resmi', 'https://contoh/snbt', '2026-12-28', 'keketetan relatif')",
+    )
+    .execute(&pool)
+    .await
+    .unwrap();
+    sqlx::query(
+        "INSERT INTO rumpun_data_metrik (data_id, metrik, nilai)
+         VALUES (1, 'daya_tampung', 46.0),
+                (2, 'daya_tampung', 58.0),
+                (3, 'tingkat_keketetan', 2.0)",
     )
     .execute(&pool)
     .await
@@ -62,12 +91,15 @@ async fn prodi_menampilkan_rujukan_terbaru_per_jalur_dan_filter() {
     let rujukan = &json[0]["rujukan"];
     assert_eq!(rujukan.as_array().unwrap().len(), 1);
     assert_eq!(rujukan[0]["jalur"], "snbt");
+    assert_eq!(rujukan[0]["status"], "estimasi");
+    assert_eq!(rujukan[0]["diakses_pada"], "2026-01-03");
     assert_eq!(rujukan[0]["metrik"]["skor_total"], 700.0);
 
     let (_, json) = get_json(&app, "/1/prodi").await;
     let rujukan = json[0]["rujukan"].as_array().unwrap();
     assert_eq!(rujukan.len(), 2);
     assert_eq!(rujukan[0]["tahun"], 2026);
+    assert_eq!(rujukan[0]["status"], "resmi");
     assert_eq!(rujukan[0]["metrik"]["rata_rata_rapor"], 85.0);
 }
 
@@ -116,6 +148,17 @@ async fn detail_prodi_menampilkan_semua_rujukan_historis() {
     assert_eq!(rujukan[0]["tahun"], 2026);
     assert_eq!(rujukan[1]["tahun"], 2025);
     assert_eq!(rujukan[2]["jalur"], "snbt");
+
+    assert_eq!(json["rumpun"]["kode"], "FMIPA-M");
+    assert_eq!(json["rumpun"]["nama"], "FMIPA Matematika");
+    let data_resmi = json["data_resmi"].as_array().unwrap();
+    assert_eq!(data_resmi.len(), 3);
+    assert_eq!(data_resmi[0]["jalur"], "snbp");
+    assert_eq!(data_resmi[0]["metrik"]["daya_tampung"], 46.0);
+    assert_eq!(data_resmi[1]["metrik"]["daya_tampung"], 58.0);
+    assert_eq!(data_resmi[2]["metrik"]["tingkat_keketetan"], 2.0);
+    assert_eq!(data_resmi[0]["status"], "resmi");
+    assert_eq!(data_resmi[0]["diakses_pada"], "2026-12-28");
 }
 
 #[tokio::test]
@@ -124,5 +167,29 @@ async fn detail_prodi_tidak_ditemukan() {
     let (status, _) = get_json(&app, "/1/prodi/999").await;
     assert_eq!(status, axum::http::StatusCode::NOT_FOUND);
     let (status, _) = get_json(&app, "/2/prodi/10").await;
+    assert_eq!(status, axum::http::StatusCode::NOT_FOUND);
+}
+
+#[tokio::test]
+async fn daftar_rumpun_menampilkan_prodi_dan_data_resmi() {
+    let app = app_dengan_data().await;
+    let (status, json) = get_json(&app, "/1/rumpun").await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    let rumpun = json.as_array().unwrap();
+    assert_eq!(rumpun.len(), 1);
+    assert_eq!(rumpun[0]["kode"], "FMIPA-M");
+    assert_eq!(rumpun[0]["prodi"].as_array().unwrap().len(), 1);
+    assert_eq!(rumpun[0]["prodi"][0]["id"], 10);
+    assert_eq!(rumpun[0]["data_resmi"].as_array().unwrap().len(), 3);
+
+    let (status, json) = get_json(&app, "/2/rumpun").await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    assert_eq!(json.as_array().unwrap().len(), 0);
+}
+
+#[tokio::test]
+async fn daftar_rumpun_ptn_tidak_ditemukan() {
+    let app = app_dengan_data().await;
+    let (status, _) = get_json(&app, "/999/rumpun").await;
     assert_eq!(status, axum::http::StatusCode::NOT_FOUND);
 }

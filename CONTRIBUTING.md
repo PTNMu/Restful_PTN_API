@@ -40,6 +40,7 @@ cargo audit
 
 - Gunakan arsitektur **monolith** yang rapi per modul (`routes`, `services`, `models`, `db`).
 - Logika kalkulasi ditaruh di `services/` sebagai fungsi murni (mudah di-test).
+- **Maksimal 300 baris per file di `src/`**. Jika lewat, pecah menjadi file baru sesuai tanggung jawab (bukan sekadar potong asal).
 - Jangan hardcode rahasia; gunakan `.env`.
 - Respons error harus konsisten (kode + pesan).
 - Tambahkan test untuk perilaku baru/perbaikan bug.

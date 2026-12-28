@@ -21,6 +21,7 @@ pub struct AppState {
         routes::ptn::cari_prodi,
         routes::ptn::list_prodi_by_ptn,
         routes::ptn::detail_prodi,
+        routes::ptn::list_rumpun_by_ptn,
     ),
     components(schemas(
         routes::health::HealthResponse,
@@ -28,6 +29,10 @@ pub struct AppState {
         crate::models::prodi::Prodi,
         crate::models::prodi::Rujukan,
         crate::models::prodi::ProdiDenganRujukan,
+        crate::models::prodi::DetailProdi,
+        crate::models::rumpun::RumpunInfo,
+        crate::models::rumpun::ProdiRingkas,
+        crate::models::rumpun::RumpunDenganData,
         crate::error::ErrorBody,
         crate::error::ErrorDetail,
     )),
@@ -38,7 +43,7 @@ pub struct AppState {
     info(
         title = "PTN REST API",
         version = "0.1.0",
-        description = "API estimasi peluang masuk PTN berbasis data rujukan historis. Hasil bersifat estimasi, bukan hasil resmi seleksi."
+        description = "API data PTN dengan provenance: data resmi per rumpun dan rujukan historis dipisahkan. Hasil bersifat estimasi, bukan hasil resmi seleksi."
     )
 )]
 pub struct ApiDoc;
