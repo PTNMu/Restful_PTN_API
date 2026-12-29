@@ -1,14 +1,9 @@
-use std::sync::Arc;
-
 use axum::Router;
-use tower_governor::{
-    GovernorLayer, governor::GovernorConfigBuilder, key_extractor::SmartIpKeyExtractor,
-};
 use tower_http::{cors::CorsLayer, trace::TraceLayer};
 use utoipa::OpenApi;
 use utoipa_swagger_ui::SwaggerUi;
 
-use crate::{config::Config, db::DbPool, routes};
+use crate::{db::DbPool, routes};
 
 #[derive(Clone)]
 pub struct AppState {
@@ -60,17 +55,7 @@ pub struct AppState {
 )]
 pub struct ApiDoc;
 
-pub fn create_router(config: &Config, db: DbPool) -> Router {
-    let governor_conf = Arc::new(
-        GovernorConfigBuilder::default()
-            // Di belakang proxy platform, peer IP adalah IP proxy; header XFF hanya untuk rate limit best-effort.
-            .key_extractor(SmartIpKeyExtractor)
-            .per_second(config.rate_limit_per_second)
-            .burst_size(config.rate_limit_burst)
-            .finish()
-            .expect("konfigurasi rate limit harus valid"),
-    );
-
+pub fn create_router(db: DbPool) -> Router {
     let state = AppState { db };
 
     let api = Router::new()
@@ -81,7 +66,6 @@ pub fn create_router(config: &Config, db: DbPool) -> Router {
         .merge(routes::root::router())
         .merge(SwaggerUi::new("/docs").url("/api-docs/openapi.json", ApiDoc::openapi()))
         .nest("/ptn", api)
-        .layer(GovernorLayer::new(governor_conf))
         .layer(TraceLayer::new_for_http())
         .layer(CorsLayer::permissive())
         .with_state(state)

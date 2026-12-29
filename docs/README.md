@@ -30,3 +30,4 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0013 - Panduan Integrasi Frontend](./0013-panduan-integrasi-frontend.md)
 - [0014 - Spesifikasi Perbandingan Nilai dan Saran Belajar](./0014-spesifikasi-bandingkan-dan-saran-belajar.md)
 - [0015 - Panduan Deploy Hosting (Render)](./0015-panduan-deploy-hosting.md)
+- [0016 - Hapus Rate Limiting Berbasis IP](./0016-hapus-rate-limit-ip.md)

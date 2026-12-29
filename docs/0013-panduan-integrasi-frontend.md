@@ -12,9 +12,9 @@ Panduan ini ditujukan untuk frontend yang akan memakai PTN REST API. Isinya menc
 - Autentikasi: belum ada
 - CORS: terbuka untuk semua origin
 - Pagination: belum ada; endpoint daftar mengembalikan semua hasil
-- Rate limit: per IP, default 2 request/detik dengan burst 30 (bisa diubah lewat env). Jika terkena limit, server membalas `429 Too Many Requests`.
+- Rate limit: tidak ada pembatasan berbasis IP di aplikasi; pengguna di jaringan/NAT yang sama tidak saling memblokir.
 
-Base URL production belum ditentukan. Untuk pengembangan lokal, arahkan konfigurasi frontend ke `http://localhost:8080`, misalnya lewat environment variable `VITE_API_BASE_URL` atau `NEXT_PUBLIC_API_BASE_URL`.
+Base URL production: `https://restfulptnapi-production.up.railway.app`. Untuk pengembangan lokal, arahkan konfigurasi frontend ke `http://localhost:8080`, misalnya lewat environment variable `VITE_API_BASE_URL` atau `NEXT_PUBLIC_API_BASE_URL`.
 
 ## Daftar endpoint
 
@@ -58,7 +58,6 @@ Status yang umum:
 - `400 BAD_REQUEST`: parameter tidak valid, misalnya `jalur=mandiri`.
 - `404 NOT_FOUND`: PTN/prodi tidak ditemukan, atau `prodi_id` bukan milik `id` PTN tersebut.
 - `500 INTERNAL_SERVER_ERROR`: pesan internal disembunyikan menjadi `"Terjadi kesalahan internal"`.
-- `429`: rate limit. Jangan asumsikan body error 429 selalu mengikuti bentuk `ErrorBody`; cek `response.ok` dan parsing JSON secara defensif.
 
 ## Kontrak response
 
@@ -271,7 +270,7 @@ Nilai `diterima` di halaman keketatan UI bisa berbeda dari `daya_tampung`; kedua
 5. **Jangan mengarang passing grade atau peluang kelulusan** dari `daya_tampung`, `pendaftar`, `diterima`, atau `persentase_keketetan`. Tampilkan sebagai fakta historis resmi.
 6. **Bedakan label** `tingkat_keketetan` ITB (skala 1-4) dan `persentase_keketetan` UI (persen 0-100).
 7. **Jangan andalkan urutan array** untuk logika bisnis; urutkan/kelompokkan di frontend sesuai kebutuhan.
-8. **Rate limit**: lakukan caching respons yang jarang berubah (daftar PTN/prodi) dan tangani `429` dengan pesan yang ramah serta retry backoff.
+8. **Caching**: lakukan caching respons yang jarang berubah (daftar PTN/prodi) untuk mengurangi beban.
 9. **Endpoint perbandingan sudah tersedia**, tetapi jangan menampilkan saran belajar untuk SNBP (`fokus` selalu kosong). Untuk SNBT, tampilkan `fokus` + `sumber_belajar` beserta `alasan`/`saran`, dan jangan mengubahnya menjadi klaim peluang kelulusan.
 
 ## Alur UI yang disarankan
@@ -356,7 +355,7 @@ async function apiGet<T>(path: string): Promise<T> {
       const body = await res.json();
       if (body?.error?.message) message = body.error.message;
     } catch {
-      // 429 atau error non-JSON
+      // error non-JSON
     }
     throw new Error(message);
   }
