@@ -39,7 +39,7 @@ async fn main() {
         .await
         .expect("gagal memuat seed data");
 
-    let app = app::create_router(&config, db);
+    let app = app::create_router(db);
 
     let listener = tokio::net::TcpListener::bind(&addr)
         .await

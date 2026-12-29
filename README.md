@@ -49,7 +49,6 @@ Belum tersedia:
 - Axum + Tokio
 - SQLx (SQLite) untuk data rujukan
 - utoipa + Swagger UI (dokumentasi OpenAPI)
-- Rate limiting (per IP)
 
 ## Menjalankan secara lokal
 
@@ -83,8 +82,6 @@ Lihat `.env.example`:
 - `HOST` (default `0.0.0.0`)
 - `PORT` (default `8080`)
 - `DATABASE_URL` (default `sqlite:./data/ptn.db?mode=rwc`)
-- `RATE_LIMIT_PER_SECOND` (default `2`)
-- `RATE_LIMIT_BURST` (default `30`)
 
 ## Struktur proyek
 
@@ -119,7 +116,7 @@ Ringkas:
 ## Keamanan & kualitas
 
 - Validasi input dan respons error konsisten.
-- Rate limiting untuk mengurangi penyalahgunaan.
+- Tanpa rate limiting berbasis IP agar pengguna di jaringan/NAT yang sama tidak saling memblokir.
 - Constraint data untuk mencegah duplikasi data rujukan.
 - CI menjalankan pengecekan format, lint (SAST dasar via clippy), test, dan audit dependency.
 
