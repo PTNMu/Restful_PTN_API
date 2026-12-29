@@ -36,6 +36,42 @@ pub async fn rujukan_prodi(db: &DbPool, prodi_id: i64) -> Result<Vec<RujukanRow>
     Ok(rows)
 }
 
+pub async fn rujukan_prodi_terbaru(
+    db: &DbPool,
+    prodi_id: i64,
+    jalur: &str,
+) -> Result<Option<RujukanRow>, AppError> {
+    let row = sqlx::query_as::<_, RujukanRow>(
+        r#"
+        SELECT id, prodi_id, jalur, tahun, status, sumber, diakses_pada, catatan
+        FROM rujukan
+        WHERE prodi_id = ? AND jalur = ?
+        ORDER BY tahun DESC
+        LIMIT 1
+        "#,
+    )
+    .bind(prodi_id)
+    .bind(jalur)
+    .fetch_optional(db)
+    .await?;
+    Ok(row)
+}
+
+pub async fn metrik_rujukan(db: &DbPool, rujukan_id: i64) -> Result<Vec<MetrikRow>, AppError> {
+    let rows = sqlx::query_as::<_, MetrikRow>(
+        r#"
+        SELECT rujukan_id, metrik, nilai
+        FROM rujukan_metrik
+        WHERE rujukan_id = ?
+        ORDER BY metrik ASC
+        "#,
+    )
+    .bind(rujukan_id)
+    .fetch_all(db)
+    .await?;
+    Ok(rows)
+}
+
 pub async fn metrik_prodi(db: &DbPool, prodi_id: i64) -> Result<Vec<MetrikRow>, AppError> {
     let rows = sqlx::query_as::<_, MetrikRow>(
         r#"

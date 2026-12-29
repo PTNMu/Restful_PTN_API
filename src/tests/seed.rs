@@ -24,6 +24,7 @@ async fn migrations_and_empty_seed_work() {
         rumpun_data: vec![],
         prodi_data: vec![],
         rujukan: vec![],
+        sumber_belajar: vec![],
     };
     validate_seed(&seed).unwrap();
     load_seed(&pool, "data/does-not-exist.json").await.unwrap();
@@ -48,6 +49,7 @@ async fn duplicate_ptn_id_rejected() {
         rumpun_data: vec![],
         prodi_data: vec![],
         rujukan: vec![],
+        sumber_belajar: vec![],
     };
     let err = validate_seed(&seed).unwrap_err();
     assert!(err.to_string().contains("duplikat"));
@@ -70,6 +72,7 @@ fn seed_dengan_rujukan(rujukan: Vec<RujukanSeed>) -> SeedData {
         rumpun_data: vec![],
         prodi_data: vec![],
         rujukan,
+        sumber_belajar: vec![],
     }
 }
 
@@ -111,6 +114,7 @@ fn seed_dengan_rumpun(rumpun_data: Vec<RumpunDataSeed>) -> SeedData {
         rumpun_data,
         prodi_data: vec![],
         rujukan: vec![],
+        sumber_belajar: vec![],
     }
 }
 

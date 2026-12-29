@@ -28,3 +28,4 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0011 - Data Resmi per Rumpun dan Provenance Wajib](./0011-data-resmi-rumpun-dan-provenance.md)
 - [0012 - Data Resmi per Prodi UI](./0012-data-resmi-prodi-ui.md)
 - [0013 - Panduan Integrasi Frontend](./0013-panduan-integrasi-frontend.md)
+- [0014 - Spesifikasi Perbandingan Nilai dan Saran Belajar](./0014-spesifikasi-bandingkan-dan-saran-belajar.md)

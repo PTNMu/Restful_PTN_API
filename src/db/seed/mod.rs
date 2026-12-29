@@ -200,15 +200,59 @@ pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
         }
     }
 
+    for s in &seed.sumber_belajar {
+        let catatan = catatan_terisi(s.catatan.as_deref());
+        let id = s.id.trim();
+        sqlx::query(
+            r#"
+            INSERT INTO sumber_belajar (id, judul, url, penyedia, jenis, bahasa, gratis, catatan, terakhir_dicek)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(id) DO UPDATE SET
+                judul = excluded.judul,
+                url = excluded.url,
+                penyedia = excluded.penyedia,
+                jenis = excluded.jenis,
+                bahasa = excluded.bahasa,
+                gratis = excluded.gratis,
+                catatan = excluded.catatan,
+                terakhir_dicek = excluded.terakhir_dicek
+            "#,
+        )
+        .bind(id)
+        .bind(s.judul.trim())
+        .bind(s.url.trim())
+        .bind(s.penyedia.trim())
+        .bind(s.jenis.trim())
+        .bind(s.bahasa.trim())
+        .bind(if s.gratis { 1_i64 } else { 0_i64 })
+        .bind(catatan)
+        .bind(s.terakhir_dicek.trim())
+        .execute(&mut *tx)
+        .await?;
+
+        sqlx::query("DELETE FROM sumber_belajar_topik WHERE sumber_id = ?")
+            .bind(id)
+            .execute(&mut *tx)
+            .await?;
+        for topik in &s.topik {
+            sqlx::query("INSERT INTO sumber_belajar_topik (sumber_id, topik) VALUES (?, ?)")
+                .bind(id)
+                .bind(topik.trim())
+                .execute(&mut *tx)
+                .await?;
+        }
+    }
+
     tx.commit().await?;
     tracing::info!(
-        "seed dimuat: {} ptn, {} prodi, {} rumpun, {} data rumpun, {} data prodi, {} rujukan",
+        "seed dimuat: {} ptn, {} prodi, {} rumpun, {} data rumpun, {} data prodi, {} rujukan, {} sumber belajar",
         seed.ptn.len(),
         seed.prodi.len(),
         seed.rumpun.len(),
         seed.rumpun_data.len(),
         seed.prodi_data.len(),
-        seed.rujukan.len()
+        seed.rujukan.len(),
+        seed.sumber_belajar.len()
     );
 
     Ok(())

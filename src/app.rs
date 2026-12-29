@@ -16,14 +16,17 @@ pub struct AppState {
 #[derive(OpenApi)]
 #[openapi(
     paths(
+        routes::root::root,
         routes::health::health,
         routes::ptn::list_ptn,
         routes::ptn::cari_prodi,
         routes::ptn::list_prodi_by_ptn,
         routes::ptn::detail_prodi,
         routes::ptn::list_rumpun_by_ptn,
+        routes::ptn::bandingkan_nilai,
     ),
     components(schemas(
+        routes::root::RootResponse,
         routes::health::HealthResponse,
         crate::models::ptn::Ptn,
         crate::models::prodi::Prodi,
@@ -33,10 +36,17 @@ pub struct AppState {
         crate::models::rumpun::RumpunInfo,
         crate::models::rumpun::ProdiRingkas,
         crate::models::rumpun::RumpunDenganData,
+        crate::models::bandingkan::BandingkanRequest,
+        crate::models::bandingkan::BandingkanResponse,
+        crate::models::bandingkan::NilaiUser,
+        crate::models::bandingkan::ReferensiBandingkan,
+        crate::models::bandingkan::FokusBelajar,
+        crate::models::sumber_belajar::SumberBelajar,
         crate::error::ErrorBody,
         crate::error::ErrorDetail,
     )),
     tags(
+        (name = "Root", description = "Informasi API"),
         (name = "Health", description = "Health check"),
         (name = "PTN", description = "Data PTN dan prodi")
     ),
@@ -64,6 +74,7 @@ pub fn create_router(config: &Config, db: DbPool) -> Router {
         .merge(routes::ptn::router());
 
     Router::new()
+        .merge(routes::root::router())
         .merge(SwaggerUi::new("/docs").url("/api-docs/openapi.json", ApiDoc::openapi()))
         .nest("/ptn", api)
         .layer(GovernorLayer::new(governor_conf))

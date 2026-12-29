@@ -29,6 +29,7 @@ REST API open source untuk membantu **estimasi peluang masuk Perguruan Tinggi Ne
 Project sedang dikembangkan bertahap.
 
 Tersedia saat ini:
+- `GET /` (pesan API + tautan dokumentasi)
 - `GET /ptn/health`
 - `GET /ptn` (daftar PTN)
 - `GET /ptn/prodi` (cari prodi lintas PTN, opsional `?nama=`, `?jenjang=`, `?jalur=snbp|snbt`)

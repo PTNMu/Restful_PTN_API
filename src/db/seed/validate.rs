@@ -9,7 +9,7 @@ use crate::{
     },
 };
 
-use super::validate_data::{validasi_prodi_data, validasi_rumpun_data};
+use super::validate_data::{validasi_prodi_data, validasi_rumpun_data, validasi_sumber_belajar};
 
 pub(super) fn validasi_provenance(
     status: &str,
@@ -158,6 +158,7 @@ pub(crate) fn validate_seed(seed: &SeedData) -> Result<(), AppError> {
 
     validasi_rumpun_data(&seed.rumpun_data, &rumpun_ids)?;
     validasi_prodi_data(&seed.prodi_data, &prodi_ids)?;
+    validasi_sumber_belajar(&seed.sumber_belajar)?;
 
     let mut rujukan_keys = HashSet::new();
     for r in &seed.rujukan {

@@ -5,6 +5,7 @@ pub mod prodi_data;
 pub mod ptn;
 pub mod rujukan;
 pub mod rumpun;
+pub mod sumber_belajar;
 
 use sqlx::{SqlitePool, sqlite::SqlitePoolOptions};
 

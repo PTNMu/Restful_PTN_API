@@ -20,12 +20,14 @@ Base URL production belum ditentukan. Untuk pengembangan lokal, arahkan konfigur
 
 | Method | Path | Query | Kegunaan |
 |---|---|---|---|
+| GET | `/` | - | Pesan API + tautan dokumentasi/health/PTN |
 | GET | `/ptn/health` | - | Cek status service |
 | GET | `/ptn` | - | Daftar PTN |
 | GET | `/ptn/prodi` | `nama`, `jenjang`, `jalur` | Cari prodi lintas PTN |
 | GET | `/ptn/{id}/prodi` | `jenjang`, `jalur` | Daftar prodi pada satu PTN |
 | GET | `/ptn/{id}/prodi/{prodi_id}` | - | Detail prodi: rumpun, data resmi, rujukan historis |
 | GET | `/ptn/{id}/rumpun` | - | Daftar rumpun/fakultas + prodi + data resmi (ITB) |
+| POST | `/ptn/{id}/prodi/{prodi_id}/bandingkan` | body JSON | Bandingkan nilai SNBP/SNBT dengan rujukan; saran belajar hanya untuk SNBT |
 
 Keterangan query:
 
@@ -35,8 +37,8 @@ Keterangan query:
 
 Belum tersedia:
 
-- `POST /ptn/predict` atau endpoint perbandingan nilai rapor.
 - Endpoint khusus yang menampilkan seluruh `data_resmi` per prodi dalam bentuk list; saat ini data resmi per prodi UI diambil lewat detail prodi.
+- `rujukan` nilai per prodi masih kosong, sehingga endpoint perbandingan saat ini mengembalikan `status_referensi: "belum_tersedia"` tanpa penilaian.
 
 ## Format error
 
@@ -218,6 +220,17 @@ Mengembalikan array `RumpunDenganData`:
 - PTN tanpa data rumpun (misalnya UI): response tetap `200` dengan array kosong `[]`.
 - PTN yang tidak ada: `404`.
 
+### `POST /ptn/{id}/prodi/{prodi_id}/bandingkan`
+
+Kontrak lengkap ada di `docs/0014-spesifikasi-bandingkan-dan-saran-belajar.md`.
+
+Request SNBP hanya `rata_rata_rapor`; request SNBT memakai map `skor`. Response selalu punya `status_referensi`, `nilai_user`, `referensi`, `posisi`, `selisih`, `fokus`, dan `catatan`.
+
+- SNBP: tidak ada saran belajar; `fokus` selalu `[]` dan `catatan` menjelaskan bahwa SNBP tidak memiliki tes tulis.
+- SNBT: `fokus` berisi maksimal 3 subtes dengan selisih negatif terbesar; `sumber_belajar` maksimal 2 link per fokus.
+- Jika `rujukan` belum ada: response tetap `200`, `posisi: null`, `fokus: []`, tanpa klaim kurang/lebih.
+- `nilai_mapel` tidak didukung dan akan ditolak `400`.
+
 ## Arti metrik
 
 Jangan campur metrik data resmi dengan metrik rujukan estimasi.
@@ -259,7 +272,7 @@ Nilai `diterima` di halaman keketatan UI bisa berbeda dari `daya_tampung`; kedua
 6. **Bedakan label** `tingkat_keketetan` ITB (skala 1-4) dan `persentase_keketetan` UI (persen 0-100).
 7. **Jangan andalkan urutan array** untuk logika bisnis; urutkan/kelompokkan di frontend sesuai kebutuhan.
 8. **Rate limit**: lakukan caching respons yang jarang berubah (daftar PTN/prodi) dan tangani `429` dengan pesan yang ramah serta retry backoff.
-9. **Belum ada endpoint perbandingan nilai rapor**; jangan membuat form yang mengklaim hasil akhir seolah-olah sudah didukung API.
+9. **Endpoint perbandingan sudah tersedia**, tetapi jangan menampilkan saran belajar untuk SNBP (`fokus` selalu kosong). Untuk SNBT, tampilkan `fokus` + `sumber_belajar` beserta `alasan`/`saran`, dan jangan mengubahnya menjadi klaim peluang kelulusan.
 
 ## Alur UI yang disarankan
 
@@ -272,7 +285,9 @@ Nilai `diterima` di halaman keketatan UI bisa berbeda dari `daya_tampung`; kedua
    - Pisahkan seksi **Data Resmi** (`data_resmi`) dan **Rujukan Historis** (`rujukan`).
    - Di seksi data resmi, tampilkan provenance dan `catatan` untuk setiap baris.
 4. **Halaman rumpun (opsional, khusus ITB)**: `GET /ptn/{id}/rumpun` untuk menampilkan fakultas, prodi di dalamnya, dan data resmi rumpun.
-5. **Fitur perbandingan nilai (nanti)**: tunggu endpoint dan aturan estimasi resmi; jangan hitung peluang dari data yang belum memadai.
+5. **Perbandingan nilai**: panggil `POST /ptn/{id}/prodi/{prodi_id}/bandingkan`.
+   - SNBP: tampilkan posisi/selisih rata-rata rapor; jangan tampilkan seksi saran belajar.
+   - SNBT: tampilkan fokus dan sumber belajar hanya jika `status_referensi == "tersedia"`; jika belum tersedia, tampilkan empty state yang jujur.
 
 ## Contoh tipe TypeScript
 
@@ -362,6 +377,12 @@ curl "http://localhost:8080/ptn/1/prodi?jenjang=S1&jalur=snbp"
 curl http://localhost:8080/ptn/1/prodi/221
 curl http://localhost:8080/ptn/2/prodi/1
 curl http://localhost:8080/ptn/2/rumpun
+curl -X POST http://localhost:8080/ptn/1/prodi/221/bandingkan \
+  -H 'content-type: application/json' \
+  -d '{"jalur":"snbp","rata_rata_rapor":82.5}'
+curl -X POST http://localhost:8080/ptn/1/prodi/221/bandingkan \
+  -H 'content-type: application/json' \
+  -d '{"jalur":"snbt","skor":{"skor_total":580,"penalaran_matematika":510}}'
 ```
 
 Dokumentasi interaktif ada di `/docs`; gunakan Swagger untuk mencoba query dan melihat schema terbaru.
