@@ -176,5 +176,42 @@ pub async fn run_migrations(pool: &DbPool) -> Result<(), AppError> {
     .execute(pool)
     .await?;
 
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS sumber_belajar (
+            id TEXT PRIMARY KEY,
+            judul TEXT NOT NULL,
+            url TEXT NOT NULL,
+            penyedia TEXT NOT NULL,
+            jenis TEXT NOT NULL,
+            bahasa TEXT NOT NULL,
+            gratis INTEGER NOT NULL CHECK (gratis IN (0, 1)),
+            catatan TEXT,
+            terakhir_dicek TEXT NOT NULL
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        r#"
+        CREATE TABLE IF NOT EXISTS sumber_belajar_topik (
+            sumber_id TEXT NOT NULL,
+            topik TEXT NOT NULL,
+            PRIMARY KEY (sumber_id, topik),
+            FOREIGN KEY (sumber_id) REFERENCES sumber_belajar(id) ON DELETE CASCADE
+        );
+        "#,
+    )
+    .execute(pool)
+    .await?;
+
+    sqlx::query(
+        "CREATE INDEX IF NOT EXISTS idx_sumber_belajar_topik_topik ON sumber_belajar_topik(topik)",
+    )
+    .execute(pool)
+    .await?;
+
     Ok(())
 }

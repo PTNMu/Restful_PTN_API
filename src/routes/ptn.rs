@@ -1,7 +1,7 @@
 use axum::{
     Json, Router,
-    extract::{Path, Query, State},
-    routing::get,
+    extract::{Path, Query, State, rejection::JsonRejection},
+    routing::{get, post},
 };
 use serde::Deserialize;
 use utoipa::IntoParams;
@@ -10,11 +10,12 @@ use crate::{
     app::AppState,
     error::AppError,
     models::{
+        bandingkan::{BandingkanRequest, BandingkanResponse},
         prodi::{DetailProdi, ProdiDenganRujukan},
         ptn::Ptn,
         rumpun::RumpunDenganData,
     },
-    services::ptn as ptn_service,
+    services::{bandingkan as bandingkan_service, ptn as ptn_service},
 };
 
 pub fn router() -> Router<AppState> {
@@ -23,6 +24,7 @@ pub fn router() -> Router<AppState> {
         .route("/prodi", get(cari_prodi))
         .route("/{id}/prodi", get(list_prodi_by_ptn))
         .route("/{id}/prodi/{prodi_id}", get(detail_prodi))
+        .route("/{id}/prodi/{prodi_id}/bandingkan", post(bandingkan_nilai))
         .route("/{id}/rumpun", get(list_rumpun_by_ptn))
 }
 
@@ -156,4 +158,31 @@ pub async fn list_rumpun_by_ptn(
 ) -> Result<Json<Vec<RumpunDenganData>>, AppError> {
     let rumpun = ptn_service::list_rumpun_by_ptn(&state.db, id).await?;
     Ok(Json(rumpun))
+}
+
+/// Bandingkan nilai user dengan rujukan prodi dan beri saran belajar
+#[utoipa::path(
+    post,
+    path = "/ptn/{id}/prodi/{prodi_id}/bandingkan",
+    tag = "PTN",
+    params(
+        ("id" = i64, Path, description = "ID PTN"),
+        ("prodi_id" = i64, Path, description = "ID prodi")
+    ),
+    request_body = BandingkanRequest,
+    responses(
+        (status = 200, description = "Hasil perbandingan dan saran belajar", body = BandingkanResponse),
+        (status = 400, description = "Request tidak valid", body = crate::error::ErrorBody),
+        (status = 404, description = "PTN atau prodi tidak ditemukan", body = crate::error::ErrorBody),
+        (status = 500, description = "Internal error", body = crate::error::ErrorBody)
+    )
+)]
+pub async fn bandingkan_nilai(
+    State(state): State<AppState>,
+    Path((id, prodi_id)): Path<(i64, i64)>,
+    payload: Result<Json<BandingkanRequest>, JsonRejection>,
+) -> Result<Json<BandingkanResponse>, AppError> {
+    let Json(req) = payload.map_err(|e| AppError::BadRequest(e.body_text()))?;
+    let hasil = bandingkan_service::bandingkan(&state.db, id, prodi_id, req).await?;
+    Ok(Json(hasil))
 }

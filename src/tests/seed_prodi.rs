@@ -22,6 +22,7 @@ fn seed_dengan_prodi_data(prodi_data: Vec<ProdiDataSeed>) -> SeedData {
         rumpun_data: vec![],
         prodi_data,
         rujukan: vec![],
+        sumber_belajar: vec![],
     }
 }
 

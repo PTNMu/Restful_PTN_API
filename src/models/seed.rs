@@ -18,6 +18,8 @@ pub struct SeedData {
     pub prodi_data: Vec<ProdiDataSeed>,
     #[serde(default)]
     pub rujukan: Vec<RujukanSeed>,
+    #[serde(default)]
+    pub sumber_belajar: Vec<SumberBelajarSeed>,
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -88,4 +90,19 @@ pub struct RujukanSeed {
     pub catatan: Option<String>,
     #[serde(default)]
     pub metrik: BTreeMap<String, f64>,
+}
+
+#[derive(Debug, Clone, Deserialize)]
+pub struct SumberBelajarSeed {
+    pub id: String,
+    pub topik: Vec<String>,
+    pub judul: String,
+    pub url: String,
+    pub penyedia: String,
+    pub jenis: String,
+    pub bahasa: String,
+    pub gratis: bool,
+    #[serde(default)]
+    pub catatan: Option<String>,
+    pub terakhir_dicek: String,
 }

@@ -6077,5 +6077,83 @@
         "persentase_keketetan": 5.85
       }
     }
+  ],
+  "sumber_belajar": [
+    {
+      "id": "kelasgratis-literasi",
+      "topik": [
+        "literasi_bahasa_indonesia",
+        "literasi_bahasa_inggris"
+      ],
+      "judul": "Materi Literasi UTBK-SNBT",
+      "url": "https://kelasgratis.com/utbk/literasi",
+      "penyedia": "KelasGratis",
+      "jenis": "modul",
+      "bahasa": "id",
+      "gratis": true,
+      "catatan": "Materi literasi bahasa Indonesia dan Inggris; situs independen, bukan soal resmi SNPMB.",
+      "terakhir_dicek": "2026-12-29"
+    },
+    {
+      "id": "kelasgratis-penalaran-matematika",
+      "topik": [
+        "penalaran_matematika"
+      ],
+      "judul": "Materi Penalaran Matematika UTBK-SNBT",
+      "url": "https://kelasgratis.com/utbk/penalaran-matematika",
+      "penyedia": "KelasGratis",
+      "jenis": "modul",
+      "bahasa": "id",
+      "gratis": true,
+      "catatan": "Materi penalaran matematika; situs independen, bukan soal resmi SNPMB.",
+      "terakhir_dicek": "2026-12-29"
+    },
+    {
+      "id": "kelasgratis-tps",
+      "topik": [
+        "pu",
+        "ppu",
+        "pbm",
+        "pk"
+      ],
+      "judul": "Materi TPS UTBK-SNBT",
+      "url": "https://kelasgratis.com/utbk/tps",
+      "penyedia": "KelasGratis",
+      "jenis": "modul",
+      "bahasa": "id",
+      "gratis": true,
+      "catatan": "Materi latihan TPS per subtes; situs independen, bukan soal resmi SNPMB.",
+      "terakhir_dicek": "2026-12-29"
+    },
+    {
+      "id": "khan-academy-matematika",
+      "topik": [
+        "penalaran_matematika",
+        "pk"
+      ],
+      "judul": "Khan Academy Matematika",
+      "url": "https://id.khanacademy.org/math",
+      "penyedia": "Khan Academy",
+      "jenis": "latihan",
+      "bahasa": "id",
+      "gratis": true,
+      "catatan": "Fondasi matematika dan latihan; bukan format soal UTBK.",
+      "terakhir_dicek": "2026-12-29"
+    },
+    {
+      "id": "rumah-pendidikan-ruang-murid",
+      "topik": [
+        "literasi_bahasa_indonesia",
+        "literasi_bahasa_inggris"
+      ],
+      "judul": "Ruang Murid - Sumber Belajar dan Latihan Soal",
+      "url": "https://rumah.pendidikan.go.id/ruang/murid",
+      "penyedia": "Kemendikdasmen",
+      "jenis": "platform",
+      "bahasa": "id",
+      "gratis": true,
+      "catatan": "Sumber resmi pemerintah; fitur lengkap membutuhkan akun belajar.id; bukan materi khusus UTBK.",
+      "terakhir_dicek": "2026-12-29"
+    }
   ]
 }

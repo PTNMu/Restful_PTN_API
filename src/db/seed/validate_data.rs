@@ -2,8 +2,11 @@ use std::collections::HashSet;
 
 use crate::{
     error::AppError,
-    models::seed::{ProdiDataSeed, RumpunDataSeed},
-    services::metrik::{JALUR_VALID, rentang_metrik_prodi, rentang_metrik_rumpun},
+    models::seed::{ProdiDataSeed, RumpunDataSeed, SumberBelajarSeed},
+    services::{
+        metrik::{JALUR_VALID, rentang_metrik_prodi, rentang_metrik_rumpun},
+        provenance::tanggal_iso_valid,
+    },
 };
 
 use super::validate::validasi_provenance;
@@ -145,6 +148,73 @@ pub(super) fn validasi_prodi_data(
                 "seed duplikat: data prodi_id {} jalur {} tahun {} sumber {} muncul lebih dari sekali",
                 data.prodi_id, data.jalur, data.tahun, data.sumber
             )));
+        }
+    }
+    Ok(())
+}
+
+pub(super) fn validasi_sumber_belajar(rows: &[SumberBelajarSeed]) -> Result<(), AppError> {
+    let mut ids = HashSet::new();
+    for s in rows {
+        let id = s.id.trim();
+        if id.is_empty() {
+            return Err(AppError::BadRequest(
+                "seed tidak valid: id sumber_belajar kosong".to_string(),
+            ));
+        }
+        if !ids.insert(id.to_string()) {
+            return Err(AppError::Conflict(format!(
+                "seed duplikat: sumber_belajar id '{id}' muncul lebih dari sekali"
+            )));
+        }
+        for (field, value) in [
+            ("judul", s.judul.trim()),
+            ("url", s.url.trim()),
+            ("penyedia", s.penyedia.trim()),
+            ("jenis", s.jenis.trim()),
+            ("bahasa", s.bahasa.trim()),
+        ] {
+            if value.is_empty() {
+                return Err(AppError::BadRequest(format!(
+                    "seed tidak valid: {field} sumber_belajar '{id}' kosong"
+                )));
+            }
+        }
+        let url = s.url.trim();
+        if !(url.starts_with("http://") || url.starts_with("https://"))
+            || url.chars().any(char::is_whitespace)
+        {
+            return Err(AppError::BadRequest(format!(
+                "seed tidak valid: url sumber_belajar '{id}' harus http/https tanpa spasi"
+            )));
+        }
+        if !tanggal_iso_valid(s.terakhir_dicek.trim()) {
+            return Err(AppError::BadRequest(format!(
+                "seed tidak valid: terakhir_dicek sumber_belajar '{id}' harus berformat YYYY-MM-DD"
+            )));
+        }
+        if s.topik.is_empty() {
+            return Err(AppError::BadRequest(format!(
+                "seed tidak valid: topik sumber_belajar '{id}' kosong"
+            )));
+        }
+        let mut topik_set = HashSet::new();
+        for topik in &s.topik {
+            let topik = topik.trim();
+            if topik.is_empty()
+                || !topik
+                    .chars()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
+            {
+                return Err(AppError::BadRequest(format!(
+                    "seed tidak valid: topik '{topik}' sumber_belajar '{id}' harus slug lowercase"
+                )));
+            }
+            if !topik_set.insert(topik) {
+                return Err(AppError::BadRequest(format!(
+                    "seed tidak valid: topik '{topik}' duplikat pada sumber_belajar '{id}'"
+                )));
+            }
         }
     }
     Ok(())

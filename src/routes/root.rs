@@ -11,8 +11,11 @@ where
 
 #[derive(Serialize, ToSchema)]
 pub struct RootResponse {
+    pub service: String,
     pub message: String,
     pub docs: String,
+    pub health: String,
+    pub ptn: String,
 }
 
 #[utoipa::path(
@@ -25,7 +28,10 @@ pub struct RootResponse {
 )]
 pub async fn root() -> Json<RootResponse> {
     Json(RootResponse {
+        service: "ptn_rest_api".to_string(),
         message: "Selamat datang di PTN Rest API".to_string(),
-        docs: "Silahkan melihat dokumentasi di sini /docs".to_string(),
+        docs: "/docs".to_string(),
+        health: "/ptn/health".to_string(),
+        ptn: "/ptn".to_string(),
     })
 }
