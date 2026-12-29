@@ -16,6 +16,7 @@ pub struct AppState {
 #[derive(OpenApi)]
 #[openapi(
     paths(
+        routes::root::root,
         routes::health::health,
         routes::ptn::list_ptn,
         routes::ptn::cari_prodi,
@@ -24,6 +25,7 @@ pub struct AppState {
         routes::ptn::list_rumpun_by_ptn,
     ),
     components(schemas(
+        routes::root::RootResponse,
         routes::health::HealthResponse,
         crate::models::ptn::Ptn,
         crate::models::prodi::Prodi,
@@ -37,6 +39,7 @@ pub struct AppState {
         crate::error::ErrorDetail,
     )),
     tags(
+        (name = "Root", description = "Informasi API"),
         (name = "Health", description = "Health check"),
         (name = "PTN", description = "Data PTN dan prodi")
     ),
@@ -64,6 +67,7 @@ pub fn create_router(config: &Config, db: DbPool) -> Router {
         .merge(routes::ptn::router());
 
     Router::new()
+        .merge(routes::root::router())
         .merge(SwaggerUi::new("/docs").url("/api-docs/openapi.json", ApiDoc::openapi()))
         .nest("/ptn", api)
         .layer(GovernorLayer::new(governor_conf))

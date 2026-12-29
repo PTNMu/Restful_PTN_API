@@ -20,6 +20,7 @@ Base URL production belum ditentukan. Untuk pengembangan lokal, arahkan konfigur
 
 | Method | Path | Query | Kegunaan |
 |---|---|---|---|
+| GET | `/` | - | Pesan API + tautan dokumentasi/health/PTN |
 | GET | `/ptn/health` | - | Cek status service |
 | GET | `/ptn` | - | Daftar PTN |
 | GET | `/ptn/prodi` | `nama`, `jenjang`, `jalur` | Cari prodi lintas PTN |
