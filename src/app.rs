@@ -1,7 +1,9 @@
 use std::sync::Arc;
 
 use axum::Router;
-use tower_governor::{GovernorLayer, governor::GovernorConfigBuilder};
+use tower_governor::{
+    GovernorLayer, governor::GovernorConfigBuilder, key_extractor::SmartIpKeyExtractor,
+};
 use tower_http::{cors::CorsLayer, trace::TraceLayer};
 use utoipa::OpenApi;
 use utoipa_swagger_ui::SwaggerUi;
@@ -61,6 +63,8 @@ pub struct ApiDoc;
 pub fn create_router(config: &Config, db: DbPool) -> Router {
     let governor_conf = Arc::new(
         GovernorConfigBuilder::default()
+            // Di belakang proxy platform, peer IP adalah IP proxy; header XFF hanya untuk rate limit best-effort.
+            .key_extractor(SmartIpKeyExtractor)
             .per_second(config.rate_limit_per_second)
             .burst_size(config.rate_limit_burst)
             .finish()

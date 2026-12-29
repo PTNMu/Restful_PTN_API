@@ -105,6 +105,7 @@ docs/            # dokumentasi perubahan (per slice/issue)
 ```
 
 Panduan integrasi frontend: [docs/0013-panduan-integrasi-frontend.md](docs/0013-panduan-integrasi-frontend.md).
+Panduan deploy hosting (Render/Docker): [docs/0015-panduan-deploy-hosting.md](docs/0015-panduan-deploy-hosting.md).
 
 ## Kontribusi
 
