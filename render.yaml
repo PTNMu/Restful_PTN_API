@@ -1,0 +1,10 @@
+services:
+  - type: web
+    runtime: docker
+    name: ptn-rest-api
+    plan: free
+    region: singapore
+    healthCheckPath: /ptn/health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:/tmp/ptn.db?mode=rwc
