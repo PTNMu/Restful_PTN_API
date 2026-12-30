@@ -31,3 +31,5 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0014 - Spesifikasi Perbandingan Nilai dan Saran Belajar](./0014-spesifikasi-bandingkan-dan-saran-belajar.md)
 - [0015 - Panduan Deploy Hosting (Render)](./0015-panduan-deploy-hosting.md)
 - [0016 - Hapus Rate Limiting Berbasis IP](./0016-hapus-rate-limit-ip.md)
+- [0017 - Cache-Control dan Benchmark Awal](./0017-caching-dan-benchmark.md)
+- [0018 - Data PTN Nasional, Urutan ID, dan Rujukan Estimasi](./0018-data-ptn-nasional-dan-rujukan-estimasi.md)

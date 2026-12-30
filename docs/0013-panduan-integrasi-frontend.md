@@ -13,6 +13,7 @@ Panduan ini ditujukan untuk frontend yang akan memakai PTN REST API. Isinya menc
 - CORS: terbuka untuk semua origin
 - Pagination: belum ada; endpoint daftar mengembalikan semua hasil
 - Rate limit: tidak ada pembatasan berbasis IP di aplikasi; pengguna di jaringan/NAT yang sama tidak saling memblokir.
+- Cache: respons `GET` data publik mengirim `Cache-Control: public, max-age=300`; health mengirim `no-store`.
 
 Base URL production: `https://restfulptnapi-production.up.railway.app`. Untuk pengembangan lokal, arahkan konfigurasi frontend ke `http://localhost:8080`, misalnya lewat environment variable `VITE_API_BASE_URL` atau `NEXT_PUBLIC_API_BASE_URL`.
 
@@ -270,7 +271,7 @@ Nilai `diterima` di halaman keketatan UI bisa berbeda dari `daya_tampung`; kedua
 5. **Jangan mengarang passing grade atau peluang kelulusan** dari `daya_tampung`, `pendaftar`, `diterima`, atau `persentase_keketetan`. Tampilkan sebagai fakta historis resmi.
 6. **Bedakan label** `tingkat_keketetan` ITB (skala 1-4) dan `persentase_keketetan` UI (persen 0-100).
 7. **Jangan andalkan urutan array** untuk logika bisnis; urutkan/kelompokkan di frontend sesuai kebutuhan.
-8. **Caching**: lakukan caching respons yang jarang berubah (daftar PTN/prodi) untuk mengurangi beban.
+8. **Caching**: manfaatkan header `Cache-Control: public, max-age=300` pada endpoint GET data; lakukan caching respons yang jarang berubah (daftar PTN/prodi) untuk mengurangi beban.
 9. **Endpoint perbandingan sudah tersedia**, tetapi jangan menampilkan saran belajar untuk SNBP (`fokus` selalu kosong). Untuk SNBT, tampilkan `fokus` + `sumber_belajar` beserta `alasan`/`saran`, dan jangan mengubahnya menjadi klaim peluang kelulusan.
 
 ## Alur UI yang disarankan

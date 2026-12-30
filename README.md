@@ -1,4 +1,8 @@
-# PTN REST API
+<p align="center">
+  <img src="assets/banner ptnmu.png" alt="Banner Aplikasi" width="1000" />
+</p>
+
+# PTNMu
 
 REST API open source untuk membantu **estimasi peluang masuk Perguruan Tinggi Negeri (PTN)** berdasarkan perbandingan nilai pengguna dengan **data rujukan historis**.
 
@@ -31,7 +35,7 @@ Project sedang dikembangkan bertahap.
 Tersedia saat ini:
 - `GET /` (pesan API + tautan dokumentasi)
 - `GET /ptn/health`
-- `GET /ptn` (daftar PTN)
+- `GET /ptn` (146 PTN peserta SNPMB, urut id)
 - `GET /ptn/prodi` (cari prodi lintas PTN, opsional `?nama=`, `?jenjang=`, `?jalur=snbp|snbt`)
 - `GET /ptn/{id}/prodi` (daftar prodi + rujukan terbaru per jalur, opsional `?jalur=snbp|snbt` dan `?jenjang=`)
 - `GET /ptn/{id}/prodi/{prodi_id}` (detail prodi + rumpun + data resmi + seluruh rujukan historis)
@@ -40,7 +44,7 @@ Tersedia saat ini:
 Belum tersedia:
 - Data resmi per rumpun untuk PTN selain ITB (ITB sudah tersedia untuk 18 rumpun, tahun 2026).
 - Data resmi per prodi baru tersedia untuk UI (65 prodi S1, tahun 2026) dan hanya muncul di detail prodi; belum ada endpoint ringkas per prodi.
-- Rujukan per prodi masih kosong; angka estimasi komunitas (mis. Skuling) tidak dimasukkan ke rujukan.
+- Rujukan SNBP belum tersedia. Rujukan SNBT 2026 tersedia untuk UNESA (119 prodi, `resmi`, statistik rataan peserta lolos UNESA) dan estimasi Skuling untuk UI/ITB/IPB/UB/ITS (282 prodi, `estimasi`); semuanya hanya menyimpan `skor_total` sehingga saran fokus subtes belum dapat dibuat dari data ini.
 - Endpoint prediksi (`/ptn/predict`) — menunggu aturan estimasi.
 
 ## Teknologi
@@ -49,6 +53,7 @@ Belum tersedia:
 - Axum + Tokio
 - SQLx (SQLite) untuk data rujukan
 - utoipa + Swagger UI (dokumentasi OpenAPI)
+- Cache-Control untuk endpoint GET publik (5 menit)
 
 ## Menjalankan secara lokal
 
@@ -99,10 +104,13 @@ src/
 data/
   seed.json      # data rujukan (kontribusi manual)
 docs/            # dokumentasi perubahan (per slice/issue)
+bench/
+  k6-ptn.js      # skrip benchmark k6
 ```
 
 Panduan integrasi frontend: [docs/0013-panduan-integrasi-frontend.md](docs/0013-panduan-integrasi-frontend.md).
 Panduan deploy hosting (Render/Docker): [docs/0015-panduan-deploy-hosting.md](docs/0015-panduan-deploy-hosting.md).
+Catatan data PTN nasional dan rujukan estimasi: [docs/0018-data-ptn-nasional-dan-rujukan-estimasi.md](docs/0018-data-ptn-nasional-dan-rujukan-estimasi.md).
 
 ## Kontribusi
 

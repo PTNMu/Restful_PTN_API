@@ -12,7 +12,7 @@ pub struct ProdiRow {
 }
 
 pub async fn list_ptn(db: &DbPool) -> Result<Vec<Ptn>, AppError> {
-    let rows = sqlx::query_as::<_, Ptn>("SELECT id, nama FROM ptn ORDER BY nama ASC")
+    let rows = sqlx::query_as::<_, Ptn>("SELECT id, nama FROM ptn ORDER BY id ASC")
         .fetch_all(db)
         .await?;
     Ok(rows)
