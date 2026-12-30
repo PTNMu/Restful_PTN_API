@@ -100,6 +100,27 @@ async fn get_json(app: &Router, uri: &str) -> (axum::http::StatusCode, serde_jso
 }
 
 #[tokio::test]
+async fn daftar_ptn_urut_id_asc() {
+    let pool = db::init_pool("sqlite::memory:").await.unwrap();
+    db::run_migrations(&pool).await.unwrap();
+    sqlx::query("INSERT INTO ptn (id, nama) VALUES (2, 'PTN A'), (1, 'PTN Z')")
+        .execute(&pool)
+        .await
+        .unwrap();
+    let app = ptn::router().with_state(AppState { db: pool });
+
+    let (status, json) = get_json(&app, "/").await;
+    assert_eq!(status, axum::http::StatusCode::OK);
+    let ids: Vec<i64> = json
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|ptn| ptn["id"].as_i64().unwrap())
+        .collect();
+    assert_eq!(ids, vec![1, 2]);
+}
+
+#[tokio::test]
 async fn prodi_menampilkan_rujukan_terbaru_per_jalur_dan_filter() {
     let app = app_dengan_data().await;
     let (status, json) = get_json(&app, "/1/prodi?jalur=snbt").await;

@@ -1,4 +1,13 @@
-use axum::Router;
+use axum::{
+    Router,
+    extract::Request,
+    http::{
+        Method,
+        header::{CACHE_CONTROL, HeaderValue},
+    },
+    middleware::{self, Next},
+    response::Response,
+};
 use tower_http::{cors::CorsLayer, trace::TraceLayer};
 use utoipa::OpenApi;
 use utoipa_swagger_ui::SwaggerUi;
@@ -66,7 +75,31 @@ pub fn create_router(db: DbPool) -> Router {
         .merge(routes::root::router())
         .merge(SwaggerUi::new("/docs").url("/api-docs/openapi.json", ApiDoc::openapi()))
         .nest("/ptn", api)
+        .layer(middleware::from_fn(cache_headers))
         .layer(TraceLayer::new_for_http())
         .layer(CorsLayer::permissive())
         .with_state(state)
+}
+
+async fn cache_headers(req: Request, next: Next) -> Response {
+    let method = req.method().clone();
+    let path = req.uri().path().to_owned();
+    let mut response = next.run(req).await;
+
+    if method == Method::GET {
+        if path == "/ptn/health" {
+            response
+                .headers_mut()
+                .insert(CACHE_CONTROL, HeaderValue::from_static("no-store"));
+        } else if response.status().is_success()
+            && (path == "/" || path == "/ptn" || path.starts_with("/ptn/"))
+        {
+            response.headers_mut().insert(
+                CACHE_CONTROL,
+                HeaderValue::from_static("public, max-age=300"),
+            );
+        }
+    }
+
+    response
 }

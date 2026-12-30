@@ -1,4 +1,5 @@
 pub mod bandingkan;
+pub mod cache;
 pub mod health;
 pub mod ptn;
 pub mod root;
