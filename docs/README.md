@@ -36,3 +36,4 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0019 - Pencarian PTN/Prodi dan Index FTS](./0019-pencarian-dan-index.md)
 - [0020 - Kebijakan Provenance Rujukan Resmi, Estimasi, dan SNBP](./0020-kebijakan-provenance-rujukan.md)
 - [0021 - Strategi Loading Prodi per PTN](./0021-strategi-loading-prodi-per-ptn.md)
+- [0022 - Ringkasan Pencapaian, Kekurangan, dan Roadmap](./0022-ringkasan-pencapaian-dan-roadmap.md)
