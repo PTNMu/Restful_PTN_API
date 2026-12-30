@@ -74,4 +74,5 @@ Cek lokal:
 - Daftar prodi PTN baru berasal dari mirror CSV pihak ketiga yang mengklaim data SNPMB 2026; nama telah dinormalisasi dan sebaiknya diverifikasi ulang jika ada pembaruan resmi.
 - Rujukan Skuling adalah estimasi pihak ketiga yang dapat berubah/tidak dapat diverifikasi ke SNPMB; sudah ditandai `estimasi` dan tidak boleh ditampilkan sebagai passing grade resmi.
 - Rujukan UNESA resmi tetapi berupa statistik peserta lolos, bukan ambang kelulusan; jangan menafsirkannya sebagai jaminan kelulusan.
+- Klarifikasi pelabelan dan aturan SNBP pihak ketiga ada di [0020](./0020-kebijakan-provenance-rujukan.md).
 - Tidak ada data pribadi pengguna yang disimpan; tidak ada perubahan rate limiting.

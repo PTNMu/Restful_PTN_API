@@ -23,7 +23,7 @@ Base URL production: `https://restfulptnapi-production.up.railway.app`. Untuk pe
 |---|---|---|---|
 | GET | `/` | - | Pesan API + tautan dokumentasi/health/PTN |
 | GET | `/ptn/health` | - | Cek status service |
-| GET | `/ptn` | - | Daftar PTN |
+| GET | `/ptn` | `nama` | Daftar/cari PTN |
 | GET | `/ptn/prodi` | `nama`, `jenjang`, `jalur` | Cari prodi lintas PTN |
 | GET | `/ptn/{id}/prodi` | `jenjang`, `jalur` | Daftar prodi pada satu PTN |
 | GET | `/ptn/{id}/prodi/{prodi_id}` | - | Detail prodi: rumpun, data resmi, rujukan historis |
@@ -32,14 +32,28 @@ Base URL production: `https://restfulptnapi-production.up.railway.app`. Untuk pe
 
 Keterangan query:
 
-- `nama`: pencarian nama prodi, case-insensitive, substring.
+- `nama`: pencarian nama PTN (di `/ptn`) atau nama prodi (di `/ptn/prodi`), case-insensitive, substring. Pencarian memakai index FTS5 trigram untuk query minimal 3 karakter.
 - `jenjang`: contoh `S1`, `D4` (tidak case-sensitive).
 - `jalur`: hanya `snbp` atau `snbt`. Nilai lain dibalas `400`.
+
+### Strategi memuat prodi di frontend
+
+Jangan memanggil `GET /ptn/prodi` tanpa filter untuk halaman utama. Endpoint itu mengembalikan seluruh 5.106 prodi lintas kampus (~741 KB) dan membuat frontend memproses data kampus lain.
+
+Alur yang disarankan:
+
+1. Ambil/pilih kampus: `GET /ptn` atau `GET /ptn?nama=...`.
+2. Tampilkan prodi kampus terpilih: `GET /ptn/{id}/prodi?jenjang=S1&jalur=snbt`. Respons hanya berisi prodi milik kampus tersebut (UI 65 prodi, UNESA 119 prodi).
+3. Buka detail hanya saat prodi dipilih: `GET /ptn/{id}/prodi/{prodi_id}`.
+4. Panggil `POST /ptn/{id}/prodi/{prodi_id}/bandingkan` untuk perbandingan.
+5. Gunakan `GET /ptn/prodi?nama=...` hanya untuk pencarian lintas kampus dengan kata kunci (minimal 3 karakter memakai index FTS), opsional ditambah `jenjang`/`jalur`.
+
+`GET /ptn/{id}/prodi` juga membatasi query rujukan ke `ptn_id` tersebut, sehingga rujukan kampus lain tidak ikut diambil dari database.
 
 Belum tersedia:
 
 - Endpoint khusus yang menampilkan seluruh `data_resmi` per prodi dalam bentuk list; saat ini data resmi per prodi UI diambil lewat detail prodi.
-- `rujukan` nilai per prodi masih kosong, sehingga endpoint perbandingan saat ini mengembalikan `status_referensi: "belum_tersedia"` tanpa penilaian.
+- Rujukan SNBP belum tersedia; `POST .../bandingkan` untuk SNBP mengembalikan `status_referensi: "belum_tersedia"` tanpa penilaian. Rujukan SNBT 2026 tersedia untuk UNESA (`resmi`) dan UI/ITB/IPB/UB/ITS (`estimasi` pihak ketiga Skuling), hanya metrik `skor_total`.
 
 ## Format error
 
@@ -83,7 +97,7 @@ Mengembalikan array `Ptn`:
 ]
 ```
 
-Saat ini ada 5 PTN. Urutan response mengikuti nama PTN (`ORDER BY nama ASC`), jadi id tidak berurutan.
+Saat ini ada 146 PTN. Urutan response mengikuti `id` (`ORDER BY id ASC`). Gunakan `?nama=` untuk mencari PTN berdasarkan nama.
 
 ### Data item: `Rujukan`
 
@@ -134,7 +148,7 @@ Mengembalikan array `ProdiDenganRujukan`:
 
 Catatan:
 
-- `rujukan` di endpoint list berisi rujukan **tahun terbaru per jalur**; saat ini kosong untuk semua prodi.
+- `rujukan` di endpoint list berisi rujukan **tahun terbaru per jalur**; SNBT 2026 tersedia untuk prodi UNESA dan UI/ITB/IPB/UB/ITS, sedangkan SNBP belum tersedia.
 - Endpoint list **tidak** mengembalikan `data_resmi`.
 - Filter `jalur` hanya memengaruhi pengambilan rujukan, bukan menyembunyikan prodi.
 - Untuk UI, daftar prodi berisi 65 prodi S1.
@@ -184,7 +198,7 @@ Field penting:
 
 - `rumpun`: `null` jika prodi tidak dipetakan ke rumpun (misalnya prodi UI); berisi `{ kode, nama }` untuk prodi ITB.
 - `data_resmi`: gabungan data resmi rumpun (jika ada) dan data resmi prodi. Untuk UI saat ini berisi 4 baris per prodi: daya tampung SNBP/SNBT dan keketatan SNBP/SNBT.
-- `rujukan`: seluruh rujukan historis per prodi; saat ini kosong.
+- `rujukan`: seluruh rujukan historis per prodi; SNBT 2026 tersedia untuk sebagian prodi, SNBP belum tersedia. Tampilkan `status`, `sumber`, `diakses_pada`, dan `catatan`.
 
 Contoh prodi ITB (`GET /ptn/2/prodi/1`): `rumpun` berisi `FITB`, dan `data_resmi` berisi data resmi per rumpun (daya tampung SNBP/SNBT dan tingkat keketetan relatif SNBT).
 
@@ -242,7 +256,7 @@ Jangan campur metrik data resmi dengan metrik rujukan estimasi.
   - sampai tahun 2026: `literasi_bahasa_indonesia`;
   - mulai tahun 2027: `literasi_ilmu_pengetahuan`.
 - Nilai rujukan adalah acuan historis, bukan batas resmi/passing grade.
-- Saat ini `rujukan` seluruh prodi kosong.
+- Status `resmi` berarti sumber resmi kampus (mis. UNESA) dengan disclaimer; `estimasi` berarti data pihak ketiga (mis. Skuling). SNBP belum tersedia.
 
 ### Metrik resmi rumpun (ITB)
 

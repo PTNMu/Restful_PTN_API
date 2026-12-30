@@ -17,8 +17,9 @@ use crate::{
     services::metrik::JALUR_VALID,
 };
 
-pub async fn list_ptn(db: &DbPool) -> Result<Vec<Ptn>, AppError> {
-    db::ptn::list_ptn(db).await
+pub async fn list_ptn(db: &DbPool, nama: Option<&str>) -> Result<Vec<Ptn>, AppError> {
+    let nama = nama.unwrap_or_default().trim();
+    db::ptn::list_ptn(db, nama).await
 }
 
 pub async fn cari_prodi(
@@ -32,7 +33,7 @@ pub async fn cari_prodi(
     let nama = nama.unwrap_or_default().trim();
     let jenjang = jenjang.unwrap_or_default().trim();
     let prodi_rows = db::ptn::cari_prodi(db, nama, jenjang).await?;
-    lengkapi_rujukan(db, prodi_rows, jalur).await
+    lengkapi_rujukan(db, prodi_rows, jalur, None).await
 }
 
 pub async fn list_prodi_by_ptn(
@@ -46,7 +47,7 @@ pub async fn list_prodi_by_ptn(
 
     let jenjang = jenjang.unwrap_or_default().trim();
     let prodi_rows = db::ptn::prodi_by_ptn(db, ptn_id, jenjang).await?;
-    lengkapi_rujukan(db, prodi_rows, jalur).await
+    lengkapi_rujukan(db, prodi_rows, jalur, Some(ptn_id)).await
 }
 
 pub async fn detail_prodi(
@@ -181,13 +182,15 @@ async fn lengkapi_rujukan(
     db: &DbPool,
     prodi_rows: Vec<ProdiRow>,
     jalur: Option<&str>,
+    ptn_id: Option<i64>,
 ) -> Result<Vec<ProdiDenganRujukan>, AppError> {
     if prodi_rows.is_empty() {
         return Ok(vec![]);
     }
 
-    let rujukan_rows: Vec<RujukanRow> = db::rujukan::rujukan_terbaru(db, jalur).await?;
-    let metrik_rows: Vec<MetrikRow> = db::rujukan::metrik_rujukan_terbaru(db, jalur).await?;
+    let rujukan_rows: Vec<RujukanRow> = db::rujukan::rujukan_terbaru(db, jalur, ptn_id).await?;
+    let metrik_rows: Vec<MetrikRow> =
+        db::rujukan::metrik_rujukan_terbaru(db, jalur, ptn_id).await?;
 
     let mut metrik_per_rujukan = petakan_metrik(metrik_rows);
     let mut rujukan_per_prodi: HashMap<i64, Vec<Rujukan>> = HashMap::new();
