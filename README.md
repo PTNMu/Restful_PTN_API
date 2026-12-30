@@ -19,6 +19,7 @@ REST API open source untuk membantu **estimasi peluang masuk Perguruan Tinggi Ne
 - **Bukan ML**: perhitungan bersifat deterministik dan dapat diaudit.
 - **Jalur**: SNBP dan SNBT (Mandiri tidak termasuk).
 - **Provenance wajib**: setiap angka menyertakan `status` (`resmi`/`estimasi`), `sumber`, dan `diakses_pada`.
+- **Rujukan pihak ketiga**: wajib berstatus `estimasi` dengan keterangan pihak ketiga dan sumbernya; data resmi kampus tetap `resmi` dengan disclaimer bila bukan passing grade resmi.
 - **Data resmi per rumpun/prodi**: daya tampung dan tingkat keketetan relatif per fakultas/sekolah/rumpun (ITB), serta data resmi per prodi (UI) yang dipisahkan dari rujukan per prodi. Data UI memakai disclaimer `catatan`: acuan SNBP/SNBT tetap `snpmb.id`.
 - **Metrik rujukan per jalur**:
   - SNBP: `rata_rata_rapor` (0-100)
@@ -35,7 +36,7 @@ Project sedang dikembangkan bertahap.
 Tersedia saat ini:
 - `GET /` (pesan API + tautan dokumentasi)
 - `GET /ptn/health`
-- `GET /ptn` (146 PTN peserta SNPMB, urut id)
+- `GET /ptn` (146 PTN peserta SNPMB, urut id, opsional `?nama=` untuk cari nama PTN)
 - `GET /ptn/prodi` (cari prodi lintas PTN, opsional `?nama=`, `?jenjang=`, `?jalur=snbp|snbt`)
 - `GET /ptn/{id}/prodi` (daftar prodi + rujukan terbaru per jalur, opsional `?jalur=snbp|snbt` dan `?jenjang=`)
 - `GET /ptn/{id}/prodi/{prodi_id}` (detail prodi + rumpun + data resmi + seluruh rujukan historis)
@@ -44,7 +45,7 @@ Tersedia saat ini:
 Belum tersedia:
 - Data resmi per rumpun untuk PTN selain ITB (ITB sudah tersedia untuk 18 rumpun, tahun 2026).
 - Data resmi per prodi baru tersedia untuk UI (65 prodi S1, tahun 2026) dan hanya muncul di detail prodi; belum ada endpoint ringkas per prodi.
-- Rujukan SNBP belum tersedia. Rujukan SNBT 2026 tersedia untuk UNESA (119 prodi, `resmi`, statistik rataan peserta lolos UNESA) dan estimasi Skuling untuk UI/ITB/IPB/UB/ITS (282 prodi, `estimasi`); semuanya hanya menyimpan `skor_total` sehingga saran fokus subtes belum dapat dibuat dari data ini.
+- Rujukan SNBP belum tersedia; jika nanti ada data pihak ketiga, akan digunakan dengan status `estimasi`. Rujukan SNBT 2026 tersedia untuk UNESA (119 prodi, `resmi`, statistik rataan peserta lolos UNESA) dan estimasi Skuling untuk UI/ITB/IPB/UB/ITS (282 prodi, `estimasi`, keterangan pihak ketiga); semuanya hanya menyimpan `skor_total` sehingga saran fokus subtes belum dapat dibuat dari data ini.
 - Endpoint prediksi (`/ptn/predict`) — menunggu aturan estimasi.
 
 ## Teknologi

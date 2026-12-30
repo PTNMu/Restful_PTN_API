@@ -29,6 +29,12 @@ pub fn router() -> Router<AppState> {
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
+pub struct PtnQuery {
+    /// Cari berdasarkan nama PTN (case-insensitive, substring)
+    pub nama: Option<String>,
+}
+
+#[derive(Debug, Deserialize, IntoParams)]
 pub struct ProdiQuery {
     /// Filter jalur seleksi: `snbp` atau `snbt`
     pub jalur: Option<String>,
@@ -51,13 +57,19 @@ pub struct CariQuery {
     get,
     path = "/ptn",
     tag = "PTN",
+    params(PtnQuery),
     responses(
         (status = 200, description = "Daftar PTN", body = Vec<Ptn>),
         (status = 500, description = "Internal error", body = crate::error::ErrorBody)
     )
 )]
-pub async fn list_ptn(State(state): State<AppState>) -> Result<Json<Vec<Ptn>>, AppError> {
-    Ok(Json(ptn_service::list_ptn(&state.db).await?))
+pub async fn list_ptn(
+    State(state): State<AppState>,
+    Query(query): Query<PtnQuery>,
+) -> Result<Json<Vec<Ptn>>, AppError> {
+    Ok(Json(
+        ptn_service::list_ptn(&state.db, query.nama.as_deref()).await?,
+    ))
 }
 
 /// Cari prodi lintas PTN

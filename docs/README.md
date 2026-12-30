@@ -33,3 +33,6 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0016 - Hapus Rate Limiting Berbasis IP](./0016-hapus-rate-limit-ip.md)
 - [0017 - Cache-Control dan Benchmark Awal](./0017-caching-dan-benchmark.md)
 - [0018 - Data PTN Nasional, Urutan ID, dan Rujukan Estimasi](./0018-data-ptn-nasional-dan-rujukan-estimasi.md)
+- [0019 - Pencarian PTN/Prodi dan Index FTS](./0019-pencarian-dan-index.md)
+- [0020 - Kebijakan Provenance Rujukan Resmi, Estimasi, dan SNBP](./0020-kebijakan-provenance-rujukan.md)
+- [0021 - Strategi Loading Prodi per PTN](./0021-strategi-loading-prodi-per-ptn.md)

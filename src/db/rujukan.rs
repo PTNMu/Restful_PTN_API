@@ -87,10 +87,11 @@ pub async fn metrik_prodi(db: &DbPool, prodi_id: i64) -> Result<Vec<MetrikRow>, 
     Ok(rows)
 }
 
-// shortcut: query latest rujukan for all prodi, filter per prodi in memory; narrow with IN() when rujukan grows.
+// shortcut: global search still fetches latest rujukan broadly; per-PTN lists scope by ptn_id.
 pub async fn rujukan_terbaru(
     db: &DbPool,
     jalur: Option<&str>,
+    ptn_id: Option<i64>,
 ) -> Result<Vec<RujukanRow>, AppError> {
     let rows = sqlx::query_as::<_, RujukanRow>(
         r#"
@@ -101,11 +102,14 @@ pub async fn rujukan_terbaru(
               WHERE r2.prodi_id = r.prodi_id AND r2.jalur = r.jalur
           )
           AND (? IS NULL OR r.jalur = ?)
+          AND (? IS NULL OR r.prodi_id IN (SELECT id FROM prodi WHERE ptn_id = ?))
         ORDER BY r.jalur ASC
         "#,
     )
     .bind(jalur)
     .bind(jalur)
+    .bind(ptn_id)
+    .bind(ptn_id)
     .fetch_all(db)
     .await?;
     Ok(rows)
@@ -114,6 +118,7 @@ pub async fn rujukan_terbaru(
 pub async fn metrik_rujukan_terbaru(
     db: &DbPool,
     jalur: Option<&str>,
+    ptn_id: Option<i64>,
 ) -> Result<Vec<MetrikRow>, AppError> {
     let rows = sqlx::query_as::<_, MetrikRow>(
         r#"
@@ -125,10 +130,13 @@ pub async fn metrik_rujukan_terbaru(
               WHERE r2.prodi_id = r.prodi_id AND r2.jalur = r.jalur
           )
           AND (? IS NULL OR r.jalur = ?)
+          AND (? IS NULL OR r.prodi_id IN (SELECT id FROM prodi WHERE ptn_id = ?))
         "#,
     )
     .bind(jalur)
     .bind(jalur)
+    .bind(ptn_id)
+    .bind(ptn_id)
     .fetch_all(db)
     .await?;
     Ok(rows)

@@ -27,6 +27,23 @@ pub async fn run_migrations(pool: &DbPool) -> Result<(), AppError> {
     .execute(pool)
     .await?;
 
+    let pencarian_sql = [
+        "CREATE INDEX IF NOT EXISTS idx_prodi_jenjang ON prodi(jenjang)",
+        "CREATE VIRTUAL TABLE IF NOT EXISTS ptn_fts USING fts5(nama, content='ptn', content_rowid='id', tokenize='trigram')",
+        "CREATE VIRTUAL TABLE IF NOT EXISTS prodi_fts USING fts5(nama, content='prodi', content_rowid='id', tokenize='trigram')",
+        "CREATE TRIGGER IF NOT EXISTS ptn_fts_ai AFTER INSERT ON ptn BEGIN INSERT INTO ptn_fts(rowid, nama) VALUES (new.id, new.nama); END",
+        "CREATE TRIGGER IF NOT EXISTS ptn_fts_ad AFTER DELETE ON ptn BEGIN INSERT INTO ptn_fts(ptn_fts, rowid, nama) VALUES ('delete', old.id, old.nama); END",
+        "CREATE TRIGGER IF NOT EXISTS ptn_fts_au AFTER UPDATE ON ptn BEGIN INSERT INTO ptn_fts(ptn_fts, rowid, nama) VALUES ('delete', old.id, old.nama); INSERT INTO ptn_fts(rowid, nama) VALUES (new.id, new.nama); END",
+        "CREATE TRIGGER IF NOT EXISTS prodi_fts_ai AFTER INSERT ON prodi BEGIN INSERT INTO prodi_fts(rowid, nama) VALUES (new.id, new.nama); END",
+        "CREATE TRIGGER IF NOT EXISTS prodi_fts_ad AFTER DELETE ON prodi BEGIN INSERT INTO prodi_fts(prodi_fts, rowid, nama) VALUES ('delete', old.id, old.nama); END",
+        "CREATE TRIGGER IF NOT EXISTS prodi_fts_au AFTER UPDATE ON prodi BEGIN INSERT INTO prodi_fts(prodi_fts, rowid, nama) VALUES ('delete', old.id, old.nama); INSERT INTO prodi_fts(rowid, nama) VALUES (new.id, new.nama); END",
+        "INSERT INTO ptn_fts(ptn_fts) VALUES ('rebuild')",
+        "INSERT INTO prodi_fts(prodi_fts) VALUES ('rebuild')",
+    ];
+    for sql in pencarian_sql {
+        sqlx::query(sql).execute(pool).await?;
+    }
+
     // Skema rujukan lama tanpa provenance dibuang; rujukan selalu dimuat ulang dari seed.json.
     let rujukan_ada: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'rujukan'",
