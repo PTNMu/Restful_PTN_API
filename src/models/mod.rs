@@ -1,4 +1,5 @@
 pub mod bandingkan;
+pub mod paginasi;
 pub mod prodi;
 pub mod ptn;
 pub mod rumpun;

@@ -11,7 +11,7 @@ Panduan ini ditujukan untuk frontend yang akan memakai PTN REST API. Isinya menc
 - Format response: JSON (`application/json`), UTF-8
 - Autentikasi: belum ada
 - CORS: terbuka untuk semua origin
-- Pagination: belum ada; endpoint daftar mengembalikan semua hasil
+- Pagination: `GET /ptn/prodi` dan `GET /ptn/{id}/prodi` memakai `page`/`per_page` (default 20, maks 100) dan mengembalikan objek `{ data, pagination }`; `GET /ptn` masih mengembalikan array penuh (146 PTN)
 - Rate limit: tidak ada pembatasan berbasis IP di aplikasi; pengguna di jaringan/NAT yang sama tidak saling memblokir.
 - Cache: respons `GET` data publik mengirim `Cache-Control: public, max-age=300`; health mengirim `no-store`.
 
@@ -24,8 +24,8 @@ Base URL production: `https://restfulptnapi-production.up.railway.app`. Untuk pe
 | GET | `/` | - | Pesan API + tautan dokumentasi/health/PTN |
 | GET | `/ptn/health` | - | Cek status service |
 | GET | `/ptn` | `nama` | Daftar/cari PTN |
-| GET | `/ptn/prodi` | `nama`, `jenjang`, `jalur` | Cari prodi lintas PTN |
-| GET | `/ptn/{id}/prodi` | `jenjang`, `jalur` | Daftar prodi pada satu PTN |
+| GET | `/ptn/prodi` | `nama`, `jenjang`, `jalur`, `page`, `per_page` | Cari prodi lintas PTN (berhalaman) |
+| GET | `/ptn/{id}/prodi` | `jenjang`, `jalur`, `page`, `per_page` | Daftar prodi pada satu PTN (berhalaman) |
 | GET | `/ptn/{id}/prodi/{prodi_id}` | - | Detail prodi: rumpun, data resmi, rujukan historis |
 | GET | `/ptn/{id}/rumpun` | - | Daftar rumpun/fakultas + prodi + data resmi (ITB) |
 | POST | `/ptn/{id}/prodi/{prodi_id}/bandingkan` | body JSON | Bandingkan nilai SNBP/SNBT dengan rujukan; saran belajar hanya untuk SNBT |
@@ -35,20 +35,22 @@ Keterangan query:
 - `nama`: pencarian nama PTN (di `/ptn`) atau nama prodi (di `/ptn/prodi`), case-insensitive, substring. Pencarian memakai index FTS5 trigram untuk query minimal 3 karakter.
 - `jenjang`: contoh `S1`, `D4` (tidak case-sensitive).
 - `jalur`: hanya `snbp` atau `snbt`. Nilai lain dibalas `400`.
+- `page`: nomor halaman mulai dari 1 (default `1`); di bawah 1 dibalas `400`.
+- `per_page`: jumlah item per halaman `1..=100` (default `20`); di luar rentang dibalas `400`. Halaman melebihi `total_pages` mengembalikan `200` dengan `data: []`.
 
 ### Strategi memuat prodi di frontend
 
-Jangan memanggil `GET /ptn/prodi` tanpa filter untuk halaman utama. Endpoint itu mengembalikan seluruh 5.106 prodi lintas kampus (~741 KB) dan membuat frontend memproses data kampus lain.
+Kedua endpoint daftar prodi kini berhalaman: ambil `data` untuk ditampilkan dan `pagination` untuk tombol halaman berikutnya/terakhir. Kirim `nama`, `jenjang`, dan `jalur` yang sama pada setiap halaman agar hasil dan `total` konsisten.
 
 Alur yang disarankan:
 
 1. Ambil/pilih kampus: `GET /ptn` atau `GET /ptn?nama=...`.
-2. Tampilkan prodi kampus terpilih: `GET /ptn/{id}/prodi?jenjang=S1&jalur=snbt`. Respons hanya berisi prodi milik kampus tersebut (UI 65 prodi, UNESA 119 prodi).
+2. Tampilkan prodi kampus terpilih: `GET /ptn/{id}/prodi?jenjang=S1&jalur=snbt&page=1&per_page=20`. Respons hanya berisi prodi milik kampus tersebut.
 3. Buka detail hanya saat prodi dipilih: `GET /ptn/{id}/prodi/{prodi_id}`.
 4. Panggil `POST /ptn/{id}/prodi/{prodi_id}/bandingkan` untuk perbandingan.
-5. Gunakan `GET /ptn/prodi?nama=...` hanya untuk pencarian lintas kampus dengan kata kunci (minimal 3 karakter memakai index FTS), opsional ditambah `jenjang`/`jalur`.
+5. Gunakan `GET /ptn/prodi?nama=...&page=...` untuk pencarian lintas kampus dengan kata kunci (minimal 3 karakter memakai index FTS), opsional ditambah `jenjang`/`jalur`.
 
-`GET /ptn/{id}/prodi` juga membatasi query rujukan ke `ptn_id` tersebut, sehingga rujukan kampus lain tidak ikut diambil dari database.
+Rujukan pada setiap halaman diambil hanya untuk `prodi_id` yang ada di halaman tersebut, sehingga tidak memuat rujukan kampus atau prodi lain.
 
 Belum tersedia:
 
@@ -131,28 +133,44 @@ Penting: satu `data_resmi` bisa berisi beberapa baris untuk `jalur` dan `tahun` 
 
 ### `GET /ptn/prodi` dan `GET /ptn/{id}/prodi`
 
-Mengembalikan array `ProdiDenganRujukan`:
+Mengembalikan objek `ProdiPage` (perhatikan: **bukan array**):
 
 ```json
-[
-  {
-    "id": 221,
-    "ptn_id": 1,
-    "ptn_nama": "Universitas Indonesia",
-    "nama": "Akuntansi",
-    "jenjang": "S1",
-    "rujukan": []
+{
+  "data": [
+    {
+      "id": 221,
+      "ptn_id": 1,
+      "ptn_nama": "Universitas Indonesia",
+      "nama": "Akuntansi",
+      "jenjang": "S1",
+      "rujukan": []
+    }
+  ],
+  "pagination": {
+    "page": 1,
+    "per_page": 20,
+    "total": 5106,
+    "total_pages": 256,
+    "has_next": true
   }
-]
+}
 ```
+
+Field `pagination`:
+
+- `page` dan `per_page`: halaman aktif dan ukuran halaman yang dipakai.
+- `total`: jumlah seluruh prodi yang cocok dengan filter aktif (sebelum `LIMIT/OFFSET`).
+- `total_pages`: `0` bila `total = 0`, selain itu `ceil(total / per_page)`.
+- `has_next`: `true` bila masih ada halaman berikutnya; pakai ini untuk tombol "Muat lebih lanjut".
 
 Catatan:
 
-- `rujukan` di endpoint list berisi rujukan **tahun terbaru per jalur**; SNBT 2026 tersedia untuk prodi UNESA dan UI/ITB/IPB/UB/ITS, sedangkan SNBP belum tersedia.
+- `rujukan` di endpoint list berisi rujukan **tahun terbaru per jalur** untuk prodi pada halaman tersebut; SNBT 2026 tersedia untuk prodi UNESA dan UI/ITB/IPB/UB/ITS, sedangkan SNBP belum tersedia.
 - Endpoint list **tidak** mengembalikan `data_resmi`.
 - Filter `jalur` hanya memengaruhi pengambilan rujukan, bukan menyembunyikan prodi.
 - Untuk UI, daftar prodi berisi 65 prodi S1.
-- Pencarian dan filter masih mengembalikan semua hasil yang cocok tanpa pagination.
+- Urutan stabil: `/ptn/prodi` diurutkan `ptn_nama, nama, id`; `/ptn/{id}/prodi` diurutkan `nama, id`.
 
 ### `GET /ptn/{id}/prodi/{prodi_id}`
 
@@ -333,6 +351,19 @@ export interface ProdiDenganRujukan {
   rujukan: Rujukan[];
 }
 
+export interface PaginationMeta {
+  page: number;
+  per_page: number;
+  total: number;
+  total_pages: number;
+  has_next: boolean;
+}
+
+export interface ProdiPage {
+  data: ProdiDenganRujukan[];
+  pagination: PaginationMeta;
+}
+
 export interface DetailProdi {
   id: number;
   ptn_id: number;
@@ -379,6 +410,7 @@ async function apiGet<T>(path: string): Promise<T> {
 
 // contoh
 // const ptn = await apiGet<Ptn[]>("/ptn");
+// const halaman = await apiGet<ProdiPage>("/ptn/prodi?page=1&per_page=20");
 // const detail = await apiGet<DetailProdi>("/ptn/1/prodi/221");
 ```
 
@@ -387,7 +419,8 @@ async function apiGet<T>(path: string): Promise<T> {
 ```bash
 curl http://localhost:8080/ptn/health
 curl http://localhost:8080/ptn
-curl "http://localhost:8080/ptn/1/prodi?jenjang=S1&jalur=snbp"
+curl "http://localhost:8080/ptn/prodi?page=1&per_page=20"
+curl "http://localhost:8080/ptn/1/prodi?jenjang=S1&jalur=snbp&page=1&per_page=20"
 curl http://localhost:8080/ptn/1/prodi/221
 curl http://localhost:8080/ptn/2/prodi/1
 curl http://localhost:8080/ptn/2/rumpun

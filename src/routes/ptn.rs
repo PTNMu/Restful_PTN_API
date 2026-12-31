@@ -11,7 +11,7 @@ use crate::{
     error::AppError,
     models::{
         bandingkan::{BandingkanRequest, BandingkanResponse},
-        prodi::{DetailProdi, ProdiDenganRujukan},
+        prodi::{DetailProdi, ProdiPage},
         ptn::Ptn,
         rumpun::RumpunDenganData,
     },
@@ -40,6 +40,12 @@ pub struct ProdiQuery {
     pub jalur: Option<String>,
     /// Filter jenjang, mis. `S1`, `D4`
     pub jenjang: Option<String>,
+    /// Nomor halaman (mulai dari 1, default 1)
+    #[param(minimum = 1)]
+    pub page: Option<u32>,
+    /// Jumlah item per halaman (1-100, default 20)
+    #[param(minimum = 1, maximum = 100)]
+    pub per_page: Option<u32>,
 }
 
 #[derive(Debug, Deserialize, IntoParams)]
@@ -50,6 +56,12 @@ pub struct CariQuery {
     pub jalur: Option<String>,
     /// Filter jenjang, mis. `S1`, `D4`
     pub jenjang: Option<String>,
+    /// Nomor halaman (mulai dari 1, default 1)
+    #[param(minimum = 1)]
+    pub page: Option<u32>,
+    /// Jumlah item per halaman (1-100, default 20)
+    #[param(minimum = 1, maximum = 100)]
+    pub per_page: Option<u32>,
 }
 
 /// Daftar PTN
@@ -79,20 +91,22 @@ pub async fn list_ptn(
     tag = "PTN",
     params(CariQuery),
     responses(
-        (status = 200, description = "Daftar prodi", body = Vec<ProdiDenganRujukan>),
-        (status = 400, description = "Parameter jalur tidak valid", body = crate::error::ErrorBody),
+        (status = 200, description = "Halaman daftar prodi", body = ProdiPage),
+        (status = 400, description = "Parameter tidak valid", body = crate::error::ErrorBody),
         (status = 500, description = "Internal error", body = crate::error::ErrorBody)
     )
 )]
 pub async fn cari_prodi(
     State(state): State<AppState>,
     Query(query): Query<CariQuery>,
-) -> Result<Json<Vec<ProdiDenganRujukan>>, AppError> {
+) -> Result<Json<ProdiPage>, AppError> {
     let prodi = ptn_service::cari_prodi(
         &state.db,
         query.nama.as_deref(),
         query.jenjang.as_deref(),
         query.jalur.as_deref(),
+        query.page,
+        query.per_page,
     )
     .await?;
     Ok(Json(prodi))
@@ -108,8 +122,8 @@ pub async fn cari_prodi(
         ProdiQuery
     ),
     responses(
-        (status = 200, description = "Daftar prodi", body = Vec<ProdiDenganRujukan>),
-        (status = 400, description = "Parameter jalur tidak valid", body = crate::error::ErrorBody),
+        (status = 200, description = "Halaman daftar prodi", body = ProdiPage),
+        (status = 400, description = "Parameter tidak valid", body = crate::error::ErrorBody),
         (status = 404, description = "PTN tidak ditemukan", body = crate::error::ErrorBody),
         (status = 500, description = "Internal error", body = crate::error::ErrorBody)
     )
@@ -118,12 +132,14 @@ pub async fn list_prodi_by_ptn(
     State(state): State<AppState>,
     Path(id): Path<i64>,
     Query(query): Query<ProdiQuery>,
-) -> Result<Json<Vec<ProdiDenganRujukan>>, AppError> {
+) -> Result<Json<ProdiPage>, AppError> {
     let prodi = ptn_service::list_prodi_by_ptn(
         &state.db,
         id,
         query.jenjang.as_deref(),
         query.jalur.as_deref(),
+        query.page,
+        query.per_page,
     )
     .await?;
     Ok(Json(prodi))

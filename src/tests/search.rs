@@ -73,14 +73,16 @@ async fn cari_prodi_memakai_fts_dan_fallback_pendek() {
 
     let (status, json) = get_json(&app, "/prodi?nama=FORMAT").await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(json.as_array().unwrap().len(), 1);
-    assert_eq!(json[0]["id"], 10);
+    assert_eq!(json["data"].as_array().unwrap().len(), 1);
+    assert_eq!(json["data"][0]["id"], 10);
+    assert_eq!(json["pagination"]["total"], 1);
 
     let (_, json) = get_json(&app, "/prodi?nama=fo").await;
-    assert_eq!(json.as_array().unwrap().len(), 1);
-    assert_eq!(json[0]["id"], 10);
+    assert_eq!(json["data"].as_array().unwrap().len(), 1);
+    assert_eq!(json["data"][0]["id"], 10);
 
     let (status, json) = get_json(&app, "/prodi?nama=a%22b").await;
     assert_eq!(status, StatusCode::OK);
-    assert_eq!(json.as_array().unwrap().len(), 0);
+    assert_eq!(json["data"].as_array().unwrap().len(), 0);
+    assert_eq!(json["pagination"]["total"], 0);
 }

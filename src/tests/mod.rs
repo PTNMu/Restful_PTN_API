@@ -1,6 +1,7 @@
 pub mod bandingkan;
 pub mod cache;
 pub mod health;
+pub mod paginasi;
 pub mod provenance;
 pub mod ptn;
 pub mod root;

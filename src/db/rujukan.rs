@@ -87,57 +87,56 @@ pub async fn metrik_prodi(db: &DbPool, prodi_id: i64) -> Result<Vec<MetrikRow>, 
     Ok(rows)
 }
 
-// shortcut: global search still fetches latest rujukan broadly; per-PTN lists scope by ptn_id.
+fn tambah_filter_prodi<'a>(
+    query: &mut sqlx::QueryBuilder<sqlx::Sqlite>,
+    jalur: Option<&'a str>,
+    prodi_ids: &'a [i64],
+) {
+    query
+        .push(" WHERE r.tahun = (SELECT MAX(r2.tahun) FROM rujukan r2")
+        .push(" WHERE r2.prodi_id = r.prodi_id AND r2.jalur = r.jalur)")
+        .push(" AND (")
+        .push_bind(jalur)
+        .push(" IS NULL OR r.jalur = ")
+        .push_bind(jalur)
+        .push(")")
+        .push(" AND r.prodi_id IN (");
+    let mut sep = query.separated(", ");
+    for id in prodi_ids {
+        sep.push_bind(*id);
+    }
+    query.push(")");
+}
+
 pub async fn rujukan_terbaru(
     db: &DbPool,
     jalur: Option<&str>,
-    ptn_id: Option<i64>,
+    prodi_ids: &[i64],
 ) -> Result<Vec<RujukanRow>, AppError> {
-    let rows = sqlx::query_as::<_, RujukanRow>(
-        r#"
-        SELECT r.id, r.prodi_id, r.jalur, r.tahun, r.status, r.sumber, r.diakses_pada, r.catatan
-        FROM rujukan r
-        WHERE r.tahun = (
-              SELECT MAX(r2.tahun) FROM rujukan r2
-              WHERE r2.prodi_id = r.prodi_id AND r2.jalur = r.jalur
-          )
-          AND (? IS NULL OR r.jalur = ?)
-          AND (? IS NULL OR r.prodi_id IN (SELECT id FROM prodi WHERE ptn_id = ?))
-        ORDER BY r.jalur ASC
-        "#,
-    )
-    .bind(jalur)
-    .bind(jalur)
-    .bind(ptn_id)
-    .bind(ptn_id)
-    .fetch_all(db)
-    .await?;
-    Ok(rows)
+    if prodi_ids.is_empty() {
+        return Ok(vec![]);
+    }
+
+    let mut query = sqlx::QueryBuilder::new(
+        "SELECT r.id, r.prodi_id, r.jalur, r.tahun, r.status, r.sumber, r.diakses_pada, r.catatan FROM rujukan r",
+    );
+    tambah_filter_prodi(&mut query, jalur, prodi_ids);
+    query.push(" ORDER BY r.jalur ASC");
+    Ok(query.build_query_as::<RujukanRow>().fetch_all(db).await?)
 }
 
 pub async fn metrik_rujukan_terbaru(
     db: &DbPool,
     jalur: Option<&str>,
-    ptn_id: Option<i64>,
+    prodi_ids: &[i64],
 ) -> Result<Vec<MetrikRow>, AppError> {
-    let rows = sqlx::query_as::<_, MetrikRow>(
-        r#"
-        SELECT rm.rujukan_id, rm.metrik, rm.nilai
-        FROM rujukan_metrik rm
-        JOIN rujukan r ON r.id = rm.rujukan_id
-        WHERE r.tahun = (
-              SELECT MAX(r2.tahun) FROM rujukan r2
-              WHERE r2.prodi_id = r.prodi_id AND r2.jalur = r.jalur
-          )
-          AND (? IS NULL OR r.jalur = ?)
-          AND (? IS NULL OR r.prodi_id IN (SELECT id FROM prodi WHERE ptn_id = ?))
-        "#,
-    )
-    .bind(jalur)
-    .bind(jalur)
-    .bind(ptn_id)
-    .bind(ptn_id)
-    .fetch_all(db)
-    .await?;
-    Ok(rows)
+    if prodi_ids.is_empty() {
+        return Ok(vec![]);
+    }
+
+    let mut query = sqlx::QueryBuilder::new(
+        "SELECT rm.rujukan_id, rm.metrik, rm.nilai FROM rujukan_metrik rm JOIN rujukan r ON r.id = rm.rujukan_id",
+    );
+    tambah_filter_prodi(&mut query, jalur, prodi_ids);
+    Ok(query.build_query_as::<MetrikRow>().fetch_all(db).await?)
 }
