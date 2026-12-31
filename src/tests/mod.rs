@@ -10,3 +10,4 @@ pub mod search;
 pub mod seed;
 pub mod seed_prodi;
 pub mod seed_sumber_belajar;
+pub mod seed_sync;

@@ -38,3 +38,4 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0021 - Strategi Loading Prodi per PTN](./0021-strategi-loading-prodi-per-ptn.md)
 - [0022 - Ringkasan Pencapaian, Kekurangan, dan Roadmap](./0022-ringkasan-pencapaian-dan-roadmap.md)
 - [0023 - Pagination Daftar Prodi](./0023-pagination.md)
+- [0024 - Semantik Seed Authoritative dan Rekonsiliasi Database](./0024-sinkronisasi-seed.md)

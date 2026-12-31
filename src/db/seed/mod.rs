@@ -22,6 +22,25 @@ pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
 
     let mut tx = pool.begin().await?;
 
+    // Seed adalah sumber kebenaran penuh untuk seluruh tabel di bawah ini;
+    // hapus dulu dalam transaksi yang sama agar entri yang dicabut dari seed tidak tersisa.
+    for sql in [
+        "DELETE FROM rujukan_metrik",
+        "DELETE FROM rujukan",
+        "DELETE FROM prodi_data_metrik",
+        "DELETE FROM prodi_data",
+        "DELETE FROM rumpun_data_metrik",
+        "DELETE FROM rumpun_data",
+        "DELETE FROM prodi_rumpun",
+        "DELETE FROM prodi",
+        "DELETE FROM rumpun",
+        "DELETE FROM ptn",
+        "DELETE FROM sumber_belajar_topik",
+        "DELETE FROM sumber_belajar",
+    ] {
+        sqlx::query(sql).execute(&mut *tx).await?;
+    }
+
     for ptn in &seed.ptn {
         sqlx::query(
             r#"
