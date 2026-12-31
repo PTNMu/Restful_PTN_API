@@ -4,6 +4,8 @@ use serde::{Deserialize, Serialize};
 use sqlx::FromRow;
 use utoipa::ToSchema;
 
+use crate::models::paginasi::PaginationMeta;
+
 #[derive(Debug, Clone, Serialize, Deserialize, FromRow, ToSchema)]
 pub struct Prodi {
     pub id: i64,
@@ -31,6 +33,12 @@ pub struct ProdiDenganRujukan {
     pub nama: String,
     pub jenjang: String,
     pub rujukan: Vec<Rujukan>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+pub struct ProdiPage {
+    pub data: Vec<ProdiDenganRujukan>,
+    pub pagination: PaginationMeta,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]

@@ -52,23 +52,41 @@ pub async fn ptn_ada(db: &DbPool, id: i64) -> Result<bool, AppError> {
     Ok(found.is_some())
 }
 
-pub async fn cari_prodi(db: &DbPool, nama: &str, jenjang: &str) -> Result<Vec<ProdiRow>, AppError> {
-    let rows = if nama.is_empty() {
-        sqlx::query_as::<_, ProdiRow>(
+pub async fn cari_prodi(
+    db: &DbPool,
+    nama: &str,
+    jenjang: &str,
+    limit: i64,
+    offset: i64,
+) -> Result<(Vec<ProdiRow>, i64), AppError> {
+    let (rows, total) = if nama.is_empty() {
+        let rows = sqlx::query_as::<_, ProdiRow>(
             r#"
             SELECT p.id, p.ptn_id, pt.nama AS ptn_nama, p.nama, p.jenjang
             FROM prodi p
             JOIN ptn pt ON pt.id = p.ptn_id
             WHERE (? = '' OR upper(p.jenjang) = upper(?))
-            ORDER BY pt.nama ASC, p.nama ASC
+            ORDER BY pt.nama ASC, p.nama ASC, p.id ASC
+            LIMIT ? OFFSET ?
             "#,
         )
         .bind(jenjang)
         .bind(jenjang)
+        .bind(limit)
+        .bind(offset)
         .fetch_all(db)
-        .await?
+        .await?;
+        let total = sqlx::query_scalar::<_, i64>(
+            "SELECT COUNT(*) FROM prodi p WHERE (? = '' OR upper(p.jenjang) = upper(?))",
+        )
+        .bind(jenjang)
+        .bind(jenjang)
+        .fetch_one(db)
+        .await?;
+        (rows, total)
     } else if nama.chars().count() >= 3 {
-        sqlx::query_as::<_, ProdiRow>(
+        let fts = fts_query(nama);
+        let rows = sqlx::query_as::<_, ProdiRow>(
             r#"
             SELECT p.id, p.ptn_id, pt.nama AS ptn_nama, p.nama, p.jenjang
             FROM prodi p
@@ -76,39 +94,76 @@ pub async fn cari_prodi(db: &DbPool, nama: &str, jenjang: &str) -> Result<Vec<Pr
             JOIN prodi_fts ON prodi_fts.rowid = p.id
             WHERE prodi_fts MATCH ?
               AND (? = '' OR upper(p.jenjang) = upper(?))
-            ORDER BY pt.nama ASC, p.nama ASC
+            ORDER BY pt.nama ASC, p.nama ASC, p.id ASC
+            LIMIT ? OFFSET ?
             "#,
         )
-        .bind(fts_query(nama))
+        .bind(&fts)
         .bind(jenjang)
         .bind(jenjang)
+        .bind(limit)
+        .bind(offset)
         .fetch_all(db)
-        .await?
+        .await?;
+        let total = sqlx::query_scalar::<_, i64>(
+            r#"
+            SELECT COUNT(*)
+            FROM prodi p
+            JOIN prodi_fts ON prodi_fts.rowid = p.id
+            WHERE prodi_fts MATCH ?
+              AND (? = '' OR upper(p.jenjang) = upper(?))
+            "#,
+        )
+        .bind(&fts)
+        .bind(jenjang)
+        .bind(jenjang)
+        .fetch_one(db)
+        .await?;
+        (rows, total)
     } else {
-        sqlx::query_as::<_, ProdiRow>(
+        let rows = sqlx::query_as::<_, ProdiRow>(
             r#"
             SELECT p.id, p.ptn_id, pt.nama AS ptn_nama, p.nama, p.jenjang
             FROM prodi p
             JOIN ptn pt ON pt.id = p.ptn_id
             WHERE lower(p.nama) LIKE '%' || lower(?) || '%'
               AND (? = '' OR upper(p.jenjang) = upper(?))
-            ORDER BY pt.nama ASC, p.nama ASC
+            ORDER BY pt.nama ASC, p.nama ASC, p.id ASC
+            LIMIT ? OFFSET ?
             "#,
         )
         .bind(nama)
         .bind(jenjang)
         .bind(jenjang)
+        .bind(limit)
+        .bind(offset)
         .fetch_all(db)
-        .await?
+        .await?;
+        let total = sqlx::query_scalar::<_, i64>(
+            r#"
+            SELECT COUNT(*)
+            FROM prodi p
+            WHERE lower(p.nama) LIKE '%' || lower(?) || '%'
+              AND (? = '' OR upper(p.jenjang) = upper(?))
+            "#,
+        )
+        .bind(nama)
+        .bind(jenjang)
+        .bind(jenjang)
+        .fetch_one(db)
+        .await?;
+        (rows, total)
     };
-    Ok(rows)
+    Ok((rows, total))
 }
 
 pub async fn prodi_by_ptn(
     db: &DbPool,
     ptn_id: i64,
     jenjang: &str,
-) -> Result<Vec<ProdiRow>, AppError> {
+    limit: i64,
+    offset: i64,
+) -> Result<(Vec<ProdiRow>, i64), AppError> {
     let rows = sqlx::query_as::<_, ProdiRow>(
         r#"
         SELECT p.id, p.ptn_id, pt.nama AS ptn_nama, p.nama, p.jenjang
@@ -116,15 +171,31 @@ pub async fn prodi_by_ptn(
         JOIN ptn pt ON pt.id = p.ptn_id
         WHERE p.ptn_id = ?
           AND (? = '' OR upper(p.jenjang) = upper(?))
-        ORDER BY p.nama ASC
+        ORDER BY p.nama ASC, p.id ASC
+        LIMIT ? OFFSET ?
         "#,
     )
     .bind(ptn_id)
     .bind(jenjang)
     .bind(jenjang)
+    .bind(limit)
+    .bind(offset)
     .fetch_all(db)
     .await?;
-    Ok(rows)
+    let total = sqlx::query_scalar::<_, i64>(
+        r#"
+        SELECT COUNT(*)
+        FROM prodi p
+        WHERE p.ptn_id = ?
+          AND (? = '' OR upper(p.jenjang) = upper(?))
+        "#,
+    )
+    .bind(ptn_id)
+    .bind(jenjang)
+    .bind(jenjang)
+    .fetch_one(db)
+    .await?;
+    Ok((rows, total))
 }
 
 pub async fn detail_prodi(

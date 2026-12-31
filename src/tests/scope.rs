@@ -40,22 +40,28 @@ async fn pool_dengan_dua_ptn() -> db::DbPool {
 }
 
 #[tokio::test]
-async fn rujukan_terbaru_per_ptn_tidak_mengambil_ptn_lain() {
+async fn rujukan_terbaru_hanya_mengambil_prodi_diminta() {
     let pool = pool_dengan_dua_ptn().await;
 
-    let rows = rujukan::rujukan_terbaru(&pool, Some("snbt"), Some(1))
+    let rows = rujukan::rujukan_terbaru(&pool, Some("snbt"), &[10, 11])
         .await
         .unwrap();
     let ids: Vec<i64> = rows.iter().map(|r| r.id).collect();
     assert_eq!(ids, vec![2, 3]);
 
-    let metrik = rujukan::metrik_rujukan_terbaru(&pool, Some("snbt"), Some(1))
+    let metrik = rujukan::metrik_rujukan_terbaru(&pool, Some("snbt"), &[10, 11])
         .await
         .unwrap();
     let rujukan_ids: Vec<i64> = metrik.iter().map(|m| m.rujukan_id).collect();
     assert_eq!(rujukan_ids, vec![2, 3]);
 
-    let semua = rujukan::rujukan_terbaru(&pool, Some("snbt"), None)
+    let satu = rujukan::rujukan_terbaru(&pool, Some("snbt"), &[10])
+        .await
+        .unwrap();
+    assert_eq!(satu.len(), 1);
+    assert_eq!(satu[0].id, 2);
+
+    let semua = rujukan::rujukan_terbaru(&pool, Some("snbt"), &[10, 11, 20])
         .await
         .unwrap();
     assert_eq!(semua.len(), 3);

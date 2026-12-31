@@ -125,7 +125,7 @@ async fn prodi_menampilkan_rujukan_terbaru_per_jalur_dan_filter() {
     let app = app_dengan_data().await;
     let (status, json) = get_json(&app, "/1/prodi?jalur=snbt").await;
     assert_eq!(status, axum::http::StatusCode::OK);
-    let rujukan = &json[0]["rujukan"];
+    let rujukan = &json["data"][0]["rujukan"];
     assert_eq!(rujukan.as_array().unwrap().len(), 1);
     assert_eq!(rujukan[0]["jalur"], "snbt");
     assert_eq!(rujukan[0]["status"], "estimasi");
@@ -133,7 +133,7 @@ async fn prodi_menampilkan_rujukan_terbaru_per_jalur_dan_filter() {
     assert_eq!(rujukan[0]["metrik"]["skor_total"], 700.0);
 
     let (_, json) = get_json(&app, "/1/prodi").await;
-    let rujukan = json[0]["rujukan"].as_array().unwrap();
+    let rujukan = json["data"][0]["rujukan"].as_array().unwrap();
     assert_eq!(rujukan.len(), 2);
     assert_eq!(rujukan[0]["tahun"], 2026);
     assert_eq!(rujukan[0]["status"], "resmi");
@@ -145,21 +145,21 @@ async fn filter_jenjang_dan_pencarian_nama() {
     let app = app_dengan_data().await;
 
     let (_, json) = get_json(&app, "/2/prodi?jenjang=d4").await;
-    assert_eq!(json.as_array().unwrap().len(), 1);
-    assert_eq!(json[0]["nama"], "Informatika");
-    assert_eq!(json[0]["jenjang"], "D4");
+    assert_eq!(json["data"].as_array().unwrap().len(), 1);
+    assert_eq!(json["data"][0]["nama"], "Informatika");
+    assert_eq!(json["data"][0]["jenjang"], "D4");
 
     let (_, json) = get_json(&app, "/prodi?nama=INFORMATIKA").await;
-    assert_eq!(json.as_array().unwrap().len(), 2);
-    assert_eq!(json[0]["ptn_nama"], "PTN A");
-    assert_eq!(json[1]["ptn_nama"], "PTN B");
+    assert_eq!(json["data"].as_array().unwrap().len(), 2);
+    assert_eq!(json["data"][0]["ptn_nama"], "PTN A");
+    assert_eq!(json["data"][1]["ptn_nama"], "PTN B");
 
     let (_, json) = get_json(&app, "/prodi?nama=informatika&jenjang=S1").await;
-    assert_eq!(json.as_array().unwrap().len(), 1);
-    assert_eq!(json[0]["ptn_nama"], "PTN A");
+    assert_eq!(json["data"].as_array().unwrap().len(), 1);
+    assert_eq!(json["data"][0]["ptn_nama"], "PTN A");
 
     let (_, json) = get_json(&app, "/prodi").await;
-    assert_eq!(json.as_array().unwrap().len(), 3);
+    assert_eq!(json["data"].as_array().unwrap().len(), 3);
 }
 
 #[tokio::test]

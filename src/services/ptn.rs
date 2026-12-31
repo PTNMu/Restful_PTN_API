@@ -10,11 +10,11 @@ use crate::{
     },
     error::AppError,
     models::{
-        prodi::{DetailProdi, ProdiDenganRujukan, Rujukan},
+        prodi::{DetailProdi, ProdiDenganRujukan, ProdiPage, Rujukan},
         ptn::Ptn,
         rumpun::{ProdiRingkas, RumpunDenganData, RumpunInfo},
     },
-    services::metrik::JALUR_VALID,
+    services::{metrik::JALUR_VALID, paginasi::Paginasi},
 };
 
 pub async fn list_ptn(db: &DbPool, nama: Option<&str>) -> Result<Vec<Ptn>, AppError> {
@@ -27,13 +27,16 @@ pub async fn cari_prodi(
     nama: Option<&str>,
     jenjang: Option<&str>,
     jalur: Option<&str>,
-) -> Result<Vec<ProdiDenganRujukan>, AppError> {
+    page: Option<u32>,
+    per_page: Option<u32>,
+) -> Result<ProdiPage, AppError> {
     validasi_jalur(jalur)?;
-
+    let pag = Paginasi::baru(page, per_page)?;
     let nama = nama.unwrap_or_default().trim();
     let jenjang = jenjang.unwrap_or_default().trim();
-    let prodi_rows = db::ptn::cari_prodi(db, nama, jenjang).await?;
-    lengkapi_rujukan(db, prodi_rows, jalur, None).await
+    let (prodi_rows, total) =
+        db::ptn::cari_prodi(db, nama, jenjang, pag.limit(), pag.offset()).await?;
+    halaman_prodi(db, prodi_rows, total, jalur, pag).await
 }
 
 pub async fn list_prodi_by_ptn(
@@ -41,13 +44,16 @@ pub async fn list_prodi_by_ptn(
     ptn_id: i64,
     jenjang: Option<&str>,
     jalur: Option<&str>,
-) -> Result<Vec<ProdiDenganRujukan>, AppError> {
+    page: Option<u32>,
+    per_page: Option<u32>,
+) -> Result<ProdiPage, AppError> {
     validasi_jalur(jalur)?;
+    let pag = Paginasi::baru(page, per_page)?;
     pastikan_ptn_ada(db, ptn_id).await?;
-
     let jenjang = jenjang.unwrap_or_default().trim();
-    let prodi_rows = db::ptn::prodi_by_ptn(db, ptn_id, jenjang).await?;
-    lengkapi_rujukan(db, prodi_rows, jalur, Some(ptn_id)).await
+    let (prodi_rows, total) =
+        db::ptn::prodi_by_ptn(db, ptn_id, jenjang, pag.limit(), pag.offset()).await?;
+    halaman_prodi(db, prodi_rows, total, jalur, pag).await
 }
 
 pub async fn detail_prodi(
@@ -178,31 +184,29 @@ fn validasi_jalur(jalur: Option<&str>) -> Result<(), AppError> {
     Ok(())
 }
 
-async fn lengkapi_rujukan(
+async fn halaman_prodi(
     db: &DbPool,
     prodi_rows: Vec<ProdiRow>,
+    total: i64,
     jalur: Option<&str>,
-    ptn_id: Option<i64>,
-) -> Result<Vec<ProdiDenganRujukan>, AppError> {
-    if prodi_rows.is_empty() {
-        return Ok(vec![]);
-    }
-
-    let rujukan_rows: Vec<RujukanRow> = db::rujukan::rujukan_terbaru(db, jalur, ptn_id).await?;
-    let metrik_rows: Vec<MetrikRow> =
-        db::rujukan::metrik_rujukan_terbaru(db, jalur, ptn_id).await?;
-
-    let mut metrik_per_rujukan = petakan_metrik(metrik_rows);
+    pag: Paginasi,
+) -> Result<ProdiPage, AppError> {
     let mut rujukan_per_prodi: HashMap<i64, Vec<Rujukan>> = HashMap::new();
-    for r in rujukan_rows {
-        let prodi_id = r.prodi_id;
-        rujukan_per_prodi
-            .entry(prodi_id)
-            .or_default()
-            .push(buat_rujukan(r, &mut metrik_per_rujukan));
+    if !prodi_rows.is_empty() {
+        let prodi_ids: Vec<i64> = prodi_rows.iter().map(|p| p.id).collect();
+        let rujukan_rows = db::rujukan::rujukan_terbaru(db, jalur, &prodi_ids).await?;
+        let metrik_rows = db::rujukan::metrik_rujukan_terbaru(db, jalur, &prodi_ids).await?;
+        let mut metrik_per_rujukan = petakan_metrik(metrik_rows);
+        for r in rujukan_rows {
+            let prodi_id = r.prodi_id;
+            rujukan_per_prodi
+                .entry(prodi_id)
+                .or_default()
+                .push(buat_rujukan(r, &mut metrik_per_rujukan));
+        }
     }
 
-    Ok(prodi_rows
+    let data = prodi_rows
         .into_iter()
         .map(|p| ProdiDenganRujukan {
             rujukan: rujukan_per_prodi.remove(&p.id).unwrap_or_default(),
@@ -212,7 +216,8 @@ async fn lengkapi_rujukan(
             nama: p.nama,
             jenjang: p.jenjang,
         })
-        .collect())
+        .collect();
+    Ok(pag.ke_prodi_page(data, total))
 }
 
 fn petakan_metrik(metrik_rows: Vec<MetrikRow>) -> HashMap<i64, BTreeMap<String, f64>> {
