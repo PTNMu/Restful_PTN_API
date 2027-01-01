@@ -3,6 +3,7 @@ use std::collections::BTreeMap;
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SeedData {
     #[serde(default)]
     pub ptn: Vec<PtnSeed>,
@@ -23,12 +24,14 @@ pub struct SeedData {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct PtnSeed {
     pub id: i64,
     pub nama: String,
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ProdiSeed {
     pub id: i64,
     pub ptn_id: i64,
@@ -37,6 +40,7 @@ pub struct ProdiSeed {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RumpunSeed {
     pub id: i64,
     pub ptn_id: i64,
@@ -45,12 +49,14 @@ pub struct RumpunSeed {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ProdiRumpunSeed {
     pub prodi_id: i64,
     pub rumpun_id: i64,
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RumpunDataSeed {
     pub rumpun_id: i64,
     pub jalur: String,
@@ -65,6 +71,7 @@ pub struct RumpunDataSeed {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct ProdiDataSeed {
     pub prodi_id: i64,
     pub jalur: String,
@@ -79,6 +86,7 @@ pub struct ProdiDataSeed {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct RujukanSeed {
     pub prodi_id: i64,
     pub jalur: String,
@@ -93,6 +101,7 @@ pub struct RujukanSeed {
 }
 
 #[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct SumberBelajarSeed {
     pub id: String,
     pub topik: Vec<String>,
