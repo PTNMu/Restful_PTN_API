@@ -176,6 +176,33 @@ async fn seed_tidak_valid_atau_tidak_ada_tidak_menghapus_data() {
 }
 
 #[tokio::test]
+async fn key_tak_dikenal_menolak_seed_tanpa_menghapus_data() {
+    let pool = setup_pool().await;
+    let path_valid = tulis_seed("known_valid", &seed_lengkap());
+    load_seed(&pool, &path_valid).await.unwrap();
+
+    let typo = json!({
+      "prodis": [{ "id": 99, "ptn_id": 1, "nama": "Salah", "jenjang": "S1" }]
+    });
+    let path_typo = tulis_seed("known_typo", &typo);
+    assert!(load_seed(&pool, &path_typo).await.is_err());
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM ptn").await, 2);
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM prodi").await, 2);
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM rujukan").await, 1);
+
+    let nested_typo = json!({
+      "ptn": [{ "id": 1, "nama": "PTN A", "nama_typo": "x" }]
+    });
+    let path_nested = tulis_seed("known_nested", &nested_typo);
+    assert!(load_seed(&pool, &path_nested).await.is_err());
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM ptn").await, 2);
+
+    let _ = fs::remove_file(path_valid);
+    let _ = fs::remove_file(path_typo);
+    let _ = fs::remove_file(path_nested);
+}
+
+#[tokio::test]
 async fn kegagalan_di_tengah_transaksi_mengembalikan_data_lama() {
     let pool = setup_pool().await;
     let path_valid = tulis_seed("atomic_awal", &seed_lengkap());
