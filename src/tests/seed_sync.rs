@@ -84,12 +84,21 @@ async fn entri_yang_dihapus_dari_seed_tidak_muncul_lagi() {
     assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM prodi").await, 1);
 
     let path_kosong = tulis_seed("kosong", &seed_kosong());
-    load_seed(&pool, &path_kosong).await.unwrap();
-    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM ptn").await, 0);
+    assert!(load_seed(&pool, &path_kosong).await.is_err());
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM ptn").await, 1);
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM prodi").await, 1);
+
+    let tanpa_prodi = json!({
+      "ptn": [{ "id": 1, "nama": "PTN A" }]
+    });
+    let path_tanpa_prodi = tulis_seed("tanpa_prodi", &tanpa_prodi);
+    load_seed(&pool, &path_tanpa_prodi).await.unwrap();
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM ptn").await, 1);
     assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM prodi").await, 0);
 
     let _ = fs::remove_file(path_awal);
     let _ = fs::remove_file(path_kosong);
+    let _ = fs::remove_file(path_tanpa_prodi);
 }
 
 #[tokio::test]
@@ -173,6 +182,62 @@ async fn seed_tidak_valid_atau_tidak_ada_tidak_menghapus_data() {
 
     let _ = fs::remove_file(path_valid);
     let _ = fs::remove_file(path_invalid);
+}
+
+#[tokio::test]
+async fn backup_dibuat_sebelum_replace_seed() {
+    let nama_db = format!("ptn_rest_api_seed_backup_{}.db", std::process::id());
+    let db_path = std::env::temp_dir().join(&nama_db);
+    let prefix = format!("{nama_db}.backup-");
+    let dir = std::env::temp_dir();
+    for entry in fs::read_dir(&dir).unwrap() {
+        let entry = entry.unwrap();
+        if entry.file_name().to_string_lossy().starts_with(&prefix) {
+            let _ = fs::remove_file(entry.path());
+        }
+    }
+    let _ = fs::remove_file(&db_path);
+
+    let url = format!("sqlite:{}?mode=rwc", db_path.display());
+    let pool = db::init_pool(&url).await.unwrap();
+    db::run_migrations(&pool).await.unwrap();
+
+    let path_awal = tulis_seed("backup_awal", &seed_lengkap());
+    load_seed(&pool, &path_awal).await.unwrap();
+
+    let sebelum: Vec<_> = fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.file_name().to_string_lossy().starts_with(&prefix))
+        .map(|e| e.path())
+        .collect();
+
+    let path_baru = tulis_seed(
+        "backup_baru",
+        &json!({ "ptn": [{ "id": 1, "nama": "PTN A revised" }] }),
+    );
+    load_seed(&pool, &path_baru).await.unwrap();
+
+    let sesudah: Vec<_> = fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.file_name().to_string_lossy().starts_with(&prefix))
+        .map(|e| e.path())
+        .filter(|p| !sebelum.contains(p))
+        .collect();
+    assert_eq!(sesudah.len(), 1);
+
+    let backup_url = format!("sqlite:{}?mode=ro", sesudah[0].display());
+    let backup_pool = db::init_pool(&backup_url).await.unwrap();
+    assert_eq!(hitung(&backup_pool, "SELECT COUNT(*) FROM ptn").await, 2);
+    assert_eq!(hitung(&backup_pool, "SELECT COUNT(*) FROM prodi").await, 2);
+
+    for p in sesudah {
+        let _ = fs::remove_file(p);
+    }
+    let _ = fs::remove_file(&path_awal);
+    let _ = fs::remove_file(&path_baru);
+    let _ = fs::remove_file(&db_path);
 }
 
 #[tokio::test]

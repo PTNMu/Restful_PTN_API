@@ -36,6 +36,20 @@ pub(super) fn validasi_provenance(
 }
 
 pub(crate) fn validate_seed(seed: &SeedData) -> Result<(), AppError> {
+    if seed.ptn.is_empty()
+        && seed.prodi.is_empty()
+        && seed.rumpun.is_empty()
+        && seed.prodi_rumpun.is_empty()
+        && seed.rumpun_data.is_empty()
+        && seed.prodi_data.is_empty()
+        && seed.rujukan.is_empty()
+        && seed.sumber_belajar.is_empty()
+    {
+        return Err(AppError::BadRequest(
+            "seed kosong: menolak menghapus seluruh data".to_string(),
+        ));
+    }
+
     let mut ptn_ids = HashSet::new();
     let mut ptn_nama = HashSet::new();
     for ptn in &seed.ptn {
