@@ -1,6 +1,9 @@
 use axum::{
     Json, Router,
-    extract::{Path, Query, State, rejection::JsonRejection},
+    extract::{
+        Path, Query, State,
+        rejection::{JsonRejection, QueryRejection},
+    },
     routing::{get, post},
 };
 use serde::Deserialize;
@@ -77,8 +80,9 @@ pub struct CariQuery {
 )]
 pub async fn list_ptn(
     State(state): State<AppState>,
-    Query(query): Query<PtnQuery>,
+    query: Result<Query<PtnQuery>, QueryRejection>,
 ) -> Result<Json<Vec<Ptn>>, AppError> {
+    let Query(query) = query.map_err(|e| AppError::BadRequest(e.body_text()))?;
     Ok(Json(
         ptn_service::list_ptn(&state.db, query.nama.as_deref()).await?,
     ))
@@ -98,8 +102,9 @@ pub async fn list_ptn(
 )]
 pub async fn cari_prodi(
     State(state): State<AppState>,
-    Query(query): Query<CariQuery>,
+    query: Result<Query<CariQuery>, QueryRejection>,
 ) -> Result<Json<ProdiPage>, AppError> {
+    let Query(query) = query.map_err(|e| AppError::BadRequest(e.body_text()))?;
     let prodi = ptn_service::cari_prodi(
         &state.db,
         query.nama.as_deref(),
@@ -131,8 +136,9 @@ pub async fn cari_prodi(
 pub async fn list_prodi_by_ptn(
     State(state): State<AppState>,
     Path(id): Path<i64>,
-    Query(query): Query<ProdiQuery>,
+    query: Result<Query<ProdiQuery>, QueryRejection>,
 ) -> Result<Json<ProdiPage>, AppError> {
+    let Query(query) = query.map_err(|e| AppError::BadRequest(e.body_text()))?;
     let prodi = ptn_service::list_prodi_by_ptn(
         &state.db,
         id,

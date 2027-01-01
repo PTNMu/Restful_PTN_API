@@ -138,15 +138,9 @@ async fn parameter_pagination_tidak_valid_ditolak() {
         assert_eq!(json["error"]["code"], "BAD_REQUEST");
     }
 
-    let response = app
-        .clone()
-        .oneshot(
-            Request::builder()
-                .uri("/prodi?page=abc")
-                .body(Body::empty())
-                .unwrap(),
-        )
-        .await
-        .unwrap();
-    assert_eq!(response.status(), StatusCode::BAD_REQUEST);
+    for uri in ["/prodi?page=abc", "/1/prodi?page=abc"] {
+        let (status, json) = get_json(&app, uri).await;
+        assert_eq!(status, StatusCode::BAD_REQUEST, "gagal pada {uri}");
+        assert_eq!(json["error"]["code"], "BAD_REQUEST", "gagal pada {uri}");
+    }
 }
