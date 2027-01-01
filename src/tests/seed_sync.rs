@@ -185,6 +185,62 @@ async fn seed_tidak_valid_atau_tidak_ada_tidak_menghapus_data() {
 }
 
 #[tokio::test]
+async fn backup_dibuat_sebelum_replace_seed() {
+    let nama_db = format!("ptn_rest_api_seed_backup_{}.db", std::process::id());
+    let db_path = std::env::temp_dir().join(&nama_db);
+    let prefix = format!("{nama_db}.backup-");
+    let dir = std::env::temp_dir();
+    for entry in fs::read_dir(&dir).unwrap() {
+        let entry = entry.unwrap();
+        if entry.file_name().to_string_lossy().starts_with(&prefix) {
+            let _ = fs::remove_file(entry.path());
+        }
+    }
+    let _ = fs::remove_file(&db_path);
+
+    let url = format!("sqlite:{}?mode=rwc", db_path.display());
+    let pool = db::init_pool(&url).await.unwrap();
+    db::run_migrations(&pool).await.unwrap();
+
+    let path_awal = tulis_seed("backup_awal", &seed_lengkap());
+    load_seed(&pool, &path_awal).await.unwrap();
+
+    let sebelum: Vec<_> = fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.file_name().to_string_lossy().starts_with(&prefix))
+        .map(|e| e.path())
+        .collect();
+
+    let path_baru = tulis_seed(
+        "backup_baru",
+        &json!({ "ptn": [{ "id": 1, "nama": "PTN A revised" }] }),
+    );
+    load_seed(&pool, &path_baru).await.unwrap();
+
+    let sesudah: Vec<_> = fs::read_dir(&dir)
+        .unwrap()
+        .filter_map(|e| e.ok())
+        .filter(|e| e.file_name().to_string_lossy().starts_with(&prefix))
+        .map(|e| e.path())
+        .filter(|p| !sebelum.contains(p))
+        .collect();
+    assert_eq!(sesudah.len(), 1);
+
+    let backup_url = format!("sqlite:{}?mode=ro", sesudah[0].display());
+    let backup_pool = db::init_pool(&backup_url).await.unwrap();
+    assert_eq!(hitung(&backup_pool, "SELECT COUNT(*) FROM ptn").await, 2);
+    assert_eq!(hitung(&backup_pool, "SELECT COUNT(*) FROM prodi").await, 2);
+
+    for p in sesudah {
+        let _ = fs::remove_file(p);
+    }
+    let _ = fs::remove_file(&path_awal);
+    let _ = fs::remove_file(&path_baru);
+    let _ = fs::remove_file(&db_path);
+}
+
+#[tokio::test]
 async fn key_tak_dikenal_menolak_seed_tanpa_menghapus_data() {
     let pool = setup_pool().await;
     let path_valid = tulis_seed("known_valid", &seed_lengkap());

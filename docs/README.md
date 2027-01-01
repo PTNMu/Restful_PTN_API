@@ -39,3 +39,4 @@ Folder ini berisi dokumentasi untuk setiap perubahan signifikan pada proyek.
 - [0022 - Ringkasan Pencapaian, Kekurangan, dan Roadmap](./0022-ringkasan-pencapaian-dan-roadmap.md)
 - [0023 - Pagination Daftar Prodi](./0023-pagination.md)
 - [0024 - Semantik Seed Authoritative dan Rekonsiliasi Database](./0024-sinkronisasi-seed.md)
+- [0025 - Hardening Validasi Tanggal, Kontrak Error Query, dan Proteksi Seed](./0025-hardening-validasi-seed-dan-kontrak-error.md)

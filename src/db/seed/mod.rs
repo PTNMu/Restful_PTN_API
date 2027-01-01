@@ -1,7 +1,11 @@
 mod validate;
 mod validate_data;
 
-use std::{fs, path::Path};
+use std::{
+    fs,
+    path::Path,
+    time::{SystemTime, UNIX_EPOCH},
+};
 
 use crate::{db::DbPool, error::AppError, models::seed::SeedData};
 
@@ -19,6 +23,7 @@ pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
         .map_err(|e| AppError::BadRequest(format!("format seed.json tidak valid: {e}")))?;
 
     validate_seed(&seed)?;
+    backup_sebelum_replace(pool).await?;
 
     let mut tx = pool.begin().await?;
 
@@ -279,4 +284,26 @@ pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
 
 fn catatan_terisi(catatan: Option<&str>) -> Option<&str> {
     catatan.map(str::trim).filter(|s| !s.is_empty())
+}
+
+async fn backup_sebelum_replace(pool: &DbPool) -> Result<(), AppError> {
+    let file: String =
+        sqlx::query_scalar("SELECT file FROM pragma_database_list WHERE name = 'main'")
+            .fetch_one(pool)
+            .await?;
+    if file.is_empty() {
+        return Ok(());
+    }
+
+    let stamp = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_millis();
+    let path = format!("{file}.backup-{stamp}");
+    sqlx::query("VACUUM INTO ?")
+        .bind(&path)
+        .execute(pool)
+        .await?;
+    tracing::info!("backup database sebelum replace seed: {}", path);
+    Ok(())
 }
