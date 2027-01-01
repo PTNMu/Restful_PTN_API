@@ -84,12 +84,21 @@ async fn entri_yang_dihapus_dari_seed_tidak_muncul_lagi() {
     assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM prodi").await, 1);
 
     let path_kosong = tulis_seed("kosong", &seed_kosong());
-    load_seed(&pool, &path_kosong).await.unwrap();
-    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM ptn").await, 0);
+    assert!(load_seed(&pool, &path_kosong).await.is_err());
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM ptn").await, 1);
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM prodi").await, 1);
+
+    let tanpa_prodi = json!({
+      "ptn": [{ "id": 1, "nama": "PTN A" }]
+    });
+    let path_tanpa_prodi = tulis_seed("tanpa_prodi", &tanpa_prodi);
+    load_seed(&pool, &path_tanpa_prodi).await.unwrap();
+    assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM ptn").await, 1);
     assert_eq!(hitung(&pool, "SELECT COUNT(*) FROM prodi").await, 0);
 
     let _ = fs::remove_file(path_awal);
     let _ = fs::remove_file(path_kosong);
+    let _ = fs::remove_file(path_tanpa_prodi);
 }
 
 #[tokio::test]

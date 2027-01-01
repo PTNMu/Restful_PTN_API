@@ -14,7 +14,7 @@ async fn setup_pool() -> DbPool {
 }
 
 #[tokio::test]
-async fn migrations_and_empty_seed_work() {
+async fn migrations_work_and_empty_seed_rejected() {
     let pool = setup_pool().await;
     let seed = SeedData {
         ptn: vec![],
@@ -26,7 +26,7 @@ async fn migrations_and_empty_seed_work() {
         rujukan: vec![],
         sumber_belajar: vec![],
     };
-    validate_seed(&seed).unwrap();
+    assert!(validate_seed(&seed).is_err());
     load_seed(&pool, "data/does-not-exist.json").await.unwrap();
 }
 
