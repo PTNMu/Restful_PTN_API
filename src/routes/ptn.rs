@@ -2,7 +2,7 @@ use axum::{
     Json, Router,
     extract::{
         Path, Query, State,
-        rejection::{JsonRejection, QueryRejection},
+        rejection::{JsonRejection, PathRejection, QueryRejection},
     },
     routing::{get, post},
 };
@@ -135,9 +135,10 @@ pub async fn cari_prodi(
 )]
 pub async fn list_prodi_by_ptn(
     State(state): State<AppState>,
-    Path(id): Path<i64>,
+    path: Result<Path<i64>, PathRejection>,
     query: Result<Query<ProdiQuery>, QueryRejection>,
 ) -> Result<Json<ProdiPage>, AppError> {
+    let Path(id) = path.map_err(|e| AppError::BadRequest(e.body_text()))?;
     let Query(query) = query.map_err(|e| AppError::BadRequest(e.body_text()))?;
     let prodi = ptn_service::list_prodi_by_ptn(
         &state.db,
@@ -168,8 +169,9 @@ pub async fn list_prodi_by_ptn(
 )]
 pub async fn detail_prodi(
     State(state): State<AppState>,
-    Path((id, prodi_id)): Path<(i64, i64)>,
+    path: Result<Path<(i64, i64)>, PathRejection>,
 ) -> Result<Json<DetailProdi>, AppError> {
+    let Path((id, prodi_id)) = path.map_err(|e| AppError::BadRequest(e.body_text()))?;
     let prodi = ptn_service::detail_prodi(&state.db, id, prodi_id).await?;
     Ok(Json(prodi))
 }
@@ -188,8 +190,9 @@ pub async fn detail_prodi(
 )]
 pub async fn list_rumpun_by_ptn(
     State(state): State<AppState>,
-    Path(id): Path<i64>,
+    path: Result<Path<i64>, PathRejection>,
 ) -> Result<Json<Vec<RumpunDenganData>>, AppError> {
+    let Path(id) = path.map_err(|e| AppError::BadRequest(e.body_text()))?;
     let rumpun = ptn_service::list_rumpun_by_ptn(&state.db, id).await?;
     Ok(Json(rumpun))
 }
@@ -213,9 +216,10 @@ pub async fn list_rumpun_by_ptn(
 )]
 pub async fn bandingkan_nilai(
     State(state): State<AppState>,
-    Path((id, prodi_id)): Path<(i64, i64)>,
+    path: Result<Path<(i64, i64)>, PathRejection>,
     payload: Result<Json<BandingkanRequest>, JsonRejection>,
 ) -> Result<Json<BandingkanResponse>, AppError> {
+    let Path((id, prodi_id)) = path.map_err(|e| AppError::BadRequest(e.body_text()))?;
     let Json(req) = payload.map_err(|e| AppError::BadRequest(e.body_text()))?;
     let hasil = bandingkan_service::bandingkan(&state.db, id, prodi_id, req).await?;
     Ok(Json(hasil))

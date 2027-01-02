@@ -1,5 +1,6 @@
 pub mod bandingkan;
 pub mod cache;
+pub mod error_contract;
 pub mod health;
 pub mod paginasi;
 pub mod provenance;
