@@ -21,7 +21,7 @@ fn seed_dengan_sumber_belajar(sumber_belajar: Vec<SumberBelajarSeed>) -> SeedDat
 fn sumber(id: &str) -> SumberBelajarSeed {
     SumberBelajarSeed {
         id: id.into(),
-        topik: vec!["matematika".into()],
+        topik: vec!["penalaran_matematika".into()],
         judul: "Contoh".into(),
         url: "https://contoh.id/materi".into(),
         penyedia: "Penyedia".into(),
@@ -73,8 +73,19 @@ fn seed_sumber_belajar_duplikat_dan_data_salah_ditolak() {
     topik_salah.topik = vec!["Matematika".into()];
     assert!(validate_seed(&seed_dengan_sumber_belajar(vec![topik_salah])).is_err());
 
+    for topik_asing in ["penalaran_matemtika", "literasi", "skor_total"] {
+        let mut topik_tidak_dikenal = sumber("a");
+        topik_tidak_dikenal.topik = vec![topik_asing.into()];
+        let err =
+            validate_seed(&seed_dengan_sumber_belajar(vec![topik_tidak_dikenal])).unwrap_err();
+        assert!(
+            err.to_string().contains("tidak dikenal"),
+            "gagal pada {topik_asing}"
+        );
+    }
+
     let mut topik_duplikat = sumber("a");
-    topik_duplikat.topik = vec!["matematika".into(), "matematika".into()];
+    topik_duplikat.topik = vec!["penalaran_matematika".into(), "penalaran_matematika".into()];
     assert!(validate_seed(&seed_dengan_sumber_belajar(vec![topik_duplikat])).is_err());
 }
 

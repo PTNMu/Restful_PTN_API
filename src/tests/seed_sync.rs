@@ -39,8 +39,8 @@ fn seed_lengkap() -> Value {
         "metrik": { "skor_total": 650 }
       }],
       "sumber_belajar": [
-        sumber("a", ["matematika"]),
-        sumber("b", ["literasi"])
+        sumber("a", ["penalaran_matematika"]),
+        sumber("b", ["literasi_bahasa_indonesia"])
       ]
     })
 }

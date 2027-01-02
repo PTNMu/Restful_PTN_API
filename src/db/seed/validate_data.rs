@@ -4,7 +4,7 @@ use crate::{
     error::AppError,
     models::seed::{ProdiDataSeed, RumpunDataSeed, SumberBelajarSeed},
     services::{
-        metrik::{JALUR_VALID, rentang_metrik_prodi, rentang_metrik_rumpun},
+        metrik::{JALUR_VALID, TOPIK_SUMBER_BELAJAR, rentang_metrik_prodi, rentang_metrik_rumpun},
         provenance::tanggal_iso_valid,
     },
 };
@@ -203,13 +203,9 @@ pub(super) fn validasi_sumber_belajar(rows: &[SumberBelajarSeed]) -> Result<(), 
         let mut topik_set = HashSet::new();
         for topik in &s.topik {
             let topik = topik.trim();
-            if topik.is_empty()
-                || !topik
-                    .chars()
-                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '_')
-            {
+            if !TOPIK_SUMBER_BELAJAR.contains(&topik) {
                 return Err(AppError::BadRequest(format!(
-                    "seed tidak valid: topik '{topik}' sumber_belajar '{id}' harus slug lowercase"
+                    "seed tidak valid: topik '{topik}' sumber_belajar '{id}' tidak dikenal (gunakan kode metrik SNBT)"
                 )));
             }
             if !topik_set.insert(topik) {
