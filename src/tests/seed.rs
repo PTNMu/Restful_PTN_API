@@ -202,6 +202,23 @@ async fn provenance_rujukan_wajib() {
     let mut sumber_kosong = rujukan("snbp", 2026, &[("rata_rata_rapor", 85.0)]);
     sumber_kosong.sumber = "  ".into();
     assert!(validate_seed(&seed_dengan_rujukan(vec![sumber_kosong])).is_err());
+
+    let mut estimasi_tanpa_catatan = rujukan("snbp", 2026, &[("rata_rata_rapor", 85.0)]);
+    estimasi_tanpa_catatan.status = "estimasi".into();
+    assert!(
+        validate_seed(&seed_dengan_rujukan(vec![estimasi_tanpa_catatan.clone()]))
+            .unwrap_err()
+            .to_string()
+            .contains("catatan")
+    );
+
+    estimasi_tanpa_catatan.catatan = Some("  ".into());
+    assert!(validate_seed(&seed_dengan_rujukan(vec![estimasi_tanpa_catatan])).is_err());
+
+    let mut estimasi_bercatatan = rujukan("snbp", 2026, &[("rata_rata_rapor", 85.0)]);
+    estimasi_bercatatan.status = "estimasi".into();
+    estimasi_bercatatan.catatan = Some("Estimasi pihak ketiga Skuling".into());
+    validate_seed(&seed_dengan_rujukan(vec![estimasi_bercatatan])).unwrap();
 }
 
 #[tokio::test]
