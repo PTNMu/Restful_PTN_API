@@ -2,6 +2,18 @@ pub const JALUR_VALID: [&str; 2] = ["snbp", "snbt"];
 
 const SNBP_METRIK: [&str; 1] = ["rata_rata_rapor"];
 
+/// Kode metrik SNBT yang bisa menjadi fokus saran belajar (tanpa `skor_total`).
+pub const TOPIK_SUMBER_BELAJAR: [&str; 8] = [
+    "pu",
+    "ppu",
+    "pbm",
+    "pk",
+    "literasi_bahasa_inggris",
+    "penalaran_matematika",
+    "literasi_bahasa_indonesia",
+    "literasi_ilmu_pengetahuan",
+];
+
 const SNBT_METRIK_UMUM: [&str; 7] = [
     "skor_total",
     "pu",
