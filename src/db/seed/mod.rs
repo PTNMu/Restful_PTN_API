@@ -11,6 +11,8 @@ use crate::{db::DbPool, error::AppError, models::seed::SeedData};
 
 pub(crate) use validate::validate_seed;
 
+const MAKS_BACKUP_SEED: usize = 3;
+
 pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
     let path = Path::new(seed_path);
     if !path.exists() {
@@ -23,7 +25,7 @@ pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
         .map_err(|e| AppError::BadRequest(format!("format seed.json tidak valid: {e}")))?;
 
     validate_seed(&seed)?;
-    backup_sebelum_replace(pool).await?;
+    let file_backup = backup_sebelum_replace(pool).await?;
 
     let mut tx = pool.begin().await?;
 
@@ -268,6 +270,11 @@ pub async fn load_seed(pool: &DbPool, seed_path: &str) -> Result<(), AppError> {
     }
 
     tx.commit().await?;
+    if let Some(file) = file_backup
+        && let Err(e) = rotasi_backup(&file, MAKS_BACKUP_SEED)
+    {
+        tracing::warn!("gagal merotasi backup database: {e}");
+    }
     tracing::info!(
         "seed dimuat: {} ptn, {} prodi, {} rumpun, {} data rumpun, {} data prodi, {} rujukan, {} sumber belajar",
         seed.ptn.len(),
@@ -286,24 +293,69 @@ fn catatan_terisi(catatan: Option<&str>) -> Option<&str> {
     catatan.map(str::trim).filter(|s| !s.is_empty())
 }
 
-async fn backup_sebelum_replace(pool: &DbPool) -> Result<(), AppError> {
+async fn backup_sebelum_replace(pool: &DbPool) -> Result<Option<String>, AppError> {
     let file: String =
         sqlx::query_scalar("SELECT file FROM pragma_database_list WHERE name = 'main'")
             .fetch_one(pool)
             .await?;
-    if file.is_empty() {
-        return Ok(());
+    if file.is_empty() || database_kosong(pool).await? {
+        return Ok(None);
     }
 
-    let stamp = SystemTime::now()
+    let mut stamp = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
         .as_millis();
-    let path = format!("{file}.backup-{stamp}");
+    let mut path = format!("{file}.backup-{stamp}");
+    while Path::new(&path).exists() {
+        stamp += 1;
+        path = format!("{file}.backup-{stamp}");
+    }
     sqlx::query("VACUUM INTO ?")
         .bind(&path)
         .execute(pool)
         .await?;
     tracing::info!("backup database sebelum replace seed: {}", path);
+    Ok(Some(file))
+}
+
+async fn database_kosong(pool: &DbPool) -> Result<bool, AppError> {
+    let terisi: i64 = sqlx::query_scalar(
+        r#"
+        SELECT EXISTS(SELECT 1 FROM ptn)
+            OR EXISTS(SELECT 1 FROM prodi)
+            OR EXISTS(SELECT 1 FROM rumpun)
+            OR EXISTS(SELECT 1 FROM prodi_rumpun)
+            OR EXISTS(SELECT 1 FROM rumpun_data)
+            OR EXISTS(SELECT 1 FROM prodi_data)
+            OR EXISTS(SELECT 1 FROM rujukan)
+            OR EXISTS(SELECT 1 FROM sumber_belajar)
+        "#,
+    )
+    .fetch_one(pool)
+    .await?;
+    Ok(terisi == 0)
+}
+
+fn rotasi_backup(file: &str, maks: usize) -> Result<(), AppError> {
+    let path = Path::new(file);
+    let dir = path.parent().unwrap_or(Path::new("."));
+    let prefix = format!(
+        "{}.backup-",
+        path.file_name().unwrap_or_default().to_string_lossy()
+    );
+    let mut backups: Vec<_> = fs::read_dir(dir)?
+        .filter_map(|entry| entry.ok().map(|e| e.path()))
+        .filter(|p| {
+            p.file_name()
+                .is_some_and(|n| n.to_string_lossy().starts_with(&prefix))
+        })
+        .collect();
+    backups.sort();
+    if backups.len() > maks {
+        for old in &backups[..backups.len() - maks] {
+            fs::remove_file(old)?;
+        }
+    }
     Ok(())
 }

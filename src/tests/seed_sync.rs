@@ -203,37 +203,45 @@ async fn backup_dibuat_sebelum_replace_seed() {
     let pool = db::init_pool(&url).await.unwrap();
     db::run_migrations(&pool).await.unwrap();
 
+    let daftar_backup = || -> Vec<std::path::PathBuf> {
+        let mut paths: Vec<_> = fs::read_dir(&dir)
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .filter(|e| e.file_name().to_string_lossy().starts_with(&prefix))
+            .map(|e| e.path())
+            .collect();
+        paths.sort();
+        paths
+    };
+
     let path_awal = tulis_seed("backup_awal", &seed_lengkap());
     load_seed(&pool, &path_awal).await.unwrap();
-
-    let sebelum: Vec<_> = fs::read_dir(&dir)
-        .unwrap()
-        .filter_map(|e| e.ok())
-        .filter(|e| e.file_name().to_string_lossy().starts_with(&prefix))
-        .map(|e| e.path())
-        .collect();
+    assert!(
+        daftar_backup().is_empty(),
+        "database kosong tidak boleh dibackup"
+    );
 
     let path_baru = tulis_seed(
         "backup_baru",
         &json!({ "ptn": [{ "id": 1, "nama": "PTN A revised" }] }),
     );
     load_seed(&pool, &path_baru).await.unwrap();
+    let setelah_kedua = daftar_backup();
+    assert_eq!(setelah_kedua.len(), 1);
 
-    let sesudah: Vec<_> = fs::read_dir(&dir)
-        .unwrap()
-        .filter_map(|e| e.ok())
-        .filter(|e| e.file_name().to_string_lossy().starts_with(&prefix))
-        .map(|e| e.path())
-        .filter(|p| !sebelum.contains(p))
-        .collect();
-    assert_eq!(sesudah.len(), 1);
-
-    let backup_url = format!("sqlite:{}?mode=ro", sesudah[0].display());
+    let backup_url = format!("sqlite:{}?mode=ro", setelah_kedua[0].display());
     let backup_pool = db::init_pool(&backup_url).await.unwrap();
     assert_eq!(hitung(&backup_pool, "SELECT COUNT(*) FROM ptn").await, 2);
     assert_eq!(hitung(&backup_pool, "SELECT COUNT(*) FROM prodi").await, 2);
 
-    for p in sesudah {
+    for _ in 0..3 {
+        load_seed(&pool, &path_baru).await.unwrap();
+    }
+    let akhir = daftar_backup();
+    assert_eq!(akhir.len(), 3);
+    assert!(!akhir.contains(&setelah_kedua[0]));
+
+    for p in akhir {
         let _ = fs::remove_file(p);
     }
     let _ = fs::remove_file(&path_awal);
