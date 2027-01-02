@@ -112,8 +112,12 @@ bench/
 
 Ringkasan pencapaian, kekurangan, dan roadmap: [docs/0022-ringkasan-pencapaian-dan-roadmap.md](docs/0022-ringkasan-pencapaian-dan-roadmap.md).
 Panduan integrasi frontend: [docs/0013-panduan-integrasi-frontend.md](docs/0013-panduan-integrasi-frontend.md).
+
 Pagination daftar prodi (`{ data, pagination }`, `page`/`per_page`): [docs/0023-pagination.md](docs/0023-pagination.md).
 Panduan deploy hosting (Render/Docker): [docs/0015-panduan-deploy-hosting.md](docs/0015-panduan-deploy-hosting.md).
+
+Panduan deploy hosting (Railway, dengan catatan alternatif Render/Docker): [docs/0015-panduan-deploy-hosting.md](docs/0015-panduan-deploy-hosting.md).
+
 Catatan data PTN nasional dan rujukan estimasi: [docs/0018-data-ptn-nasional-dan-rujukan-estimasi.md](docs/0018-data-ptn-nasional-dan-rujukan-estimasi.md).
 
 ## Kontribusi

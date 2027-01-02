@@ -1,65 +1,65 @@
-# 0015 - Panduan Deploy Hosting (Render)
+# 0015 - Panduan Deploy Hosting (Railway)
 
-Status: konfigurasi siap; deploy pertama dilakukan dari dashboard Render.
+Status: Railway adalah hosting production yang dicatat proyek. Konfigurasi dashboard Railway, volume, dan status deploy live perlu diverifikasi langsung di project Railway.
+
+Issue: #14.
 
 ## Konteks
 
-Data `rujukan` masih kosong, jadi fokus berikutnya adalah menaikkan API ke hosting agar alur frontend dan endpoint bisa dicoba dari internet. API ini hanya membaca seed dan tidak menyimpan data user, sehingga belum butuh database persisten berbayar.
+API menggunakan Rust/Axum dan SQLite. Dockerfile di root membangun binary release, menyalin `data/seed.json`, dan menjalankan server pada `0.0.0.0` dengan port dari environment. Railway disebut sebagai hosting production di `docs/0022-ringkasan-pencapaian-dan-roadmap.md`.
 
-## Perubahan
+## Deploy ke Railway
 
-- `Dockerfile`: build multi-stage Rust, image runtime `debian:bookworm-slim`, menyalin binary dan `data/seed.json`.
-- `.dockerignore`: mengecualikan `target`, `.git`, `docs`, `.env`, dan file database lokal.
-- `render.yaml`: Blueprint Render free web service (Docker) dengan health check `/ptn/health`.
-- Rate limiting aplikasi dihapus agar pengguna di jaringan/NAT yang sama tidak saling memblokir (lihat dokumen 0016).
+1. Pastikan perubahan sudah di-push ke branch `main` di `PTNMu/Restful_PTN_API`.
+2. Di Railway, buat project dari repository GitHub tersebut dan pilih branch `main`.
+3. Pastikan service menggunakan Dockerfile di root repository untuk build.
+4. Aktifkan public networking/domain pada service.
+5. Atur health check path ke `/ptn/health`.
+6. Pastikan environment runtime memuat:
 
-## Konfigurasi runtime
+   | Env | Nilai / sumber | Catatan |
+   |---|---|---|
+   | `HOST` | `0.0.0.0` | Aplikasi harus menerima koneksi dari proxy |
+   | `PORT` | Port yang disediakan Railway | Jangan mengunci ke port lokal; aplikasi memakai `8080` sebagai fallback |
+   | `DATABASE_URL` | Lihat bagian SQLite di bawah | Path harus cocok dengan mount volume jika volume digunakan |
 
-| Env | Nilai container | Catatan |
-|---|---|---|
-| `HOST` | `0.0.0.0` | Wajib agar bisa diakses proxy platform |
-| `PORT` | `8080` | Render mengisi `PORT` sendiri; aplikasi membaca env ini |
-| `DATABASE_URL` | `sqlite:/tmp/ptn.db?mode=rwc` | Ephemeral; migrasi + seed dijalankan setiap startup |
+7. Deploy, lalu periksa build/runtime logs dan tunggu health check berhasil.
 
-Karena SQLite bersifat ephemeral, setiap cold start/restart membuat database baru dari `data/seed.json`. Data user tidak disimpan, jadi tidak ada data yang hilang. Jika nanti butuh data persisten, tambahkan Render Disk dan arahkan `DATABASE_URL` ke path disk.
+## SQLite dan persistensi
 
-## Deploy ke Render
+Tanpa volume persisten, file SQLite di filesystem container tidak boleh dianggap tahan terhadap redeploy atau penggantian instance. Aplikasi membuat ulang skema dan memuat `data/seed.json` saat startup.
 
-1. Pastikan perubahan hosting sudah di-push ke branch yang akan di-deploy.
-   - Saat dokumen ini dibuat, branch aktif lokal adalah `data/fix`; branch default remote `main` tertinggal.
-   - Render Blueprint memakai branch dari repo yang dipilih saat setup; pilih `data/fix` atau merge ke `main` terlebih dahulu.
-2. Buka Render Dashboard → **New** → **Blueprint**.
-3. Hubungkan repository GitHub `PTNMu/Restful_PTN_API`.
-4. Pilih branch yang berisi `render.yaml`, lalu Apply.
-   - Blueprint membuat web service `ptn-rest-api` dengan runtime Docker, plan Free, region Singapore.
-5. Tunggu build image selesai. Render build Rust release bisa memakan beberapa menit pada deploy pertama.
-6. Buka URL service, misalnya `https://ptn-rest-api.onrender.com` (nama bisa mendapat suffix jika sudah dipakai).
-7. Cek health, root, dan Swagger:
-   - `GET /ptn/health`
-   - `GET /`
-   - `GET /docs`
-   - `GET /api-docs/openapi.json`
+Jika database harus bertahan antar-deploy:
 
-### Smoke test setelah deploy
+1. Tambahkan Railway Volume pada service dan mount, misalnya, ke `/data`.
+2. Set `DATABASE_URL=sqlite:/data/ptn.db?mode=rwc`.
+3. Pastikan path mount tersedia dan service dapat menulis ke sana.
+
+Jika tidak menggunakan volume, `DATABASE_URL=sqlite:/tmp/ptn.db?mode=rwc` dapat dipakai untuk database sementara; seed akan dimuat saat startup, tetapi perubahan database runtime tidak persisten. Periksa konfigurasi aktual service sebelum mengandalkan persistensi.
+
+## Smoke test setelah deploy
+
+Gunakan domain Railway yang aktif:
 
 ```bash
-BASE=https://ptn-rest-api.onrender.com
+BASE=https://restfulptnapi-production.up.railway.app
 
 curl -fsS "$BASE/ptn/health"
-curl -fsS "$BASE/ptn/1/prodi/221"
-curl -fsS -X POST "$BASE/ptn/1/prodi/221/bandingkan" \
-  -H 'content-type: application/json' \
-  -d '{"jalur":"snbp","rata_rata_rapor":82.5}'
+curl -fsS "$BASE/"
+curl -fsS "$BASE/ptn"
+curl -fsS "$BASE/api-docs/openapi.json"
+curl -i "$BASE/ptn" | grep -i '^cache-control:'
 ```
 
-Response perbandingan saat ini diharapkan `200` dengan `status_referensi: "belum_tersedia"`, `posisi: null`, dan `fokus: []` karena `rujukan` belum diisi.
+Pastikan health check mengembalikan `200`, data PTN tersedia, dan endpoint GET data mengirim `Cache-Control: public, max-age=300`. Nilai isi data dan status deploy production perlu diverifikasi terhadap commit yang sedang aktif; panduan ini tidak membuktikan bahwa deploy live sudah memakai commit terbaru.
 
-## Batasan free tier Render
+## Batas layanan
 
-- Service tidur setelah periode idle; request pertama setelah tidur terasa lambat (cold start + seed ulang).
-- Resource kecil (0.1 CPU / 512 MB); cukup untuk API baca data ini, tetapi build release dan cold start bisa lambat.
-- Tidak ada persistent disk di plan free; database ephemeral sesuai desain saat ini.
-- URL `onrender.com` bisa berubah jika nama service sudah dipakai.
+Kuota, harga, sleep/cold start, dan batas resource bergantung pada plan Railway dan dapat berubah. Periksa batas yang berlaku di dashboard Railway; jangan mengasumsikan uptime atau kapasitas tertentu hanya dari hasil benchmark lokal.
+
+## Konfigurasi provider lain
+
+`render.yaml` tetap ada sebagai konfigurasi alternatif untuk Render. Itu bukan konfigurasi deployment Railway dan tidak membuktikan bahwa service Render masih aktif. Jika proyek tidak lagi mendukung Render, hapus manifest tersebut melalui issue terpisah setelah dipastikan tidak digunakan.
 
 ## Verifikasi lokal dengan Docker
 
@@ -71,7 +71,6 @@ curl -fsS http://127.0.0.1:8080/ptn/health
 
 ## Catatan keamanan/data
 
-- `.env` dan file `.db` tidak masuk build context/image.
-- Tidak ada data pribadi/nilai user yang disimpan; request perbandingan stateless.
-- Aplikasi tidak melakukan rate limiting berbasis IP; pembatasan abuse dapat dilakukan di platform hosting/WAF.
-- Swagger UI tetap aktif di `/docs`; nonaktifkan nanti jika API sudah stabil dan dokumentasi publik dipindah.
+- Jangan memasukkan `.env` atau file database lokal ke image; `.dockerignore` mengecualikan keduanya.
+- API tidak menyimpan nilai pengguna; endpoint perbandingan tetap stateless.
+- Aplikasi tidak menerapkan rate limiting berbasis IP. Jika kontrol abuse diperlukan, gunakan fasilitas platform/WAF; dokumentasikan perubahan kebijakan sebelum menambah autentikasi atau kuota.

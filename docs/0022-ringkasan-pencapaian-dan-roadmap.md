@@ -122,7 +122,7 @@ Sumber utama:
 - `0001`-`0012`: slice awal, routing, data, refactor SOC, detail prodi, data resmi ITB/UI.
 - `0013`: panduan integrasi frontend (termasuk strategi loading per PTN dan aturan provenance).
 - `0014`: spesifikasi endpoint perbandingan dan saran belajar.
-- `0015`: panduan deploy (masih berorientasi Render, perlu pembaruan Railway).
+- `0015`: panduan deploy Railway; `render.yaml` dicatat sebagai konfigurasi alternatif yang status pemakaiannya perlu dikonfirmasi.
 - `0016`: penghapusan rate limit IP.
 - `0017`: Cache-Control dan benchmark.
 - `0018`: data PTN nasional, urutan ID, rujukan estimasi.
@@ -195,9 +195,9 @@ Sumber utama:
 
 ### D. Operasional dan dokumentasi
 
-1. **Dokumen deploy masih Render-oriented**
-   - `docs/0015-panduan-deploy-hosting.md` dan `render.yaml` belum disesuaikan ke Railway.
-   - Railway Free dapat sleep setelah idle dan berhenti saat kuota/batas; ini perlu diketahui pengguna API.
+1. **Konfigurasi production masih perlu diverifikasi**
+   - Panduan deploy kini mengacu ke Railway, tetapi health check, volume SQLite, environment, dan commit yang aktif tetap perlu dicek di dashboard/service production.
+   - `render.yaml` masih tersedia sebagai konfigurasi Render alternatif; konfirmasi apakah masih dipakai sebelum menghapusnya.
 
 2. **Monitoring production**
    - Health check tersedia; belum ada dashboard/alert/log monitoring khusus.
@@ -234,5 +234,5 @@ Sumber utama:
 - [ ] Verifikasi 4.821 prodi baru ke sumber resmi; lengkapi prodi Universitas Terbuka.
 - [ ] Lengkapi data resmi per prodi/rumpun PTN lain.
 - [ ] Kumpulkan rujukan per-subtes SNBT (resmi atau estimasi berlabel) dan SNBP jika sumber layak.
-- [ ] Perbarui panduan deploy dari Render ke Railway; pertimbangkan menghapus `render.yaml` jika tidak dipakai.
+- [x] Perbarui panduan deploy agar mengacu ke Railway; status penggunaan `render.yaml` masih perlu dikonfirmasi.
 - [ ] Bangun situs dokumentasi Astro bila diperlukan.
