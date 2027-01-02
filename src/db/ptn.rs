@@ -15,6 +15,12 @@ fn fts_query(nama: &str) -> String {
     format!("\"{}\"", nama.replace('"', "\"\""))
 }
 
+fn like_query(nama: &str) -> String {
+    nama.replace('\\', "\\\\")
+        .replace('%', "\\%")
+        .replace('_', "\\_")
+}
+
 pub async fn list_ptn(db: &DbPool, nama: &str) -> Result<Vec<Ptn>, AppError> {
     let rows = if nama.is_empty() {
         sqlx::query_as::<_, Ptn>("SELECT id, nama FROM ptn ORDER BY id ASC")
@@ -35,9 +41,9 @@ pub async fn list_ptn(db: &DbPool, nama: &str) -> Result<Vec<Ptn>, AppError> {
         .await?
     } else {
         sqlx::query_as::<_, Ptn>(
-            "SELECT id, nama FROM ptn WHERE lower(nama) LIKE '%' || lower(?) || '%' ORDER BY id ASC",
+            "SELECT id, nama FROM ptn WHERE lower(nama) LIKE '%' || lower(?) || '%' ESCAPE '\\' ORDER BY id ASC",
         )
-        .bind(nama)
+        .bind(like_query(nama))
         .fetch_all(db)
         .await?
     };
@@ -126,13 +132,13 @@ pub async fn cari_prodi(
             SELECT p.id, p.ptn_id, pt.nama AS ptn_nama, p.nama, p.jenjang
             FROM prodi p
             JOIN ptn pt ON pt.id = p.ptn_id
-            WHERE lower(p.nama) LIKE '%' || lower(?) || '%'
+            WHERE lower(p.nama) LIKE '%' || lower(?) || '%' ESCAPE '\'
               AND (? = '' OR upper(p.jenjang) = upper(?))
             ORDER BY pt.nama ASC, p.nama ASC, p.id ASC
             LIMIT ? OFFSET ?
             "#,
         )
-        .bind(nama)
+        .bind(like_query(nama))
         .bind(jenjang)
         .bind(jenjang)
         .bind(limit)
@@ -143,11 +149,11 @@ pub async fn cari_prodi(
             r#"
             SELECT COUNT(*)
             FROM prodi p
-            WHERE lower(p.nama) LIKE '%' || lower(?) || '%'
+            WHERE lower(p.nama) LIKE '%' || lower(?) || '%' ESCAPE '\'
               AND (? = '' OR upper(p.jenjang) = upper(?))
             "#,
         )
-        .bind(nama)
+        .bind(like_query(nama))
         .bind(jenjang)
         .bind(jenjang)
         .fetch_one(db)

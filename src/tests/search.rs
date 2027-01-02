@@ -65,6 +65,12 @@ async fn cari_ptn_memakai_fts_dan_fallback_pendek() {
     let (status, json) = get_json(&app, "/?nama=a%22b").await;
     assert_eq!(status, StatusCode::OK);
     assert_eq!(json.as_array().unwrap().len(), 0);
+
+    for uri in ["/?nama=%25", "/?nama=_", "/?nama=%5C"] {
+        let (status, json) = get_json(&app, uri).await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(json.as_array().unwrap().len(), 0, "gagal pada {uri}");
+    }
 }
 
 #[tokio::test]
@@ -85,4 +91,15 @@ async fn cari_prodi_memakai_fts_dan_fallback_pendek() {
     assert_eq!(status, StatusCode::OK);
     assert_eq!(json["data"].as_array().unwrap().len(), 0);
     assert_eq!(json["pagination"]["total"], 0);
+
+    for uri in ["/prodi?nama=%25", "/prodi?nama=_", "/prodi?nama=%5C"] {
+        let (status, json) = get_json(&app, uri).await;
+        assert_eq!(status, StatusCode::OK);
+        assert_eq!(json["pagination"]["total"], 0, "gagal pada {uri}");
+        assert_eq!(
+            json["data"].as_array().unwrap().len(),
+            0,
+            "gagal pada {uri}"
+        );
+    }
 }
