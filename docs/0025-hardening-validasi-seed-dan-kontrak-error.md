@@ -29,15 +29,16 @@
 
 ### 4. Backup sebelum replace
 
-- `src/db/seed/mod.rs`: setelah validasi dan sebelum transaksi hapus, `backup_sebelum_replace` membuat snapshot DB dengan `VACUUM INTO` ke `<file-db>.backup-<epoch-ms>`. Path di-bind sebagai parameter. Jika backup gagal, seed tidak dimuat dan database tidak dimutasi. Database in-memory dilewati.
-- File backup diabaikan git lewat `.gitignore` (`*.db.backup-*`).
-- Test `backup_dibuat_sebelum_replace_seed` memverifikasi backup berisi data lama.
+- `src/db/seed/mod.rs`: setelah validasi dan sebelum transaksi hapus, `backup_sebelum_replace` membuat snapshot DB dengan `VACUUM INTO` ke `<file-db>.backup-<epoch-ms>`. Path di-bind sebagai parameter. Jika backup gagal, seed tidak dimuat dan database tidak dimutasi. Database in-memory dan database yang belum berisi data domain dilewati.
+- Setelah transaksi seed berhasil di-commit, backup lama dirotasi: hanya 3 file backup terbaru yang disimpan.
+- File backup diabaikan git lewat `.gitignore` (`*.db.backup-*`) dan tidak masuk build context Docker lewat `.dockerignore`.
+- Test `backup_dibuat_sebelum_replace_seed` memverifikasi backup berisi data lama, database kosong tidak dibackup, dan rotasi menyisakan 3 backup terbaru.
 
 ## Dampak
 
 - Tidak ada perubahan bentuk respons sukses; hanya respons error query yang kini JSON.
 - Seed dengan key asing atau kosong total sekarang ditolak; seed parsial tetap bisa menghapus tabel yang tidak disebut (disengaja, sesuai semantik authoritative di `docs/0024`).
-- Setiap startup dengan database file akan membuat satu file backup baru di samping file DB. Rotasi/retensi backup belum otomatis.
+- Setiap startup dengan database file yang sudah berisi data akan membuat snapshot sebelum replace; retensi dibatasi 3 backup terbaru dan database kosong tidak dibackup.
 - Validasi tanggal lebih ketat: tanggal mustahil di seed kini menggagalkan startup.
 
 ## Cara verifikasi
@@ -55,4 +56,4 @@ Test terkait: `tanggal_iso_validasi`, `parameter_pagination_tidak_valid_ditolak`
 - Pertahanan berlapis untuk seed: parsing ketat → validasi sebelum mutasi → guard seed kosong → backup → transaksi atomik.
 - Pemulihan manual: hentikan aplikasi, salin file `.backup-<timestamp>` yang diinginkan menimpa file DB, lalu jalankan ulang. Belum ada perintah restore otomatis.
 - CI (`cargo test --all-targets`) menjalankan `seed_aktual_valid`, sehingga perubahan `data/seed.json` divalidasi sebelum merge.
-- Belum diimplementasikan: guard ambang penurunan persentase data dan rotasi backup.
+- Belum diimplementasikan: guard ambang penurunan persentase data.
