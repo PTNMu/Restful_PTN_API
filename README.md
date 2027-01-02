@@ -37,8 +37,8 @@ Tersedia saat ini:
 - `GET /` (pesan API + tautan dokumentasi)
 - `GET /ptn/health`
 - `GET /ptn` (146 PTN peserta SNPMB, urut id, opsional `?nama=` untuk cari nama PTN)
-- `GET /ptn/prodi` (cari prodi lintas PTN, opsional `?nama=`, `?jenjang=`, `?jalur=snbp|snbt`)
-- `GET /ptn/{id}/prodi` (daftar prodi + rujukan terbaru per jalur, opsional `?jalur=snbp|snbt` dan `?jenjang=`)
+- `GET /ptn/prodi` (cari prodi lintas PTN, opsional `?nama=`, `?jenjang=`, `?jalur=snbp|snbt`, `?page=`, `?per_page=`; respons `{ data, pagination }`, default `per_page=20`, maks `100`)
+- `GET /ptn/{id}/prodi` (daftar prodi + rujukan terbaru per jalur, opsional `?jalur=snbp|snbt`, `?jenjang=`, `?page=`, `?per_page=`; respons `{ data, pagination }`, default `per_page=20`, maks `100`)
 - `GET /ptn/{id}/prodi/{prodi_id}` (detail prodi + rumpun + data resmi + seluruh rujukan historis)
 - `GET /ptn/{id}/rumpun` (daftar rumpun/fakultas + prodi + data resmi per jalur/tahun)
 - `POST /ptn/{id}/prodi/{prodi_id}/bandingkan` (bandingkan nilai SNBP/SNBT; saran belajar untuk SNBT)
@@ -112,6 +112,7 @@ bench/
 
 Ringkasan pencapaian, kekurangan, dan roadmap: [docs/0022-ringkasan-pencapaian-dan-roadmap.md](docs/0022-ringkasan-pencapaian-dan-roadmap.md).
 Panduan integrasi frontend: [docs/0013-panduan-integrasi-frontend.md](docs/0013-panduan-integrasi-frontend.md).
+Pagination daftar prodi (`{ data, pagination }`, `page`/`per_page`): [docs/0023-pagination.md](docs/0023-pagination.md).
 Panduan deploy hosting (Render/Docker): [docs/0015-panduan-deploy-hosting.md](docs/0015-panduan-deploy-hosting.md).
 Catatan data PTN nasional dan rujukan estimasi: [docs/0018-data-ptn-nasional-dan-rujukan-estimasi.md](docs/0018-data-ptn-nasional-dan-rujukan-estimasi.md).
 
