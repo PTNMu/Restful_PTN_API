@@ -39,6 +39,7 @@ pub(super) fn validasi_rumpun_data(
             &data.status,
             &data.sumber,
             &data.diakses_pada,
+            data.catatan.as_deref(),
             &format!("data rumpun_id {}", data.rumpun_id),
         )?;
         if data.metrik.is_empty() {
@@ -105,6 +106,7 @@ pub(super) fn validasi_prodi_data(
             &data.status,
             &data.sumber,
             &data.diakses_pada,
+            data.catatan.as_deref(),
             &format!("data prodi_id {}", data.prodi_id),
         )?;
         if data.metrik.is_empty() {

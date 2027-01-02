@@ -15,6 +15,7 @@ pub(super) fn validasi_provenance(
     status: &str,
     sumber: &str,
     diakses_pada: &str,
+    catatan: Option<&str>,
     konteks: &str,
 ) -> Result<(), AppError> {
     if !STATUS_VALID.contains(&status) {
@@ -30,6 +31,11 @@ pub(super) fn validasi_provenance(
     if !tanggal_iso_valid(diakses_pada.trim()) {
         return Err(AppError::BadRequest(format!(
             "seed tidak valid: diakses_pada '{diakses_pada}' untuk {konteks} harus berformat YYYY-MM-DD"
+        )));
+    }
+    if status == "estimasi" && catatan.is_none_or(|c| c.trim().is_empty()) {
+        return Err(AppError::BadRequest(format!(
+            "seed tidak valid: catatan {konteks} wajib diisi untuk status estimasi"
         )));
     }
     Ok(())
@@ -198,6 +204,7 @@ pub(crate) fn validate_seed(seed: &SeedData) -> Result<(), AppError> {
             &r.status,
             &r.sumber,
             &r.diakses_pada,
+            r.catatan.as_deref(),
             &format!("rujukan prodi_id {}", r.prodi_id),
         )?;
         if r.metrik.is_empty() {

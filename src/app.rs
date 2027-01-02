@@ -12,7 +12,7 @@ use tower_http::{cors::CorsLayer, trace::TraceLayer};
 use utoipa::OpenApi;
 use utoipa_swagger_ui::SwaggerUi;
 
-use crate::{db::DbPool, routes};
+use crate::{db::DbPool, error::AppError, routes};
 
 #[derive(Clone)]
 pub struct AppState {
@@ -71,16 +71,28 @@ pub fn create_router(db: DbPool) -> Router {
 
     let api = Router::new()
         .merge(routes::health::router())
-        .merge(routes::ptn::router());
+        .merge(routes::ptn::router())
+        .fallback(route_not_found)
+        .method_not_allowed_fallback(method_not_allowed);
 
     Router::new()
         .merge(routes::root::router())
         .merge(SwaggerUi::new("/docs").url("/api-docs/openapi.json", ApiDoc::openapi()))
         .nest("/ptn", api)
+        .fallback(route_not_found)
+        .method_not_allowed_fallback(method_not_allowed)
         .layer(middleware::from_fn(cache_headers))
         .layer(TraceLayer::new_for_http())
         .layer(CorsLayer::permissive())
         .with_state(state)
+}
+
+async fn route_not_found() -> AppError {
+    AppError::NotFound("route tidak ditemukan".to_string())
+}
+
+async fn method_not_allowed() -> AppError {
+    AppError::MethodNotAllowed("method tidak didukung".to_string())
 }
 
 async fn cache_headers(req: Request, next: Next) -> Response {

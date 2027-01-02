@@ -35,6 +35,7 @@ fn seed_lengkap() -> Value {
       "rujukan": [{
         "prodi_id": 10, "jalur": "snbt", "tahun": 2026, "status": "estimasi",
         "sumber": "https://contoh/rujukan", "diakses_pada": "2026-12-28",
+        "catatan": "Estimasi pihak ketiga",
         "metrik": { "skor_total": 650 }
       }],
       "sumber_belajar": [
@@ -289,6 +290,7 @@ async fn kegagalan_di_tengah_transaksi_mengembalikan_data_lama() {
           "rujukan": [{
             "prodi_id": 90, "jalur": "snbt", "tahun": 2026, "status": "estimasi",
             "sumber": "https://contoh/rujukan", "diakses_pada": "2026-12-28",
+            "catatan": "Estimasi pihak ketiga",
             "metrik": { "skor_total": 650 }
           }]
         }),
